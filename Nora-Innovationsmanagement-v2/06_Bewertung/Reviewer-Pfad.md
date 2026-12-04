@@ -2,7 +2,7 @@
 
 Stand: 04.12.2026 · Version 2.0
 
-Regelt, wie aus der offenen Einstufung eine verbindliche wird und wie die einreichende Person davon erfährt. Feldnamen nach `04_Daten-und-Flows/Datenmodell.md`.
+Regelt, wie eine neue Idee gesichtet wird, wie aus der offenen Einstufung eine verbindliche wird und wie die einreichende Person davon erfährt. Feldnamen nach `04_Daten-und-Flows/Datenmodell.md`.
 
 ## 1. Zwei Ebenen
 
@@ -21,25 +21,37 @@ Nora sieht und ändert nur Einträge der angemeldeten Person. Das Gremium brauch
 
 | Ansicht | Filter | Zweck |
 |---|---|---|
-| Zu bewerten | Einstufung offen, Status nicht Zurückgezogen, älteste zuerst | Arbeitsliste des Gremiums; ohne Einreicher-Spalten, damit die Idee und nicht die Person bewertet wird |
+| Zu sichten | Status Eingereicht, älteste zuerst | Erstsichtung durch das Ideenmanagement; ohne Einreicher-Spalten |
+| Zu bewerten | Einstufung offen, Status nicht Zurückgezogen, Pausiert, Umgesetzt oder Nicht weiterverfolgt, älteste zuerst | Arbeitsliste des Gremiums; ohne Einreicher-Spalten, damit die Idee und nicht die Person bewertet wird |
+| Geändert nach Bewertung | Kennzeichen `GeaendertNachBewertung` = Ja | Ergänzungen der Person nach der Bewertung sichten |
 | Rückmeldung fehlt | Nicht weiterverfolgt oder nicht bestätigt, Rückmeldung leer | Kontrolle vor dem Abschluss einer Sitzung |
 | Alle Einträge | keiner | Ideenmanagement |
 
 Hinweis: Freitexte in `Inhalt` können trotz Neutralisierung durch Nora Hinweise auf Personen enthalten.
 
-**Ablauf je Sitzung**
+**Sichtung durch das Ideenmanagement** (laufend, innerhalb von `{{SICHTUNGSFRIST}}`)
 
-1. Ansicht „Zu bewerten“ öffnen, Eintrag lesen (Kurzbeschreibung, Inhalt, KI-Ersteinschätzung, ggf. Business Case).
-2. `GremiumNeuartigkeit`, `GremiumWert`, `GremiumMachbarkeit` nach der Skala in Abschnitt 3 setzen.
-3. `Innovationseinstufung` auf „bestätigt“ oder „nicht bestätigt“ setzen, `BewertetAm` eintragen.
-4. `Status` setzen (z. B. „In Bearbeitung“, „Pilot“, „Nicht weiterverfolgt“), `Verantwortlicher` und `NaechsterSchritt` füllen.
-5. `Rueckmeldung` schreiben (Abschnitt 4). Bei „Nicht weiterverfolgt“ oder „nicht bestätigt“ ist sie Pflicht.
-6. Klingt die Idee nach technischer Erfindung: `Erfindungspruefung` = Ja und Meldung an die zuständige Stelle.
-7. Zum Abschluss die Ansicht „Rückmeldung fehlt“ prüfen; sie muss leer sein.
+1. Die Sichtungsregel der Liste meldet neue Einträge per E-Mail (Import Schritt 2). Gearbeitet wird in der Ansicht „Zu sichten“.
+2. Eintrag lesen. Ist er für das Gremium geeignet: `Status` = „In Prüfung“, `Verantwortlicher` setzen, `NaechsterSchritt` z. B. „Bewertung im {{GREMIUM_NAME}} am <Datum>“.
+3. Doppelt, außerhalb des Zwecks oder ohne Bezug zu einer Verbesserung: `Status` = „Nicht weiterverfolgt“ mit Rückmeldung (Abschnitt 4).
+4. Speichern. F5 informiert die Person, dass sich etwas getan hat.
 
-Sobald Status oder Einstufung gespeichert sind, benachrichtigt F5 die einreichende Person.
+**Ablauf je Sitzung des Gremiums**
 
-Optional lässt sich die Rückmeldepflicht technisch erzwingen: Listenvalidierung mit der Formel `=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rueckmeldung])),TRUE)`. Vor Einsatz im DEV-Tenant testen, auch mit F3 (die Validierung gilt für jede Änderung).
+1. Ansicht „Geändert nach Bewertung“ prüfen: Ergänzungen lesen, bei Bedarf neu bewerten, danach `GeaendertNachBewertung` = Nein.
+2. Ansicht „Zu bewerten“ öffnen, Eintrag lesen (Kurzbeschreibung, Inhalt, KI-Ersteinschätzung, ggf. Business Case).
+3. Im Bearbeitungsformular des Eintrags **in einem Speichervorgang** setzen:
+   - `GremiumNeuartigkeit`, `GremiumWert`, `GremiumMachbarkeit` nach der Skala in Abschnitt 3,
+   - `Innovationseinstufung` („bestätigt“ oder „nicht bestätigt“) und `BewertetAm`,
+   - `Status` (z. B. „In Bearbeitung“, „Pilot“, „Nicht weiterverfolgt“), `Verantwortlicher`, `NaechsterSchritt`,
+   - `Rueckmeldung` (Abschnitt 4).
+   Bei „Nicht weiterverfolgt“ oder „nicht bestätigt“ lässt die Liste das Speichern ohne Rückmeldung nicht zu.
+4. Klingt die Idee nach technischer Erfindung: `Erfindungspruefung` = Ja und Meldung an die zuständige Stelle.
+5. Zum Abschluss die Ansicht „Rückmeldung fehlt“ prüfen; sie muss leer sein.
+
+Sobald Status, Einstufung oder Rückmeldung gespeichert sind, benachrichtigt F5 die einreichende Person. Änderungen innerhalb von fünf Minuten fasst F5 zu einer Nachricht mit dem Endstand zusammen; trotzdem in einem Speichervorgang arbeiten, damit die Person keinen Zwischenstand sieht.
+
+Die Rückmeldepflicht setzt das Setup-Skript standardmäßig als Listenvalidierung (`-OhneValidierung` nur nach Entscheidung des Auftraggebers): `=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rueckmeldung])),TRUE)`. Sie gilt für jede Änderung, auch über F3; F3 ändert Status und Einstufung nicht und kommt deshalb mit ihr nicht in Konflikt (FL-17).
 
 ## 3. Bewertungsskala mit Ankern
 

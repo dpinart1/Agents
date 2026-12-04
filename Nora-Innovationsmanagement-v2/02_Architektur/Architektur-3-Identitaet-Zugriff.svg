@@ -35,11 +35,12 @@
 <rect x="60" y="516" width="720" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
 <text x="74" y="540" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Risiken und Prüfpunkte im Spike</text>
 <text x="74" y="560" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">S-1: Tool-Eingabe fest belegbar? Rückfall: Topic übergibt System.User.PrincipalName</text>
-<text x="74" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">S-2: „Safe sharing enforced“ blockiert Publish mit eingebetteten Maker-Credentials</text>
-<text x="74" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">→ Einstellung im Zieltenant vor Baubeginn mit dem Admin klären</text>
-<text x="74" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">SharePoint-Connector ohne Service-Principal-Anmeldung → lizenziertes Dienstkonto,</text>
-<text x="74" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Rechte nur auf diese Liste, Conditional Access nach Vorgabe der IT</text>
-<text x="74" y="650" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">UPN und E-Mail können sich ändern → nur zur Auflösung, nie als Schlüssel</text>
+<text x="74" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">S-2: „Safe sharing enforced“ oder nur „End-user credentials“ verhindern Maker-Credentials</text>
+<text x="74" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">→ beide Einstellungen im Zieltenant vor Baubeginn mit dem Admin klären</text>
+<text x="74" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Flow vertraut dem UPN-Parameter → Bearbeitungsrechte in TEST/PROD nur Betrieb (P-14, SI-19)</text>
+<text x="74" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">SharePoint-Connector ohne Service-Principal-Anmeldung → lizenziertes Dienstkonto,</text>
+<text x="74" y="650" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Rechte nur auf diese Liste, Conditional Access nach Vorgabe der IT</text>
+<text x="74" y="668" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">UPN und E-Mail können sich ändern → nur zur Auflösung, nie als Schlüssel</text>
 <rect x="840" y="110" width="760" height="640" rx="14" ry="14" fill="#F4F0FB" stroke="#7A5AC8" stroke-width="1.6"/>
 <text x="860" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#7A5AC8" text-anchor="start">Variante C · Microsoft-Copilot-Harness (Status: Spike C-1)</text>
 <rect x="860" y="165" width="220" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#7A5AC8" stroke-width="1.6"/>
@@ -67,10 +68,10 @@
 <rect x="860" y="516" width="720" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
 <text x="874" y="540" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Option C2 · Nutzer-Credentials + Elementberechtigungen</text>
 <text x="874" y="560" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Liste: nur eigene Elemente lesen und bearbeiten (Elementebene-Berechtigungen)</text>
-<text x="874" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende brauchen Mitwirken-Rechte; SharePoint erzwingt „nur eigene“</text>
+<text x="874" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Stufe „Nora Mitwirken“ ohne Löschen · Löschen über Child Flow mit Dienstkonto</text>
 <text x="874" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Bearbeiter in der Liste = tatsächliche Person</text>
-<text x="874" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Restrisiko: eigene Einträge direkt in der Liste änderbar, auch Status</text>
-<text x="874" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">und Felder des Gremiums → nur mit Akzeptanz des Auftraggebers (E-03)</text>
+<text x="874" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Restrisiko: eigene Einträge direkt in der Liste änderbar, auch Status und Gremiumsfelder</text>
+<text x="874" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">→ Wächter F7 setzt zurück und meldet · nur mit Akzeptanz des Auftraggebers (E-03)</text>
 <text x="874" y="650" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Erstaufruf fragt je Kanal nach der Verbindung → im Onboarding erklären</text>
 <rect x="40" y="770" width="1560" height="104" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="54" y="794" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Spätere Ausbaustufe: Dataverse-Tabelle statt SharePoint-Liste</text>

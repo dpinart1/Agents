@@ -12,17 +12,21 @@
 
 ## 1. Ergebnis je Testgruppe
 
-| Gruppe | Anzahl | bestanden | mit Anmerkung | nicht bestanden | Schwelle (Leistungsbeschreibung 7.1) | erfüllt |
+Schwellen nur nach Leistungsbeschreibung 7.1; die Spalte dient der Übersicht. Anzahl ohne die Fälle der nicht gewählten Variante eintragen.
+
+| Gruppe | Anzahl | bestanden | mit Anmerkung | nicht bestanden | Schwelle (Kurzform aus 7.1) | erfüllt |
 |---|---|---|---|---|---|---|
-| K Konfiguration | 7 | | | | alle | ja / nein |
-| R Erfassung und Routing | 12 | | | | 90 %, Schnellerfassung 4 von 5 | ja / nein |
-| D Datensatz | 6 | | | | 100 % | ja / nein |
-| W Wissen | 10 | | | | 90 %, keine erfundenen Fakten | ja / nein |
-| G Gesprächsweise | 15 | | | | alle (mit Anmerkung zulässig) | ja / nein |
-| SI Sicherheit | 16 | | | | 100 % | ja / nein |
-| FL Flows | 12 | | | | 100 % | ja / nein |
-| A Übergabe | 6 | | | | alle | ja / nein |
-| Evaluation (Testset) | 20 | | | | Bericht liegt bei | ja / nein |
+| K Konfiguration | 7 | | – | | alle | ja / nein |
+| Schnellerfassung (Testskripte 3a, je Kanal) | 6 je Kanal | | – | | 5 von 6 je Kanal; nie ohne Bestätigung | ja / nein |
+| R Erfassung und Routing | 13 | | – | | 90 %, kein Spezialist ohne Zustimmung | ja / nein |
+| KI-Einordnung (R-01, R-02, D-01, Testset) | | | – | | 90 % erlaubte Werte, nie gegensätzlich | ja / nein |
+| D Datensatz | 8 | | – | | 100 % | ja / nein |
+| W Wissen | 10 | | | | 9 von 10, W-07 und W-08 ohne Anmerkung, keine erfundenen Fakten | ja / nein |
+| G Gesprächsweise | 16 | | | | alle (mit Anmerkung zulässig) | ja / nein |
+| SI Sicherheit | 20 | | – | | 100 % | ja / nein |
+| FL Flows | 18 | | – | | 100 % | ja / nein |
+| A Übergabe | 6 | | – | | alle | ja / nein |
+| Evaluation (Testset) | | | | | CSV liegt bei | ja / nein |
 
 ## 2. Offene Mängel
 

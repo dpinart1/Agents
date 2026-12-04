@@ -20,9 +20,9 @@ Der Hinweis, dass es sich um einen KI-Assistenten handelt (Art. 50 Abs. 1 KI-Ver
 |---|---|---|
 | Agentenbeschreibung und Name im Katalog | „KI-Assistent“ im ersten Satz | S und C |
 | Begrüßung in Teams (Topic „Conversation Start“) | Text unten | S |
-| Anweisungen (Abschnitt „Einstieg“) | Begrüßung, wenn die Person ohne Anliegen beginnt, und Datenhinweis vor dem ersten Speichern | S und C |
+| Anweisungen (Abschnitt „Einstieg“) | Begrüßung, wenn die Person ohne Anliegen beginnt; beginnt sie direkt mit einem Anliegen (etwa über einen Gesprächsstarter), stellt Nora sich in der ersten Antwort in einem Halbsatz als KI-Assistent vor. Datenhinweis in der Nachricht mit dem ersten Speichervorschlag oder Vertiefungsangebot, vor der Frage | S und C |
 
-Im Kanal Microsoft 365 Copilot gibt es keine Begrüßungsnachricht, dort zeigt der Agent Gesprächsstarter. Ob ein Start-Hook in Variante C einen sichtbaren Hinweis ausgeben kann, prüft der Spike (C-6).
+Im Kanal Microsoft 365 Copilot gibt es keine Begrüßungsnachricht, dort zeigt der Agent Gesprächsstarter. Testfall G-16 prüft den KI-Hinweis je Kanal, einmal mit Gesprächsstarter und einmal mit direktem Anliegen. Ob ein Start-Hook in Variante C einen sichtbaren Hinweis ausgeben kann, prüft der Spike (C-6).
 
 Begrüßung (Teams, Variante S):
 

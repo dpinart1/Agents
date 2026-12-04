@@ -97,12 +97,13 @@
 <text x="870" y="742" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Pausieren, Fortsetzen,</text>
 <text x="870" y="759" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Zurückziehen, Reakt.,</text>
 <text x="870" y="776" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Löschen (unbewertet)</text>
-<rect x="370" y="836" width="640" height="92" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
-<text x="384" y="860" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">Konfiguration in der Solution</text>
-<text x="384" y="880" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle, MaxEintraegeStatus</text>
-<text x="384" y="897" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Connection References: SharePoint (Dienstkonto in S und C1), Office 365 Users, Teams (F5)</text>
-<text x="384" y="914" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Identität kommt nie vom Sprachmodell · Eigentümer- und Statusregeln im Flow</text>
-<rect x="370" y="946" width="640" height="72" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<rect x="370" y="826" width="640" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="384" y="850" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">Konfiguration in der Solution</text>
+<text x="384" y="870" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle,</text>
+<text x="384" y="887" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">DienstkontoUpn, MaxEintraegeStatus (Standard 30)</text>
+<text x="384" y="904" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Connection References: SharePoint (Dienstkonto: S, C1, F5, F7), Office 365 Users, Teams/Outlook</text>
+<text x="384" y="921" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Identität kommt nie vom Sprachmodell · Eigentümer- und Statusregeln im Flow</text>
+<rect x="370" y="946" width="640" height="70" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="5 4"/>
 <text x="384" y="970" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2933" text-anchor="start">Kann-Leistungen und spätere Ausbaustufen</text>
 <text x="384" y="990" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">F6 Löschkonzept-Job · Reviewer-Agent · Übernahme einer v1-Liste · aktuelle ECHO-Version</text>
 <text x="384" y="1007" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">später möglich: Dataverse statt SharePoint (Zeilen- und Spaltensicherheit)</text>
@@ -118,8 +119,8 @@
 <text x="1154" y="291.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Einstufung, Bewertung 1–5 (nur Gremium)</text>
 <text x="1154" y="309.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">EinreicherId (Objekt-ID, indiziert) · UPN · Name</text>
 <text x="1154" y="326.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Versionsverlauf 50 Versionen · keine Anlagen</text>
-<text x="1154" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start"></text>
-<text x="1154" y="361.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende: kein direkter Zugriff (S, C1)</text>
+<text x="1154" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">StatusVorher · GeändertNachBewertung · Validierung</text>
+<text x="1154" y="361.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende: kein Zugriff (S, C1) · C2: nur eigene, ohne Löschen</text>
 <text x="1154" y="379.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium: bewerten, nicht löschen</text>
 <rect x="1140" y="480" width="440" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#2F8F5B" stroke-width="1.6"/>
 <text x="1154" y="504" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Bibliothek „Nora-Wissen“</text>
@@ -128,12 +129,13 @@
 <text x="1154" y="559.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">URL über Umgebungsvariable (Spike X-2)</text>
 <text x="1154" y="576.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Vorab prüfen: Restricted SharePoint Search</text>
 <rect x="1140" y="620" width="440" height="160" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
-<text x="1154" y="644" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Ansichten für Gremium und Pflege</text>
-<text x="1154" y="664.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Zu bewerten“: Einstufung offen, ohne Einreicher</text>
-<text x="1154" y="681.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Rückmeldung fehlt“: abgelehnt ohne Begründung</text>
-<text x="1154" y="699.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Alle Einträge“: für Ideenmanagement</text>
-<text x="1154" y="716.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium setzt Einstufung, Bewertung 1–5, Status,</text>
-<text x="1154" y="734.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verantwortlichen, nächsten Schritt, Rückmeldung</text>
+<text x="1154" y="644" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Ansichten und Sichtung</text>
+<text x="1154" y="664.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Zu sichten“ · „Zu bewerten“: ohne Einreicher-Spalten</text>
+<text x="1154" y="681.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Rückmeldung fehlt“: nicht weiterverfolgt oder</text>
+<text x="1154" y="699.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">nicht bestätigt, ohne Rückmeldung</text>
+<text x="1154" y="716.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Geändert nach Bewertung“ · „Alle Einträge“</text>
+<text x="1154" y="734.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Sichtungsregel: E-Mail an Ideenmanagement bei neuem Eintrag</text>
+<text x="1154" y="751.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium setzt Einstufung, Bewertung 1–5, Status, Rückmeldung</text>
 <rect x="1120" y="830" width="480" height="188" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
 <text x="1134" y="854" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Leitplanken</text>
 <text x="1134" y="874.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Identität serverseitig (Objekt-ID), nie vom Modell</text>
@@ -163,11 +165,15 @@
 <path d="M300,721 L320,721 L320,1035 L1105,1035 L1105,700 L1140,700" fill="none" stroke="#7B8794" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
 <rect x="542.88" y="1021" width="294.24" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
 <text x="690" y="1036" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">Gremium bewertet direkt in der Liste (MVP)</text>
-<rect x="40" y="830" width="260" height="160" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
-<text x="54" y="854" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">F5 Rückmeldung</text>
-<text x="54" y="874.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Cloud Flow, SharePoint-Trigger</text>
-<text x="54" y="891.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium ändert Status oder</text>
-<text x="54" y="909.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Einstufung → Teams-Nachricht</text>
-<text x="54" y="926.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">an die einreichende Person</text>
-<text x="54" y="944.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">(Empfänger über Objekt-ID)</text>
+<rect x="40" y="816" width="260" height="120" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="54" y="840" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">F5 Rückmeldung</text>
+<text x="54" y="860.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Cloud Flow unter Dienstkonto</text>
+<text x="54" y="877.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium/Ideenmanagement ändern</text>
+<text x="54" y="895.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Status, Einstufung, Rückmeldung</text>
+<text x="54" y="912.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">→ eine Nachricht an die Person</text>
+<rect x="40" y="948" width="260" height="92" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="54" y="972" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">F7 Wächter (nur C2)</text>
+<text x="54" y="992.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Cloud Flow unter Dienstkonto</text>
+<text x="54" y="1009.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">setzt direkte Änderungen an</text>
+<text x="54" y="1027.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">geschützten Feldern zurück</text>
 </svg>

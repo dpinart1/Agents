@@ -51,4 +51,4 @@ Freigegeben ist Microsoft 365 Copilot Chat mit der Firmenanmeldung. Kundendaten 
 
 ## 8. Wer sieht meine Idee?
 
-Gespeicherte Ideen sehen das Ideenteam und das AI Council. Führungskräfte sehen keine Auswertungen einzelner Personen. Ideen, die zurückgezogen wurden, werden nach zwölf Monaten gelöscht. Eine vorzeitige Löschung ist über Nora möglich, solange die Idee noch nicht bewertet wurde, sonst über das Ideenteam.
+Gespeicherte Ideen sehen das Ideenteam und das AI Council. Führungskräfte sehen keine Auswertungen einzelner Personen. Ideen, die zurückgezogen wurden, werden nach zwölf Monaten gelöscht. Eine vorzeitige Löschung ist über Nora möglich, solange die Idee noch nicht bewertet wurde und nicht in Bearbeitung oder im Pilot war, sonst über das Ideenteam. Gelöschte Ideen liegen danach noch bis zu 93 Tage im Papierkorb und werden dann endgültig entfernt.

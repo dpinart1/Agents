@@ -12,7 +12,7 @@ Diese Datei ist die einzige Quelle der Wahrheit für Spaltennamen und Auswahlwer
 4. **Die Liste wird per Skript angelegt, nicht von Hand und nicht per Excel-Import.** Nur so sind die internen Namen in jedem Tenant gleich. Eine nachgebaute Liste hat andere interne Namen und bricht die Flows und die Data-Source-Umgebungsvariablen.
 5. **Bewertet wird die Idee, nie die Person.** Es gibt keine Spalte, Ansicht oder Auswertung, die Ideen, Scores oder Aktivität je Person zusammenfasst (siehe `08_Governance`).
 6. **KI-Ersteinschätzungen werden als solche geführt.** Spalten, die ein Agent befüllt, sind als „KI-Ersteinschätzung“ gekennzeichnet. Verbindliche Felder setzt nur ein Mensch (Gremium oder Ideenmanagement).
-7. **Vorläufige Punktwerte aus dem Gespräch werden nicht gespeichert.** Nora darf auf Wunsch eine vorläufige Einschätzung (Neuartigkeit, Wert, Machbarkeit) im Dialog nennen. In die Liste geht sie nicht. Das hält KI-Scores aus den Datensätzen heraus, die mit einer Person verknüpft sind.
+7. **Vorläufige Punktwerte werden nicht gespeichert, auch nicht aus dem Business Case.** Nora darf auf Wunsch eine vorläufige Einschätzung (Neuartigkeit, Wert, Machbarkeit) im Dialog nennen, gekennzeichnet als KI-Einschätzung. In die Liste geht sie nicht; ECHO speichert eine begründete Tendenz in Worten. Das hält KI-Scores aus den Datensätzen heraus, die mit einer Person verknüpft sind.
 
 ## 2. Spalten
 
@@ -29,7 +29,7 @@ Legende Schreiber: **A** = Agent über Flow (F1/F3/F4), **S** = System bzw. Flow
 | Kurzbeschreibung | `Kurzbeschreibung` | Mehrzeilig, nur Text | ja | A | 1 bis 3 Sätze |
 | Inhalt | `Inhalt` | Mehrzeilig, nur Text | nein | A | Ergebnis einer Ausarbeitung (Markdown als Text), max. 20.000 Zeichen |
 | Bereich | `Bereich` | Einzeltext | nein | A | Organisationseinheit oder Ablauf, z. B. „Labor Elektro“, „Auftragsannahme“ |
-| Quelle | `Quelle` | Auswahl | ja | A | `Schnellerfassung` · `Ideenfindung` · `Ausarbeitung` · `Prozess-Scan` · `Business Case` |
+| Quelle | `Quelle` | Auswahl | ja | A | `Schnellerfassung` · `Ideenfindung` · `Ausarbeitung` · `Prozess-Scan` · `Business Case`. Herkunft des aktuellen Stands: F1 setzt die Quelle der Erfassung, F3 die der letzten Vertiefung |
 | Workshop | `Workshop` | Einzeltext | nein | A | Name einer moderierten Ideenfindung, falls zutreffend |
 
 ### 2.2 KI-Ersteinschätzung (Agent, vorläufig)
@@ -40,8 +40,8 @@ Legende Schreiber: **A** = Agent über Flow (F1/F3/F4), **S** = System bzw. Flow
 | KI-Bezug Begründung | `KIBegruendung` | Mehrzeilig, nur Text | nein | A | ein Satz: woran die Einschätzung festgemacht ist |
 | Umsetzungsklasse | `Umsetzungsklasse` | Auswahl | nein | A | `Quick Win` · `Pilot` · `Strategisch` · leer |
 | Nutzenindikation | `Nutzenindikation` | Auswahl | nein | A | `gering` · `mittel` · `hoch` · leer |
-| Business-Case-Ergebnis | `BusinessCase` | Mehrzeilig, nur Text | nein | A | nur ECHO: kompaktes Ergebnis (z. B. Go/No-Go, Machbarkeit/Wert/Risiko 1–5, Kernaussage) |
-| Empfehlung | `Empfehlung` | Auswahl | nein | A (nur ECHO) / G | `Umsetzen` · `Pilotieren` · `Vertiefen` · `Verwerfen` · leer |
+| Business-Case-Ergebnis | `BusinessCase` | Mehrzeilig, nur Text | nein | A | nur ECHO: kompaktes Ergebnis in Worten, **ohne Zahlenwerte**: Tendenz Go oder No-Go mit Begründung, größte Annahme, Kernaussage in einem Satz |
+| Empfehlung | `Empfehlung` | Auswahl | nein | A (nur ECHO) / G | `Umsetzen` · `Pilotieren` · `Vertiefen` · `Verwerfen` · leer. KI-Vorschlag aus dem Business Case; verbindlich entscheidet das Gremium. F2 gibt ihn mit diesem Zusatz aus |
 
 Bedeutung der Umsetzungsklasse (in Nutzersprache): `Quick Win` = mit vorhandenen Werkzeugen in etwa 2 bis 4 Wochen machbar; `Pilot` = erst ausprobieren, etwa 6 bis 12 Wochen; `Strategisch` = größeres Vorhaben mit Integration, etwa 3 bis 6 Monate.
 
@@ -52,7 +52,7 @@ Bedeutung KI-Bezug: `KI` = Kern ist Verstehen, Bewerten oder Erzeugen von Inhalt
 | Anzeigename | Interner Name | Typ | Pflicht | Schreiber | Werte / Regel |
 |---|---|---|---|---|---|
 | Status | `Status` | Auswahl | ja | S / A (F4) / G | `Eingereicht` · `In Prüfung` · `In Bearbeitung` · `Pilot` · `Umgesetzt` · `Pausiert` · `Zurückgezogen` · `Nicht weiterverfolgt` (Standard `Eingereicht`) |
-| Status vor Pause | `StatusVorPause` | Einzeltext | nein | S (F4) | technisch: merkt den Status beim Pausieren, damit „Fortsetzen“ ihn wiederherstellt. In Ansichten ausblenden |
+| Status vorher | `StatusVorher` | Einzeltext | nein | S (F4) | technisch: merkt den Status beim Pausieren und Zurückziehen, damit „Fortsetzen“ bzw. „Reaktivieren“ ihn wiederherstellt und „Loeschen“ ihn prüfen kann. In Ansichten ausblenden |
 | Verantwortlich | `Verantwortlicher` | Einzeltext | nein | S / G | Rolle oder Stelle für den nächsten Schritt; F1 setzt den Konfigurationswert `Sichtungsstelle` |
 | Nächster Schritt | `NaechsterSchritt` | Mehrzeilig, nur Text | nein | S / G | F1 setzt „Erstsichtung durch <Sichtungsstelle>“ |
 | Rückmeldung | `Rueckmeldung` | Mehrzeilig, nur Text | nein | G | Rückmeldung an die einreichende Person. **Pflicht** (Prozessregel), wenn Status `Nicht weiterverfolgt` oder Einstufung `nicht bestätigt` gesetzt wird |
@@ -67,6 +67,7 @@ Bedeutung KI-Bezug: `KI` = Kern ist Verstehen, Bewerten oder Erzeugen von Inhalt
 | Bewertung Machbarkeit | `GremiumMachbarkeit` | Zahl (1–5) | nein | G | dto. |
 | Bewertet am | `BewertetAm` | Datum | nein | G | Datum der Einstufung |
 | Erfindungsprüfung | `Erfindungspruefung` | Ja/Nein | nein | G | `Ja`, wenn das Gremium eine mögliche Diensterfindung sieht und den Meldeweg angestoßen hat. Setzt nie ein Agent |
+| Geändert nach Bewertung | `GeaendertNachBewertung` | Ja/Nein | nein | S (F3, F7) / G | `Ja`, wenn die Person die Idee nach der Bewertung ergänzt hat (Flow-Spezifikation 5, Schritt 3). Gremium oder Ideenmanagement setzen nach Kenntnisnahme `Nein` |
 
 ### 2.5 Identität
 
@@ -90,15 +91,17 @@ Nutzende können über Nora (Flow F4) nur diese Übergänge auslösen. Der Flow 
 
 | Aktion | Erlaubt aus Status | Ergebnis |
 |---|---|---|
-| `Pausieren` | `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot` | Status `Pausiert`, `StatusVorPause` = bisheriger Status |
-| `Fortsetzen` | `Pausiert` | Status = `StatusVorPause` (leer → `Eingereicht`), `StatusVorPause` geleert |
-| `Zurueckziehen` | `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot`, `Pausiert` | Status `Zurückgezogen` |
-| `Reaktivieren` | `Zurückgezogen` | Status `Eingereicht` |
-| `Loeschen` | `Eingereicht`, `Pausiert`, `Zurückgezogen`, **und** `Innovationseinstufung` = `offen` **und** `BewertetAm` leer | Eintrag wird gelöscht (Papierkorb der Site) |
+| `Pausieren` | `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot` | Status `Pausiert`, `StatusVorher` = bisheriger Status |
+| `Fortsetzen` | `Pausiert` | Status = `StatusVorher` (leer → `Eingereicht`), `StatusVorher` geleert |
+| `Zurueckziehen` | `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot`, `Pausiert` | Status `Zurückgezogen`, `StatusVorher` = bisheriger Status (aus `Pausiert`: der Status vor der Pause bleibt) |
+| `Reaktivieren` | `Zurückgezogen` | Status = `StatusVorher` (leer → `Eingereicht`), `StatusVorher` geleert |
+| `Loeschen` | `Eingereicht` oder `In Prüfung`; oder `Pausiert` bzw. `Zurückgezogen` mit `StatusVorher` leer, `Eingereicht` oder `In Prüfung`; jeweils **nur** mit `Innovationseinstufung` = `offen` **und** `BewertetAm` leer | Eintrag wird gelöscht. Er liegt danach bis zu 93 Tage im Papierkorb der Site (erste und zweite Stufe zusammen) und kann so lange von Site-Besitzern bzw. Websitesammlungsadministratoren wiederhergestellt werden (Löschkonzept, E-05) |
+
+Löschen über Nora geht damit, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war. Pausieren oder Zurückziehen öffnet keinen Umweg, weil `StatusVorher` mitgeprüft wird. Andere Löschwünsche gehen an das Ideenmanagement.
 
 Alle anderen Übergänge (`In Prüfung`, `In Bearbeitung`, `Pilot`, `Umgesetzt`, `Nicht weiterverfolgt`) setzt ausschließlich das Gremium bzw. Ideenmanagement in der Liste. Aus `Umgesetzt` und `Nicht weiterverfolgt` gibt es keine Nutzeraktion; Nora verweist auf die verantwortliche Stelle.
 
-Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nicht weiterverfolgt` ist.
+Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nicht weiterverfolgt` ist. Nach der Bewertung bleiben Titel, Beschreibung und Einordnung unverändert, `Inhalt` wird nur angehängt, und `GeaendertNachBewertung` wird `Ja` (Flow-Spezifikation 5, Schritt 3).
 
 ## 4. Listeneinstellungen
 
@@ -107,7 +110,9 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 | Versionsverlauf | an, 50 Hauptversionen | Nachvollziehbarkeit: Änderungen über Nora erscheinen mit dem Dienstkonto als Bearbeiter und sind immer Aktionen der einreichenden Person (nur sie darf über die Flows ändern); Änderungen des Gremiums erscheinen mit dem Namen des Mitglieds |
 | Inhaltsgenehmigung | aus | Flows schreiben direkt |
 | Anlagen | aus | Dateien gehören nicht in die Liste; Ausarbeitungen stehen in `Inhalt` |
-| Elementebene-Berechtigungen | nur bei Variante C2 (siehe `02_Architektur`) | sonst nicht nötig |
+| Elementebene-Berechtigungen | nur bei Variante C2 (siehe `02_Architektur`), mit den Berechtigungsstufen aus Abschnitt 5 | sonst nicht nötig |
+| Suchindex | Standard: an. Option `-NoCrawl` im Setup-Skript nimmt die Liste aus Suche und Microsoft-365-Copilot-Grounding (Entscheidung E-19) | die Suche beachtet Berechtigungen; wer alle Einträge lesen darf, könnte sonst über Suche oder Copilot personenbezogen auswerten |
+| Listenvalidierung | Rückmeldung Pflicht bei `Nicht weiterverfolgt` oder `nicht bestätigt` (Formel in `06_Bewertung/Reviewer-Pfad.md`), vom Skript gesetzt | Rückmeldepflicht technisch abgesichert |
 | Index | `EinreicherId`, `Status` | Filter der Flows und der Gremiumsansicht |
 | Navigation | Liste nicht im Schnellstart | Mitarbeitende greifen nur über Nora zu |
 | Mehrzeilige Felder | „Änderungen anhängen“ aus, nur Text (kein Rich Text) | saubere Übergabe an Flows |
@@ -116,8 +121,10 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 
 | Ansicht | Filter | Spalten | Zweck |
 |---|---|---|---|
-| `Zu bewerten` | `Innovationseinstufung` = `offen` und `Status` ≠ `Zurückgezogen` | Titel, Typ, KI-Bezug, Kurzbeschreibung, Umsetzungsklasse, Nutzenindikation, Status, Bereich, Created | Arbeitsliste des Gremiums. **Ohne** Einreicher-Spalten (Bewertung der Idee, nicht der Person) |
-| `Alle Einträge` | keiner | alle außer `StatusVorPause` | Ideenmanagement |
+| `Zu sichten` | `Status` = `Eingereicht`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Bereich, Created | Erstsichtung durch das Ideenmanagement innerhalb der Sichtungsfrist. **Ohne** Einreicher-Spalten |
+| `Zu bewerten` | `Innovationseinstufung` = `offen` und `Status` nicht `Zurückgezogen`, `Pausiert`, `Umgesetzt` oder `Nicht weiterverfolgt`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Umsetzungsklasse, Nutzenindikation, Status, Bereich, Created | Arbeitsliste des Gremiums. **Ohne** Einreicher-Spalten (Bewertung der Idee, nicht der Person) |
+| `Geändert nach Bewertung` | `GeaendertNachBewertung` = `Ja` | Titel, Status, Innovationseinstufung, Modified | Ergänzungen nach der Bewertung sichten, danach `Nein` setzen |
+| `Alle Einträge` | keiner (Standardansicht) | alle außer `StatusVorher` | Ideenmanagement |
 | `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und `Rueckmeldung` leer | Titel, Status, Innovationseinstufung, Rueckmeldung | Prozesskontrolle Rückmeldepflicht |
 
 Nicht angelegt werden Ansichten, die nach Einreicher gruppieren oder zählen.
@@ -126,12 +133,14 @@ Nicht angelegt werden Ansichten, die nach Einreicher gruppieren oder zählen.
 
 | Rolle | Recht auf die Liste | Umsetzung |
 |---|---|---|
-| Mitarbeitende | **keins** (Variante S und C1); nur eigene Elemente (Variante C2) | Zugriff ausschließlich über Nora und Flows |
-| Dienstkonto der Flows | Bearbeiten nur auf dieser Liste (inkl. Löschen für F4 `Loeschen`) | eigene Berechtigungsstufe auf Listenebene, Vererbung unterbrochen |
-| Gremium (AI Council) | eigene Berechtigungsstufe „Bewerten“: Elemente anzeigen und bearbeiten, **nicht löschen** | Sicherheitsgruppe `{{GREMIUM_GRUPPE}}` |
-| Ideenmanagement / Pipeline-Pflege | Bearbeiten | Sicherheitsgruppe `{{IDEENMANAGEMENT_GRUPPE}}` |
+| Mitarbeitende | **keins** (Variante S und C1); Variante C2: Stufe „Nora Mitwirken“ (Mitwirken ohne Löschen) mit Elementebene-Berechtigungen, also nur eigene Elemente | S, C1: Zugriff ausschließlich über Nora und Flows. C2: Gruppe nach Wahl des Auftraggebers (Skriptparameter `-MitarbeitendeLogin`) |
+| Dienstkonto der Flows | Mitwirken auf dieser Liste (inkl. Löschen für F4 `Loeschen`); C2: Stufe „Nora Dienstkonto“ = Mitwirken plus „Override List Behaviors“ | Berechtigung auf Listenebene, Vererbung unterbrochen; wird in allen Varianten gebraucht (F5, in C2 auch F7) |
+| Gremium (AI Council) | Stufe „Nora Bewerten“: Elemente anzeigen und bearbeiten, **nicht löschen**; C2 zusätzlich „Override List Behaviors“ | Sicherheitsgruppe `{{GREMIUM_GRUPPE}}` |
+| Ideenmanagement / Pipeline-Pflege | Mitwirken; C2: Stufe „Nora Pflege“ = Mitwirken plus „Override List Behaviors“ | Sicherheitsgruppe `{{IDEENMANAGEMENT_GRUPPE}}` |
 | Führungskräfte | kein Standardzugriff | Auswertungen nur aggregiert und ohne Personenbezug (BV-Regel) |
 | Administration | Vollzugriff | Site-Besitzer |
+
+Bei Elementebene-Berechtigungen sehen und bearbeiten nur Konten mit „Override List Behaviors“ fremde Einträge; die Stufen Mitwirken und Bearbeiten enthalten sie nicht. Ohne diese Ergänzung sähen Gremium, Ideenmanagement und Dienstkonto in C2 nur selbst angelegte Einträge (Spike C-4).
 
 Löschfristen und Anonymisierung regelt das Löschkonzept (`08_Governance/Datenschutz-Mitbestimmung-KI-VO.md`, Abschnitt Löschkonzept). Die Umsetzung erfolgt als geplanter Flow; die Fristen sind Konfigurationswerte des Auftraggebers.
 
@@ -147,8 +156,9 @@ Eigene Dokumentbibliothek auf derselben Site (oder einer eigenen Site), getrennt
 | `PipelineListe` | Liste | `Innovations-Pipeline` | Umgebungsvariable (Data source) |
 | `WissensUrl` | Bibliothek für Wissensquelle | `https://contoso.sharepoint.com/sites/innovation/Nora-Wissen` | Umgebungsvariable (Text), sofern im Harness verfügbar |
 | `Sichtungsstelle` | wer neue Einträge sichtet | `Team Ideenmanagement` | Umgebungsvariable (Text) |
-| `SichtungsfristText` | Servicezusage in Worten | `innerhalb von zwei Wochen` | Umgebungsvariable (Text) und Prompt-Platzhalter |
-| `KontaktInnovation` | Rückfallkontakt | `ideen@contoso.example` | Prompt-Platzhalter |
+| `DienstkontoUpn` | Anmeldename des Dienstkontos (F5, F7) | `svc-nora@contoso.example` | Umgebungsvariable (Text) |
+| `SichtungsfristText` | Servicezusage in Worten | `innerhalb von zwei Wochen` | nur Prompt-Platzhalter `{{SICHTUNGSFRIST}}` |
+| `KontaktInnovation` | Rückfallkontakt | `ideen@contoso.example` | nur Prompt-Platzhalter `{{KONTAKT_INNOVATION}}` |
 | `MaxEintraegeStatus` | max. Zeilen in F2 | `30` | Umgebungsvariable (Zahl/Decimal) |
 
 Die vollständige Liste der Prompt-Platzhalter steht in `03_Agenten/Nora/Konfigurationswerte.md`.
@@ -169,5 +179,6 @@ Existiert im Zieltenant bereits eine Liste nach dem v1-Schema, wird sie nicht um
 | `Einreicher` (E-Mail) | `Einreicher`, `EinreicherId`, `EinreicherName` | E-Mail per Office 365 Users auflösen: UPN, Objekt-ID, Anzeigename. Nicht auflösbar (ausgeschieden) → `EinreicherId` leer, Eintrag nur für das Ideenmanagement sichtbar; Löschkonzept beachten |
 | `LetzteAktualisierung` | entfällt | `Modified` der neuen Liste |
 | – | `Quelle` | leer lassen |
+| – | `StatusVorher`, `GeaendertNachBewertung` | leer bzw. `Nein` |
 
 Vor der Übernahme mit Datenschutz klären, ob Altbestände nach dem Löschkonzept zuerst bereinigt werden.

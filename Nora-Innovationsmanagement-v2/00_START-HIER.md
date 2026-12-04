@@ -25,7 +25,7 @@ Ein Dienstleister baut Nora in seinem Tenant und liefert eine Solution, die der 
 | `01_Auftrag` | Leistungsbeschreibung, Machbarkeits-Spike, Entscheidungsregister |
 | `02_Architektur` | drei Architekturbilder (PNG, SVG) mit Erläuterung; Quelle der Bilder in `Quelle/` |
 | `03_Agenten` | Anweisungen für Nora (Variante S und C), Beschreibung und Gesprächsstarter, Konfigurationswerte, Gesprächsleitfaden, Schnittstellenvertrag, Einrichtung, vier Spezialisten als `SKILL.md` |
-| `04_Daten-und-Flows` | Datenmodell (verbindlich für Spalten und Werte), Flow-Spezifikation F1 bis F5, Setup-Skript für Liste und Bibliothek, synthetische Testdaten mit Einspiel-Skript |
+| `04_Daten-und-Flows` | Datenmodell (verbindlich für Spalten und Werte), Flow-Spezifikation F1 bis F7 (F6 optional, F7 nur Schreibweg C2), Setup-Skript für Liste und Bibliothek, synthetische Testdaten mit Einspiel-Skript |
 | `05_Wissensbasis` | Mindestumfang des Wissenskompendiums, Recherche-Prompt, fiktives Testkompendium und Testdokument für die Tests |
 | `06_Bewertung` | Bewertung durch das Gremium mit verankerter Skala; Reviewer-Agent als Ausbaustufe |
 | `07_Test-und-Abnahme` | Testfälle, Evaluations-Testset (CSV), Abnahmeprotokoll |
@@ -40,6 +40,8 @@ Ein Dienstleister baut Nora in seinem Tenant und liefert eine Solution, die der 
 - **Nur Nora speichert**, immer nach Zustimmung der Person. Spezialisten liefern einen Datensatz nach Schnittstellenvertrag.
 - **Motivierend, nicht aufdringlich:** Die Gesprächsführung liegt in Nora selbst und gilt in allen Spezialisten.
 - **Bewertet wird die Idee, nie die Person.** Keine vorläufigen KI-Punktwerte in der Liste, keine Auswertungen je Person.
+- **Ein Dienstkonto in jeder Variante** für die Benachrichtigung F5 und je nach Schreibweg für F1 bis F4 bzw. F7; Rechte nur auf die Liste.
+- **Nach der Übergabe ist die DEV-Umgebung des Auftraggebers führend.** TEST und PROD erhalten Änderungen nur als neue Version der managed Solution.
 
 ## Was noch offen ist
 
@@ -47,6 +49,8 @@ Ein Dienstleister baut Nora in seinem Tenant und liefert eine Solution, die der 
 - **Platzhalterwerte** (`{{…}}`) setzt der Auftraggeber (`03_Agenten/Nora/Konfigurationswerte.md`).
 - **Entscheidungen** im Entscheidungsregister, vor allem Variante, Publisher, Löschfristen und Rechtsgrundlage.
 - **Rechtsangaben** in `08_Governance` sind mit „vor Zitat prüfen“ markiert, wo der Wortlaut nicht im Volltext geprüft werden konnte.
+- **PowerShell-Skripte** (`Innovations-Pipeline-Setup.ps1`, `Testdaten-einspielen.ps1`) wurden für dieses Paket nicht ausgeführt. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus und meldet Abweichungen (L8).
+- **Plattformstand:** Aussagen zu Copilot Studio, Power Platform und SharePoint beruhen auf Microsoft Learn, Stand 04.12.2026. Der Spike bestätigt sie im Zieltenant.
 
 ## Prüfung vor jeder Weitergabe
 

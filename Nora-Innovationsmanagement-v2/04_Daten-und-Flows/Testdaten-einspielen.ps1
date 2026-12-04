@@ -7,13 +7,18 @@
   Voraussetzungen:
     - Liste mit Innovations-Pipeline-Setup.ps1 angelegt (exakte interne Namen)
     - PnP.PowerShell, PnP-App wie im Setup-Skript
-    - Objekt-ID, UPN und Anzeigename der Testpersonen A und B aus Entra ID (C optional, z. B. mit Apostroph im UPN)
+    - Objekt-ID, UPN und Anzeigename der Testpersonen A, B und C aus Entra ID
+      (C ist Pflicht: UPN mit Apostroph, z. B. o'neill@<tenant>.onmicrosoft.com, Testfall SI-09)
 
   Beispiel:
     .\Testdaten-einspielen.ps1 -SiteUrl "https://<tenant>.sharepoint.com/sites/<testsite>" -ClientId "<app-id>" `
       -ObjektIdA "<guid>" -UpnA "einreicher1@<tenant>.onmicrosoft.com" -NameA "Testperson A" `
       -ObjektIdB "<guid>" -UpnB "einreicher2@<tenant>.onmicrosoft.com" -NameB "Testperson B" `
+      -ObjektIdC "<guid>" -UpnC "o'neill@<tenant>.onmicrosoft.com" -NameC "Testperson C" `
       -Testumgebung
+
+  Reihenfolge: Testfaelle R-01 bis R-03 und D-01 brauchen keine Testdaten; die Testdaten
+  treffen diese Eingaben bewusst nicht (keine Dublettenfrage).
 #>
 
 param(
@@ -27,8 +32,8 @@ param(
   [Parameter(Mandatory = $true)] [string]$ObjektIdB,
   [Parameter(Mandatory = $true)] [string]$UpnB,
   [string]$NameB = "Testperson B",
-  [string]$ObjektIdC,
-  [string]$UpnC,
+  [Parameter(Mandatory = $true)] [string]$ObjektIdC,
+  [Parameter(Mandatory = $true)] [string]$UpnC,
   [string]$NameC = "Testperson C",
   [switch]$Testumgebung
 )
@@ -39,9 +44,9 @@ if (-not $Testumgebung) { throw "Nur mit -Testumgebung ausfuehren." }
 $ersetzen = @{
   "<OID_A>" = $ObjektIdA.ToLower(); "<UPN_A>" = $UpnA.ToLower(); "<NAME_A>" = $NameA
   "<OID_B>" = $ObjektIdB.ToLower(); "<UPN_B>" = $UpnB.ToLower(); "<NAME_B>" = $NameB
+  "<OID_C>" = $ObjektIdC.ToLower(); "<UPN_C>" = $UpnC.ToLower(); "<NAME_C>" = $NameC
 }
-$mitC = [bool]($ObjektIdC -and $UpnC)
-if ($mitC) { $ersetzen["<OID_C>"] = $ObjektIdC.ToLower(); $ersetzen["<UPN_C>"] = $UpnC.ToLower(); $ersetzen["<NAME_C>"] = $NameC }
+if (-not $UpnC.Contains("'")) { Write-Warning "UPN von Testperson C enthaelt keinen Apostroph; Testfall SI-09 prueft dann nichts." }
 
 $zahlen = @("GremiumNeuartigkeit", "GremiumWert", "GremiumMachbarkeit")
 
@@ -56,7 +61,6 @@ if ($vorhanden -gt 0) {
 $zeilen = Import-Csv -Path $CsvPath -Delimiter ";" -Encoding UTF8
 $n = 0
 foreach ($z in $zeilen) {
-  if ($z.EinreicherId -eq "<OID_C>" -and -not $mitC) { continue }
   $werte = @{}
   foreach ($p in $z.PSObject.Properties) {
     $v = [string]$p.Value
@@ -66,6 +70,7 @@ foreach ($z in $zeilen) {
       { $zahlen -contains $_ } { $werte[$p.Name] = [int]$v; break }
       "BewertetAm"             { $werte[$p.Name] = [datetime]::ParseExact($v, "yyyy-MM-dd", $null); break }
       "Erfindungspruefung"     { $werte[$p.Name] = ($v -eq "Ja"); break }
+      "GeaendertNachBewertung" { $werte[$p.Name] = ($v -eq "Ja"); break }
       default                  { $werte[$p.Name] = $v }
     }
   }

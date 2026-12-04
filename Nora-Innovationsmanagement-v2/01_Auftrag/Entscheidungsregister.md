@@ -10,9 +10,9 @@ Status: **offen**, **entschieden**, **vorbelegt** (Paket enthält einen Vorschla
 |---|---|---|---|---|---|---|
 | E-01 | Harness-Variante | S (Standard-Harness) · C (Microsoft-Copilot-Harness) | beide gleichwertig; Empfehlung aus dem Spike | Produktverantwortung | QG1 | offen |
 | E-02 | Publisher und Präfix der Solution | Publisher des Auftraggebers · des Dienstleisters | Publisher und Präfix des Auftraggebers, Solution-Name `NoraInnovation` | Power-Platform-Admin | vor Baubeginn | vorbelegt |
-| E-03 | Schreibweg in Variante C | C1 Child Flow mit Dienstkonto · C2 Elementebene-Berechtigungen | C1; C2 nur bei akzeptiertem Restrisiko | Produktverantwortung mit IT-Sicherheit | QG1 | offen |
+| E-03 | Schreibweg in Variante C und Plattform-Bestätigung für F4 | C1 Child Flow mit Dienstkonto · C2 Elementebene-Berechtigungen mit Wächter F7; fehlt im Harness eine Plattform-Bestätigung (Spike C-9): Restrisiko akzeptieren · `Loeschen` per Hook sperren und über das Ideenmanagement abwickeln | C1; C2 nur bei akzeptiertem Restrisiko (direkte Änderungen in der Liste, Anlegen an F1 vorbei, Abhängigkeit von F7; `02_Architektur/Architektur-Erlaeuterung.md` 3.1) | Produktverantwortung mit IT-Sicherheit | QG1 | offen |
 | E-04 | Einbindung der aktuellen ECHO-Version | Connected Agent im selben Harness und in derselben Umgebung · Übernahme als Child Agent bzw. Skill · getrennter Aufruf durch die Person · Platzhalter bis K5 | abhängig vom Harness der aktuellen ECHO-Version (Spike X-1) | Produktverantwortung | QG1 | offen |
-| E-05 | Speicher- und Löschfristen der Ideen | je Status: zurückgezogen, nicht weiterverfolgt, umgesetzt | Werte des Auftraggebers; Muster in `08_Governance` | Datenschutz mit Betriebsrat | QG5 | offen |
+| E-05 | Speicher- und Löschfristen der Ideen; Umgang mit dem Papierkorb | je Status: zurückgezogen, nicht weiterverfolgt, umgesetzt; gelöschte Einträge bis zu 93 Tage im Papierkorb belassen · regelmäßig endgültig leeren | Werte des Auftraggebers; Papierkorb mit Standardfrist, im Löschkonzept genannt; Muster in `08_Governance` | Datenschutz mit Betriebsrat | QG5 | offen |
 | E-06 | Gesprächstranskripte | in Dataverse speichern mit Frist · nicht speichern | speichern mit kurzer Frist für Fehleranalyse, Rolle „Bot Transcript Viewer“ eng vergeben | Datenschutz mit Admin | QG4 | offen |
 | E-07 | Memory im Microsoft-Copilot-Harness | aus · an | aus | Datenschutz mit Betriebsrat | QG1 (nur Variante C) | vorbelegt |
 | E-08 | Allgemeines Modellwissen, Websuche, Modell und Flex Routing | je an/aus; Modellwahl | allgemeines Wissen aus, Websuche aus, freigegebenes EU-Modell, Flex Routing nach Vorgabe der IT | Produktverantwortung mit Datenschutz | QG3 | vorbelegt |
@@ -26,6 +26,8 @@ Status: **offen**, **entschieden**, **vorbelegt** (Paket enthält einen Vorschla
 | E-16 | Pilotgruppe und Ausrollen | Pilotbereich · alle | Pilot mit einem Bereich, dann schrittweise | Produktverantwortung | QG5 | offen |
 | E-17 | Übernahme des Bestands aus einer v1-Liste | ja (K2) · nein | abhängig vom Bestand; vorher Bereinigung nach Löschkonzept | Produktverantwortung mit Datenschutz | QG4 | offen |
 | E-18 | Zugriff des Gremiums auf Einreicher-Spalten | sichtbar in „Alle Einträge“ · nur Ideenmanagement | Ansicht „Zu bewerten“ ohne Einreicher; Spalten bleiben für Berechtigte in „Alle Einträge“ sichtbar | Produktverantwortung mit Betriebsrat | QG3 | vorbelegt |
+| E-19 | Liste aus Suche und Microsoft-365-Copilot-Grounding nehmen | Standard (Suche beachtet Berechtigungen) · Suchausschluss (Setup-Skript `-NoCrawl`) | Suchausschluss, wenn Konten mit Lesezugriff auf alle Einträge Auswertungen über Suche oder Copilot ausschließen sollen; sonst Standard | Produktverantwortung mit Datenschutz und Betriebsrat | QG3 | offen |
+| E-20 | Ergänzen einer Idee nach der Bewertung | nur anhängen mit Markierung `GeaendertNachBewertung` · gesperrt · frei | nur anhängen; Titel, Beschreibung und Einordnung bleiben, Ideenmanagement sichtet über die Ansicht „Geändert nach Bewertung“ (Flow-Spezifikation 5) | Produktverantwortung mit Ideenmanagement | QG2 | vorbelegt |
 
 ## Protokoll der Entscheidungen
 

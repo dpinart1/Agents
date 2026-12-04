@@ -6,11 +6,18 @@
   Legt an bzw. ergaenzt (idempotent, vorhandene Spalten werden nicht veraendert):
     - Liste "Innovations-Pipeline" mit allen Spalten in exakten internen Namen
     - Versionsverlauf (50 Hauptversionen), Anlagen aus, Indizes auf EinreicherId und Status
-    - Ansichten "Zu bewerten" und "Rueckmeldung fehlt", Standardansicht ohne StatusVorPause
+    - Standardansicht "Alle Einträge" (ohne StatusVorher), Ansichten "Zu sichten", "Zu bewerten",
+      "Rückmeldung fehlt" und "Geändert nach Bewertung"; vorhandene Ansichten werden auf Filter
+      und Spalten dieses Skripts gesetzt
+    - Listenvalidierung: Rueckmeldung Pflicht bei "Nicht weiterverfolgt" oder "nicht bestätigt"
     - Dokumentbibliothek "Nora-Wissen" fuer die Wissensquelle
   Optional:
     -SetPermissions          Berechtigungen nach Datenmodell.md, Abschnitt 5 (Vererbung wird unterbrochen!)
-    -ItemLevelPermissions    nur fuer Variante C2: Elementebene-Berechtigungen (nur eigene lesen/bearbeiten)
+    -ItemLevelPermissions    nur fuer Variante C2: Elementebene-Berechtigungen (nur eigene lesen/bearbeiten).
+                             Mit -SetPermissions erhalten Gremium, Ideenmanagement und Dienstkonto zusaetzlich
+                             "Override List Behaviors", Mitarbeitende (-MitarbeitendeLogin) die Stufe "Nora Mitwirken"
+    -NoCrawl                 Liste aus Suche und Microsoft-365-Copilot-Grounding nehmen (Entscheidung E-19)
+    -OhneValidierung         Listenvalidierung nicht setzen (nur nach Entscheidung des Auftraggebers)
 
   Voraussetzungen:
     PowerShell 7.4 oder neuer, Modul PnP.PowerShell (Install-Module PnP.PowerShell -Scope CurrentUser)
@@ -27,6 +34,8 @@
     Spaltennamen, auf die Flows und Data-Source-Umgebungsvariablen zugreifen.
     Auswahlwerte sind zeichengleich mit Datenmodell.md, Flows und Prompts (inkl. Umlaute).
     Datei ist UTF-8 mit BOM, damit Umlaute auch in Windows PowerShell korrekt gelesen werden.
+    Bestand aus einem frueheren Testlauf mit Spalte "StatusVorPause": Spalte von Hand loeschen,
+    Skript erneut ausfuehren (StatusVorher wird angelegt).
 
   Beispiel:
     .\Innovations-Pipeline-Setup.ps1 -SiteUrl "https://<tenant>.sharepoint.com/sites/<site>" -ClientId "<app-id>"
@@ -35,6 +44,8 @@
         -DienstkontoUpn "svc-nora@<tenant>.onmicrosoft.com" `
         -GremiumLogin "c:0t.c|tenant|<objectId-Gremiumsgruppe>" `
         -IdeenmanagementLogin "c:0t.c|tenant|<objectId-Ideenmanagementgruppe>"
+
+    Variante C2 zusaetzlich: -ItemLevelPermissions -MitarbeitendeLogin "c:0t.c|tenant|<objectId-Gruppe>"
 #>
 
 param(
@@ -46,7 +57,10 @@ param(
   [string]$DienstkontoUpn,
   [string]$GremiumLogin,
   [string]$IdeenmanagementLogin,
-  [switch]$ItemLevelPermissions
+  [switch]$ItemLevelPermissions,
+  [string]$MitarbeitendeLogin,
+  [switch]$NoCrawl,
+  [switch]$OhneValidierung
 )
 
 $ErrorActionPreference = "Stop"
@@ -97,6 +111,43 @@ function Get-BoolXml([string]$Internal, [string]$Display) {
   return "<Field Type=`"Boolean`" Name=`"$Internal`" StaticName=`"$Internal`" DisplayName=`"$(ConvertTo-XmlText $Display)`" Required=`"FALSE`"><Default>0</Default></Field>"
 }
 
+# Ansicht anlegen oder auf Filter und Spalten dieses Skripts setzen (idempotent)
+function Set-NoraView {
+  param([string]$Title, [string]$Query, [string[]]$Fields)
+  $v = Get-PnPView -List $ListName -Identity $Title -ErrorAction SilentlyContinue
+  if (-not $v) {
+    Add-PnPView -List $ListName -Title $Title -Query $Query -Fields $Fields | Out-Null
+    Write-Host "  + Ansicht '$Title' angelegt." -ForegroundColor Green
+  } else {
+    Set-PnPView -List $ListName -Identity $v.Id -Fields $Fields -Values @{ ViewQuery = $Query } | Out-Null
+    Write-Host "  . Ansicht '$Title' auf Vorgabe gesetzt."
+  }
+}
+
+# Berechtigungsstufe anlegen oder ergaenzen: Basis Mitwirken, ohne $Exclude, mit $Include
+function Set-NoraRole {
+  param([string]$Name, [string]$Description, [string[]]$Exclude = @(), [string[]]$Include = @())
+  $contribute = Get-PnPRoleDefinition | Where-Object { $_.RoleTypeKind -eq "Contributor" }
+  $rd = Get-PnPRoleDefinition -Identity $Name -ErrorAction SilentlyContinue
+  if (-not $rd) {
+    $p = @{ RoleName = $Name; Clone = $contribute; Description = $Description }
+    if ($Exclude.Count -gt 0) { $p.Exclude = $Exclude }
+    if ($Include.Count -gt 0) { $p.Include = $Include }
+    Add-PnPRoleDefinition @p | Out-Null
+    Write-Host "  + Berechtigungsstufe '$Name' angelegt." -ForegroundColor Green
+    return
+  }
+  # vorhandene Stufe (z. B. aus einem Lauf ohne -ItemLevelPermissions) um $Include ergaenzen
+  if ($Include.Count -gt 0) {
+    $bp = $rd.BasePermissions
+    foreach ($k in $Include) { $bp.Set([Microsoft.SharePoint.Client.PermissionKind]::$k) }
+    $rd.BasePermissions = $bp
+    $rd.Update()
+    Invoke-PnPQuery
+    Write-Host "  . Berechtigungsstufe '$Name' ergaenzt: $($Include -join ', ')."
+  }
+}
+
 # --- Spalten (Reihenfolge wie Datenmodell.md, Abschnitt 2) -----------------------------------
 # Fachliche Pflichtfelder setzen die Flows durch. In SharePoint ist nur "Titel" Pflicht, weil
 # "Update item" sonst bei jeder Aenderung alle Pflichtfelder neu verlangt.
@@ -117,7 +168,7 @@ Add-FieldXmlIfMissing "BusinessCase"     (Get-NoteXml "BusinessCase" "Business-C
 Add-FieldXmlIfMissing "Empfehlung"       (Get-ChoiceXml "Empfehlung" "Empfehlung" @("Umsetzen","Pilotieren","Vertiefen","Verwerfen"))
 # 2.3 Prozess und Rueckmeldung
 Add-FieldXmlIfMissing "Status"           (Get-ChoiceXml "Status" "Status" @("Eingereicht","In Prüfung","In Bearbeitung","Pilot","Umgesetzt","Pausiert","Zurückgezogen","Nicht weiterverfolgt") "Eingereicht")
-Add-FieldXmlIfMissing "StatusVorPause"   (Get-TextXml "StatusVorPause" "Status vor Pause")
+Add-FieldXmlIfMissing "StatusVorher"     (Get-TextXml "StatusVorher" "Status vorher")
 Add-FieldXmlIfMissing "Verantwortlicher" (Get-TextXml "Verantwortlicher" "Verantwortlich")
 Add-FieldXmlIfMissing "NaechsterSchritt" (Get-NoteXml "NaechsterSchritt" "Nächster Schritt")
 Add-FieldXmlIfMissing "Rueckmeldung"     (Get-NoteXml "Rueckmeldung" "Rückmeldung")
@@ -128,35 +179,64 @@ Add-FieldXmlIfMissing "GremiumWert"           (Get-NumberXml "GremiumWert" "Bewe
 Add-FieldXmlIfMissing "GremiumMachbarkeit"    (Get-NumberXml "GremiumMachbarkeit" "Bewertung Machbarkeit")
 Add-FieldXmlIfMissing "BewertetAm"            (Get-DateXml "BewertetAm" "Bewertet am")
 Add-FieldXmlIfMissing "Erfindungspruefung"    (Get-BoolXml "Erfindungspruefung" "Erfindungsprüfung")
+Add-FieldXmlIfMissing "GeaendertNachBewertung" (Get-BoolXml "GeaendertNachBewertung" "Geändert nach Bewertung")
 # 2.5 Identitaet (EinreicherId = Eigentuemerschluessel, Entra-Objekt-ID; Einreicher = UPN nur zur Kontaktaufnahme)
 Add-FieldXmlIfMissing "EinreicherId"     (Get-TextXml "EinreicherId" "Einreicher-ID" 36)
 Add-FieldXmlIfMissing "Einreicher"       (Get-TextXml "Einreicher" "Einreicher")
 Add-FieldXmlIfMissing "EinreicherName"   (Get-TextXml "EinreicherName" "Einreicher Name")
+
+if (Get-PnPField -List $ListName -Identity "StatusVorPause" -ErrorAction SilentlyContinue) {
+  Write-Warning "Spalte 'StatusVorPause' aus einem frueheren Stand gefunden. Flows nutzen 'StatusVorher'; alte Spalte nach Pruefung loeschen."
+}
 
 # --- Indizes ---------------------------------------------------------------------------------
 Set-PnPField -List $ListName -Identity "EinreicherId" -Values @{ Indexed = $true } | Out-Null
 Set-PnPField -List $ListName -Identity "Status"       -Values @{ Indexed = $true } | Out-Null
 Write-Host "Indizes auf EinreicherId und Status gesetzt."
 
-# --- Ansichten -------------------------------------------------------------------------------
-$defaultView = Get-PnPView -List $ListName | Where-Object { $_.DefaultView }
-$alleFelder = @("LinkTitle","Typ","Status","Innovationseinstufung","KIBezug","Kurzbeschreibung","Bereich","Quelle",
-                "Umsetzungsklasse","Nutzenindikation","Empfehlung","Verantwortlicher","NaechsterSchritt","Rueckmeldung",
-                "GremiumNeuartigkeit","GremiumWert","GremiumMachbarkeit","BewertetAm","Erfindungspruefung",
-                "Einreicher","EinreicherName","Created","Modified")
-Set-PnPView -List $ListName -Identity $defaultView.Id -Fields $alleFelder | Out-Null
+# --- Listeneinstellungen: Validierung, Suchindex ---------------------------------------------
+$l = Get-PnPList -Identity $ListName
+if (-not $OhneValidierung) {
+  $l.ValidationFormula = '=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rueckmeldung])),TRUE)'
+  $l.ValidationMessage = 'Bei "Nicht weiterverfolgt" oder "nicht bestätigt" ist eine Rückmeldung an die einreichende Person Pflicht.'
+  Write-Host "Listenvalidierung gesetzt (Rueckmeldung Pflicht)."
+}
+if ($NoCrawl) {
+  $l.NoCrawl = $true
+  Write-Host "Liste aus dem Suchindex genommen (NoCrawl)." -ForegroundColor Yellow
+}
+$l.Update()
+Invoke-PnPQuery
 
-if (-not (Get-PnPView -List $ListName -Identity "Zu bewerten" -ErrorAction SilentlyContinue)) {
-  $q = "<Where><And><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>offen</Value></Eq><Neq><FieldRef Name='Status'/><Value Type='Choice'>Zurückgezogen</Value></Neq></And></Where><OrderBy><FieldRef Name='Created' Ascending='TRUE'/></OrderBy>"
-  # Bewusst ohne Einreicher-Spalten: bewertet wird die Idee, nicht die Person.
-  Add-PnPView -List $ListName -Title "Zu bewerten" -Query $q -Fields @("LinkTitle","Typ","KIBezug","Kurzbeschreibung","Umsetzungsklasse","Nutzenindikation","Status","Bereich","Created") | Out-Null
-  Write-Host "  + Ansicht 'Zu bewerten' angelegt." -ForegroundColor Green
-}
-if (-not (Get-PnPView -List $ListName -Identity "Rückmeldung fehlt" -ErrorAction SilentlyContinue)) {
-  $q = "<Where><And><Or><Eq><FieldRef Name='Status'/><Value Type='Choice'>Nicht weiterverfolgt</Value></Eq><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>nicht bestätigt</Value></Eq></Or><IsNull><FieldRef Name='Rueckmeldung'/></IsNull></And></Where>"
-  Add-PnPView -List $ListName -Title "Rückmeldung fehlt" -Query $q -Fields @("LinkTitle","Status","Innovationseinstufung","Rueckmeldung","Modified") | Out-Null
-  Write-Host "  + Ansicht 'Rückmeldung fehlt' angelegt." -ForegroundColor Green
-}
+# --- Ansichten -------------------------------------------------------------------------------
+# Keine Ansichten, die nach Einreicher gruppieren oder zaehlen (Datenmodell.md, Abschnitt 4).
+Write-Host "Ansichten:"
+$defaultView = Get-PnPView -List $ListName | Where-Object { $_.DefaultView }
+$alleFelder = @("LinkTitle","Typ","Status","Innovationseinstufung","KIBezug","KIBegruendung","Kurzbeschreibung","Inhalt",
+                "Bereich","Quelle","Workshop","Umsetzungsklasse","Nutzenindikation","BusinessCase","Empfehlung",
+                "Verantwortlicher","NaechsterSchritt","Rueckmeldung","GremiumNeuartigkeit","GremiumWert","GremiumMachbarkeit",
+                "BewertetAm","Erfindungspruefung","GeaendertNachBewertung","EinreicherId","Einreicher","EinreicherName",
+                "Created","Modified")
+Set-PnPView -List $ListName -Identity $defaultView.Id -Fields $alleFelder -Values @{ Title = "Alle Einträge" } | Out-Null
+Write-Host "  . Standardansicht 'Alle Einträge' gesetzt (ohne StatusVorher)."
+
+# Bewusst ohne Einreicher-Spalten: gesichtet und bewertet wird die Idee, nicht die Person.
+$qSichten = "<Where><Eq><FieldRef Name='Status'/><Value Type='Choice'>Eingereicht</Value></Eq></Where><OrderBy><FieldRef Name='Created' Ascending='TRUE'/></OrderBy>"
+Set-NoraView "Zu sichten" $qSichten @("LinkTitle","Typ","KIBezug","Kurzbeschreibung","Bereich","Created")
+
+$qBewerten = "<Where><And><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>offen</Value></Eq>" +
+             "<And><Neq><FieldRef Name='Status'/><Value Type='Choice'>Zurückgezogen</Value></Neq>" +
+             "<And><Neq><FieldRef Name='Status'/><Value Type='Choice'>Pausiert</Value></Neq>" +
+             "<And><Neq><FieldRef Name='Status'/><Value Type='Choice'>Umgesetzt</Value></Neq>" +
+             "<Neq><FieldRef Name='Status'/><Value Type='Choice'>Nicht weiterverfolgt</Value></Neq>" +
+             "</And></And></And></And></Where><OrderBy><FieldRef Name='Created' Ascending='TRUE'/></OrderBy>"
+Set-NoraView "Zu bewerten" $qBewerten @("LinkTitle","Typ","KIBezug","Kurzbeschreibung","Umsetzungsklasse","Nutzenindikation","Status","Bereich","Created")
+
+$qRueck = "<Where><And><Or><Eq><FieldRef Name='Status'/><Value Type='Choice'>Nicht weiterverfolgt</Value></Eq><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>nicht bestätigt</Value></Eq></Or><IsNull><FieldRef Name='Rueckmeldung'/></IsNull></And></Where>"
+Set-NoraView "Rückmeldung fehlt" $qRueck @("LinkTitle","Status","Innovationseinstufung","Rueckmeldung","Modified")
+
+$qGeaendert = "<Where><Eq><FieldRef Name='GeaendertNachBewertung'/><Value Type='Boolean'>1</Value></Eq></Where><OrderBy><FieldRef Name='Modified' Ascending='FALSE'/></OrderBy>"
+Set-NoraView "Geändert nach Bewertung" $qGeaendert @("LinkTitle","Status","Innovationseinstufung","Modified")
 
 # --- Wissensbibliothek -----------------------------------------------------------------------
 if (-not (Get-PnPList -Identity $WissenName -ErrorAction SilentlyContinue)) {
@@ -169,6 +249,9 @@ if ($ItemLevelPermissions) {
   # 2 = nur eigene Elemente lesen / nur eigene Elemente erstellen und bearbeiten
   Set-PnPList -Identity $ListName -ReadSecurity 2 -WriteSecurity 2 | Out-Null
   Write-Host "Elementebene-Berechtigungen gesetzt (Variante C2)." -ForegroundColor Yellow
+  if (-not $SetPermissions) {
+    Write-Warning "Ohne -SetPermissions sehen Gremium, Ideenmanagement und Dienstkonto nur selbst angelegte Einträge. Skript mit -SetPermissions erneut ausfuehren."
+  }
 }
 
 # --- Optionale Berechtigungen (Datenmodell.md, Abschnitt 5) ----------------------------------
@@ -176,19 +259,38 @@ if ($SetPermissions) {
   if (-not $DienstkontoUpn -or -not $GremiumLogin -or -not $IdeenmanagementLogin) {
     throw "Fuer -SetPermissions werden -DienstkontoUpn, -GremiumLogin und -IdeenmanagementLogin benoetigt."
   }
-  Write-Host "Berechtigungen: Vererbung der Liste wird unterbrochen (Besitzer der Site behalten Vollzugriff)." -ForegroundColor Yellow
-  $contribute = Get-PnPRoleDefinition | Where-Object { $_.RoleTypeKind -eq "Contributor" }
-  $rolle = "Nora Bewerten"
-  if (-not (Get-PnPRoleDefinition -Identity $rolle -ErrorAction SilentlyContinue)) {
-    Add-PnPRoleDefinition -RoleName $rolle -Clone $contribute -Exclude DeleteListItems, DeleteVersions -Description "Elemente anzeigen und bearbeiten, nicht loeschen (Nora-Gremium)" | Out-Null
+  if ($ItemLevelPermissions -and -not $MitarbeitendeLogin) {
+    throw "Fuer Variante C2 (-ItemLevelPermissions) wird -MitarbeitendeLogin benoetigt (Gruppe der Nutzenden)."
   }
+  Write-Host "Berechtigungen: Vererbung der Liste wird unterbrochen (Besitzer der Site behalten Vollzugriff)." -ForegroundColor Yellow
+
+  # "Override List Behaviors" heisst in der API CancelCheckout. Nur in C2 noetig: ohne dieses Recht
+  # sehen Konten bei Elementebene-Berechtigungen nur eigene Eintraege.
+  $override = if ($ItemLevelPermissions) { @("CancelCheckout") } else { @() }
+  Set-NoraRole -Name "Nora Bewerten" -Description "Elemente anzeigen und bearbeiten, nicht loeschen (Nora-Gremium)" `
+               -Exclude @("DeleteListItems","DeleteVersions") -Include $override
+  if ($ItemLevelPermissions) {
+    Set-NoraRole -Name "Nora Dienstkonto" -Description "Mitwirken mit Override List Behaviors (Nora-Flows, C2)" -Include $override
+    Set-NoraRole -Name "Nora Pflege" -Description "Mitwirken mit Override List Behaviors (Ideenmanagement, C2)" -Include $override
+    Set-NoraRole -Name "Nora Mitwirken" -Description "Eigene Elemente anlegen und bearbeiten, nicht loeschen (Mitarbeitende, C2)" `
+                 -Exclude @("DeleteListItems","DeleteVersions")
+    $rolleDienst = "Nora Dienstkonto"
+    $rollePflege = "Nora Pflege"
+  } else {
+    $rolleDienst = (Get-PnPRoleDefinition | Where-Object { $_.RoleTypeKind -eq "Contributor" }).Name
+    $rollePflege = $rolleDienst
+  }
+
   Set-PnPList -Identity $ListName -BreakRoleInheritance -CopyRoleAssignments:$false | Out-Null
   $owners = Get-PnPGroup -AssociatedOwnerGroup
   Set-PnPListPermission -Identity $ListName -Group $owners -AddRole (Get-PnPRoleDefinition | Where-Object { $_.RoleTypeKind -eq "Administrator" }).Name
-  Set-PnPListPermission -Identity $ListName -User $DienstkontoUpn       -AddRole $contribute.Name
-  Set-PnPListPermission -Identity $ListName -User $IdeenmanagementLogin -AddRole $contribute.Name
-  Set-PnPListPermission -Identity $ListName -User $GremiumLogin         -AddRole $rolle
-  Write-Host "Berechtigungen gesetzt. Bitte in den Listeneinstellungen pruefen." -ForegroundColor Green
+  Set-PnPListPermission -Identity $ListName -User $DienstkontoUpn       -AddRole $rolleDienst
+  Set-PnPListPermission -Identity $ListName -User $IdeenmanagementLogin -AddRole $rollePflege
+  Set-PnPListPermission -Identity $ListName -User $GremiumLogin         -AddRole "Nora Bewerten"
+  if ($ItemLevelPermissions) {
+    Set-PnPListPermission -Identity $ListName -User $MitarbeitendeLogin -AddRole "Nora Mitwirken"
+  }
+  Write-Host "Berechtigungen gesetzt. Bitte in den Listeneinstellungen pruefen (Spike C-4 in Variante C2)." -ForegroundColor Green
 }
 
 Write-Host "`nFertig. Liste '$ListName' (v2) ist bereit. Naechster Schritt: Umgebungsvariablen SharePointSite und PipelineListe setzen." -ForegroundColor Cyan

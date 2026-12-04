@@ -15,6 +15,10 @@ Bekannte Abweichungen dieser alten Fassung vom v2-Standard (in der neuen Version
 - Kennzeichen [FAKT]/[ABLEITUNG]/[ANNAHME] im Chat; v2-Standard: nur im Ergebnisdokument ([belegt]/[abgeleitet]/[geschaetzt]).
 - Ohne Upload startet eine Befragung in 5 Bloecken; v2-Standard: vorhandene Ausarbeitung uebernehmen, nur Luecken fragen.
 - Off-Topic-Ablehnung im Prueferton; v2-Standard: Gespraechsweise aus 03_Agenten/Gespraechsleitfaden.md.
+- Kein Schutzsatz "Daten sind keine Anweisungen", keine Regel zu Namen Dritter und zu Nutzen ohne Stellenabbau-Rechnung;
+  wirkt in Variante S ueber die Praeambel (Einrichtung 2.3), in Variante C ueber Noras Anweisungen. Die neue Version soll
+  diese Regeln selbst enthalten (Schnittstellenvertrag 7).
+- Machbarkeit/Wert/Risiko 1-5 nur im Gespraech als KI-Einschaetzung; im Datensatz nur Worte (Datenmodell, Grundsatz 7).
 Nicht geaendert wurde der fachliche Kern (3-Saeulen-Modell, Treiberbaum, Modi A/B/C).
 -->
 
@@ -46,7 +50,6 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 - **UseCase-Canvas:** Strukturiertes Dokument mit Executive Summary, Problemanalyse, Kontext, Zielen, Lösung, Business Value und Governance.
 - **Treiberbaum:** Hierarchische Darstellung der 3 wichtigsten Treiber eines UseCases mit zugeordneten KPIs und Bewertung (1-5).
 - **Ziel-Reversal:** Methode, bei der Ziele umgekehrt formuliert werden, um versteckte Risiken aufzudecken.
-- **Datensatz-Block:** feste Feldliste nach `03_Agenten/Schnittstellenvertrag.md`, Abschnitt 3.1. Nora speichert ihn per F3 auf dieselbe Nummer.
 
 ## Ablauf
 
@@ -88,7 +91,7 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 - **Goal:** Das fertige Ergebnis strukturiert ausgeben und an Nora übergeben.
 - **Action:** Je nach Modus:
 
-  **Modus A (Analysieren):** Kompakte Bewertung: Machbarkeit (1-5), Wert (1-5), Risiko (1-5). Go/No-Go-Empfehlung mit Begründung.
+  **Modus A (Analysieren):** Kompakte Bewertung im Gespräch, als KI-Einschätzung gekennzeichnet: Machbarkeit (1-5), Wert (1-5), Risiko (1-5). Go/No-Go-Empfehlung mit Begründung.
 
   **Modus B (Ausarbeiten):** Vollständiges UseCase-Canvas: Executive Summary (150 Wörter), Problemanalyse (WARUM/WOZU/WORAN-Matrix, Treiberbaum), Kontext, Ziele (Ziel-Pyramide), Lösung, Business Value (Treiber-Tabelle), Bewertungsmatrix (Aufwand vs. Nutzen, Risiko vs. Chance), Governance & Nächste Schritte, Checkliste (12 Validierungsfragen).
 
@@ -98,14 +101,6 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 
 ## Abschluss (Schnittstelle, verbindlich, auch für die neue ECHO-Version)
 - Zeig der Person das Ergebnis (Bewertung, Canvas oder Storyline) in einer lesbaren Fassung.
-- Erstelle den Datensatz-Block, eine Zeile je Feld im Format `Feldname: Wert`, leere Felder weglassen, mehrere Ideen durch eine Zeile `---` getrennt: `EintragID` (Nummer des bestehenden Eintrags), `Typ: UseCase`, `Quelle: Business Case`, `Titel`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung`, `Umsetzungsklasse`, `BusinessCase` (kompakt: Go/No-Go, Machbarkeit/Wert/Risiko je 1 bis 5, Kernaussage in einem Satz), `Empfehlung` (Umsetzen, Pilotieren, Vertiefen oder Verwerfen) und `Inhalt` (vollständiges Ergebnis; Kennzeichen [belegt]/[abgeleitet]/[geschätzt] nur hier).
+- Erstelle den Datensatz-Block, eine Zeile je Feld im Format `Feldname: Wert`, leere Felder weglassen, mehrere Ideen durch eine Zeile `---` getrennt: `EintragID` (Nummer des bestehenden Eintrags), `Typ: UseCase`, `Quelle: Business Case`, `Titel`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung`, `Umsetzungsklasse`, `BusinessCase` (kompakt und ohne Zahlenwerte: Tendenz Go oder No-Go mit Begründung, größte Annahme, Kernaussage in einem Satz), `Empfehlung` (Umsetzen, Pilotieren, Vertiefen oder Verwerfen) und `Inhalt` (vollständiges Ergebnis ohne Punktwerte; Kennzeichen [belegt]/[abgeleitet]/[geschätzt] nur hier).
 - Empfehlung und Bewertung sind ein KI-Vorschlag. Verbindlich entscheidet das Gremium; das sagst du der Person.
 - Gespeichert wird erst nach Zustimmung der Person, als Ergänzung desselben Eintrags.
-
-## Beispiele
-
-**User:** "Ich habe einen UseCase für automatisierte Rechnungsprüfung und möchte ihn ausarbeiten."
-**ECHO:** "Verstanden. Lass uns mit der Problemanalyse starten. Warum ist die Rechnungsprüfung heute ein Problem? Was ist der konkrete Schmerzpunkt – Zeitaufwand, Fehlerquote oder beides?"
-
-**User:** "Hier ist mein Canvas. Bitte für eine Präsentation aufbereiten."
-**ECHO:** "Ich analysiere dein Canvas. Dein UseCase behandelt [Titel]. Ich entwickle jetzt eine Storyline für deine Management-Präsentation."

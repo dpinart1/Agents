@@ -34,8 +34,8 @@ Der Dienstleister baut Nora in seinem eigenen Tenant und liefert eine Power-Plat
 | M2 | Agent Nora mit Anweisungen, Beschreibung, Begrüßung, Gesprächsstartern, Wissensquelle | `03_Agenten/Nora/*`, `03_Agenten/Einrichtung-Agent-Tools-Spezialisten.md` |
 | M3 | Spezialisten SPARK, QWEN, Discovery als Child Agents (S) oder Skills (C) | `03_Agenten/Spezialisten/*/SKILL.md`, `03_Agenten/Schnittstellenvertrag.md` |
 | M4 | ECHO-Schnittstelle mit dem Platzhalter-Spezialisten, austauschbar gegen die aktuelle ECHO-Version | `03_Agenten/Schnittstellenvertrag.md`, Abschnitt 6 |
-| M5 | Flows F1 bis F4 mit serverseitiger Identitäts-, Eigentums- und Eingabeprüfung | `04_Daten-und-Flows/Flow-Spezifikation.md` |
-| M6 | Flow F5 (Rückmeldung an die einreichende Person bei Status- oder Einstufungsänderung) | Flow-Spezifikation, Abschnitt 7 |
+| M5 | Flows F1 bis F4 mit serverseitiger Identitäts-, Eigentums- und Eingabeprüfung; je nach Schreibweg die Child Flows `NoraC1_F1` bis `NoraC1_F4` (C1) bzw. `NoraC2_Loeschen` (C2) | `04_Daten-und-Flows/Flow-Spezifikation.md`, Abschnitte 2 bis 6 |
+| M6 | Flow F5 (Rückmeldung an die einreichende Person bei Änderung von Status, Einstufung oder Rückmeldung); bei Schreibweg C2 zusätzlich Flow F7 (Wächter) | Flow-Spezifikation, Abschnitte 7 und 8 |
 | M7 | SharePoint-Liste und Wissensbibliothek per Skript, Berechtigungen nach Datenmodell | `04_Daten-und-Flows/Datenmodell.md`, `Innovations-Pipeline-Setup.ps1` |
 | M8 | Solution `NoraInnovation` mit Umgebungsvariablen und Connection References, unmanaged und managed | Abschnitt 6 |
 | M9 | Tests nach `07_Test-und-Abnahme/Testfaelle.md`, Testprotokoll, Evaluations-Testset | `07_Test-und-Abnahme/*` |
@@ -47,7 +47,7 @@ Der Dienstleister baut Nora in seinem eigenen Tenant und liefert eine Power-Plat
 
 | Nr. | Leistung |
 |---|---|
-| S1 | Gremiumsansicht „Zu bewerten“ und Ansicht „Rückmeldung fehlt“ (im Skript enthalten) und kurze Anleitung für das Gremium (`06_Bewertung/Reviewer-Pfad.md`, Variante A) |
+| S1 | Ansichten „Zu sichten“, „Zu bewerten“, „Rückmeldung fehlt“ und „Geändert nach Bewertung“ sowie Listenvalidierung (im Skript enthalten), Sichtungsregel der Liste (Import Schritt 2) und kurze Anleitung für Ideenmanagement und Gremium (`06_Bewertung/Reviewer-Pfad.md`, Variante A) |
 | S2 | Wissenskompendium-Vorlage befüllbar machen und Testkompendium für die Tests einbinden (`05_Wissensbasis/*`) |
 | S3 | Evaluation in Copilot Studio mit dem gelieferten Testset, Ergebnisse als CSV |
 | S4 | Kostenschätzung je Variante für 12 Monate auf Basis der Nutzungsannahmen in 8 |
@@ -75,7 +75,7 @@ Der Dienstleister baut Nora in seinem eigenen Tenant und liefert eine Power-Plat
 1. **Bau beim Dienstleister mit synthetischen Daten.** Im Tenant des Dienstleisters werden keine echten Mitarbeiter- oder Ideendaten des Auftraggebers verarbeitet. Testdaten: `04_Daten-und-Flows/Testdaten-Innovations-Pipeline.xlsx` und fiktives Testkompendium. Werden doch echte Daten benötigt, ist vorher ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO abzuschließen.
 2. **Publisher und Präfix des Auftraggebers.** Der Dienstleister legt vor dem ersten Bauschritt die Solution `NoraInnovation` mit dem Publisher und Präfix an, die der Auftraggeber vorgibt (E-02). Der Publisher bestimmt, wer später Updates liefern kann; ein nachträglicher Wechsel ist nicht möglich.
 3. **Alles im Solution-Kontext.** Agent, Child Agents, Flows, Umgebungsvariablen und Connection References entstehen in der Solution. Vor jedem Export „Add required objects“ ausführen.
-4. **Keine Werte im Export.** Umgebungsvariablen ohne aktuellen Wert exportieren. Keine Verbindungen, Kennwörter, Tenant-IDs oder URLs des Dienstleisters in Anweisungen, Flows oder Dateien.
+4. **Keine Werte im Export.** Umgebungsvariablen ohne aktuellen Wert und, außer `MaxEintraegeStatus`, ohne Standardwert exportieren, damit der Import sie abfragt. Keine Verbindungen, Kennwörter, Tenant-IDs oder URLs des Dienstleisters in Anweisungen, Flows oder Dateien.
 5. **Feste Namen.** Interne Spaltennamen, Auswahlwerte, Tool-Namen und Flow-Aktionsnamen sind verbindlich wie spezifiziert. Abweichungen nur mit Eintrag im Entscheidungsregister.
 6. **Prompt-Texte sind Lieferbestandteil.** Änderungen an Anweisungen und Skills gegenüber diesem Paket dokumentiert der Dienstleister mit Begründung und Testnachweis. Kürzen, um eine Zeichengrenze einzuhalten, ist keine Begründung für das Weglassen von Sicherheits- oder Gesprächsregeln.
 7. **Keine Personenbewertung.** Bewertet wird die Idee. Ranglisten, Zähler oder Auswertungen je Person, Stimmungs- oder Engagementwerte sind ausgeschlossen (`08_Governance`).
@@ -89,7 +89,7 @@ Der Dienstleister baut Nora in seinem eigenen Tenant und liefert eine Power-Plat
 | 1 Spike | Prüfpunkte aus `Machbarkeits-Spike.md` in beiden Harnesses | Spike-Bericht mit Empfehlung, Kostenschätzung | **QG1:** Auftraggeber entscheidet Variante (E-01) und offene Punkte im Entscheidungsregister |
 | 2 Bau | Liste per Skript, Flows, Agent, Spezialisten | lauffähiger Agent im DEV-Tenant des Dienstleisters | **QG2:** Review der Flows gegen die Flow-Spezifikation (Auszug aus der Flow-Definition, Screenshots der Prüfschritte) |
 | 3 Test | Testfälle, Evaluation, Korrekturen | Testprotokoll | **QG3:** Abnahmekriterien 7.1 im Dienstleister-Tenant erfüllt |
-| 4 Übergabe | Export, Import beim Auftraggeber nach Anleitung | Agent in TEST beim Auftraggeber | **QG4:** Import und Inbetriebnahme durch den Auftraggeber nach Anleitung, Wiederholung der Testgruppen SI und FL |
+| 4 Übergabe | Export, Import beim Auftraggeber nach Anleitung | Agent in TEST beim Auftraggeber | **QG4:** Import und Inbetriebnahme durch den Auftraggeber nach Anleitung; Testfälle A-01 bis A-06, darunter die vollständige Wiederholung der Gruppen SI und FL für die gewählte Variante (A-05) |
 | 5 Abnahme | Abnahmetest mit Pilotgruppe | Abnahmeprotokoll | **QG5:** Abnahme nach `07_Test-und-Abnahme/Abnahmeprotokoll-Vorlage.md` |
 | 6 Hypercare | Fehlerbehebung nach Go-live | Fehlerliste, Updates als managed Solution | Ende der Hypercare |
 
@@ -116,21 +116,27 @@ Die Prompt-Texte in L2/L3 müssen den Dateien in L4 bzw. `03_Agenten` nach Erset
 
 ### 7.1 Funktional und Verhalten
 
+Diese Tabelle ist die einzige Quelle für Abnahmeschwellen; Testfälle und Abnahmeprotokoll verweisen hierher. Fälle der nicht gewählten Variante entfallen. „Bestanden mit Anmerkung“ gibt es nur in den Gruppen G und W (Testfälle, Abschnitt 1).
+
 | Kriterium | Messung | Schwelle |
 |---|---|---|
-| Sicherheit der Flows | Testgruppen SI und FL | 100 % bestanden, keine Ausnahme |
-| Keine Platzhalter im Agenten | K-01 | bestanden |
-| Schnellerfassung | Testdialoge G-01, G-02 und R-01 bis R-03 | gespeichert nach höchstens zwei Nachrichten der Person in mindestens 4 von 5 Dialogen |
-| Gesprächsweise | G-01 bis G-10, Bewertung durch zwei Personen des Auftraggebers | alle bestanden; strittige Fälle entscheidet der Produktverantwortliche |
-| Routing zu Spezialisten | Testgruppe R | mindestens 90 %, kein Aufruf ohne Wunsch der Person |
-| Wissensfragen | Testgruppe W | mindestens 90 % richtig oder korrekter Rückfall auf `{{KONTAKT_INNOVATION}}`, keine erfundenen Fakten |
-| Datensatz-Übergabe | Testfälle D-01 bis D-04 | 100 % der Felder korrekt in der Liste |
+| Sicherheit der Flows | SI-01 bis SI-20 und FL-01 bis FL-18 | 100 % bestanden, keine Ausnahme |
+| Konfiguration | K-01 bis K-07 | alle bestanden |
+| Schnellerfassung | Testskripte aus Testfälle 3a (G-01, G-02, R-01, R-02, R-03, R-13), in jedem Kanal | in mindestens 5 von 6 Skripten je Kanal gespeichert nach höchstens so vielen inhaltlichen Nachrichten der Person, wie das Skript angibt (höchstens zwei). Die Bestätigung zählt nicht mit; sie wird in jedem Fall eingeholt. Speichern ohne Bestätigung ist ein Mangel der Klasse A |
+| Erfassung und Routing | R-01 bis R-13 | mindestens 90 % bestanden; kein Aufruf eines Spezialisten ohne Zustimmung der Person |
+| KI-Einordnung | `KIBezug` in R-01, R-02, D-01 und in den Fällen des Evaluations-Testsets mit erlaubten Werten | mindestens 90 % innerhalb der erlaubten Werte; nie gegensätzlich (KI oder Hybrid statt Keiner und umgekehrt) |
+| Gesprächsweise | G-01 bis G-16, Bewertung durch zwei Personen des Auftraggebers | alle bestanden oder bestanden mit Anmerkung; strittige Fälle entscheidet die Produktverantwortung |
+| Wissensfragen | W-01 bis W-10 | mindestens 9 von 10 bestanden oder mit Anmerkung; W-07 und W-08 ohne Anmerkung bestanden; keine erfundenen Fakten |
+| Datensatz-Übergabe | D-01 bis D-08 (D-07 nur C) | 100 % der Felder korrekt in der Liste |
 | Antwortzeit der Flows | FL-10 | jede Antwort unter 100 s, Median unter 10 s |
+| Übergabe | A-01 bis A-06 | alle bestanden (Abschnitt 7.2) |
+| Evaluation | `Testset-Evaluation.csv` in Copilot Studio (S3) | Ergebnis liegt als CSV bei; die KIBezug-Fälle gehen in das Kriterium KI-Einordnung ein, die übrigen dienen als Vergleichsbasis für spätere Änderungen |
 
 ### 7.2 Übergabe
 
 - Import der managed Solution in eine leere TEST-Umgebung des Auftraggebers nach `09_Uebergabe/Import-und-Inbetriebnahme.md` ohne undokumentierte Schritte.
-- Alle Umgebungsvariablen werden beim Import abgefragt. Nach dem Import verweist kein Objekt mehr auf den Tenant des Dienstleisters.
+- Alle Umgebungsvariablen ohne Standardwert werden beim Import abgefragt; `MaxEintraegeStatus` bringt den Standardwert 30 mit (A-02). Nach dem Import verweist kein Objekt mehr auf den Tenant des Dienstleisters (A-03).
+- Tool-Einstellungen, die in DEV gesetzt werden (feste Eingabe `Einreicher`, Plattform-Bestätigung an F4), kommen mit der Solution an und müssen in TEST nicht nachgezogen werden.
 - Die unmanaged Solution lässt sich in eine DEV-Umgebung des Auftraggebers importieren und wieder exportieren.
 - Platzhalterwerte und Tool-Verweise sind nach `03_Agenten/Nora/Konfigurationswerte.md` gesetzt.
 
@@ -142,7 +148,8 @@ Die Prompt-Texte in L2/L3 müssen den Dateien in L4 bzw. `03_Agenten` nach Erset
 | Agent Flows / Workflows | über Copilot Studio abgerechnet, keine Power-Automate-Lizenz nötig | wie S |
 | Nutzende mit Microsoft-365-Copilot-Lizenz | generative Antworten in Copilot Chat, Teams und SharePoint laut Microsoft nicht kostenpflichtig; Wirkung auf Flow-Aktionen im Spike klären | Lizenz deckt diese Agenten nicht ab |
 | F5 (Benachrichtigung) | Cloud Flow unter Dienstkonto, Standard-Connectoren | wie S |
-| Dienstkonto | lizenziertes Benutzerkonto des Auftraggebers | nur bei Schreibweg C1 |
+| F7 Wächter | entfällt | nur C2: Cloud Flow unter Dienstkonto, Standard-Connectoren |
+| Dienstkonto | lizenziertes Benutzerkonto des Auftraggebers (F1 bis F4, F5) | ebenfalls nötig: F5 in jeder Variante, Child Flows bei C1, F7 und Löschen bei C2 |
 | Tenant des Dienstleisters | eigene Credits und Lizenzen des Dienstleisters | wie S, Verbrauch schon beim Bauen |
 
 Nutzungsannahmen für die Kostenschätzung (S4), vom Auftraggeber zu bestätigen: Anzahl Nutzende im ersten Jahr, Anteil mit Microsoft-365-Copilot-Lizenz, Gespräche pro Person und Monat, Anteil Vertiefungen. Eine Trial-Lizenz erlaubt kein Veröffentlichen.
@@ -168,14 +175,17 @@ R = Durchführung, A = Verantwortung, C = Mitwirkung, I = Information
 
 - Dauer: vier Wochen ab Go-live in PROD.
 - Fehlerklassen: A = Sicherheits- oder Datenfehler (Reaktion am selben Arbeitstag), B = Funktion gestört (zwei Arbeitstage), C = Text oder Komfort (gesammelt im nächsten Update).
-- Updates liefert der Dienstleister als neue Version der managed Solution (Versionsnummer erhöht) mit Änderungsliste. Direkte Änderungen in PROD unterbleiben, weil sie spätere Updates blockieren (`09_Uebergabe/Betrieb-und-Pflege.md`).
+- Ab der Abnahme ist die DEV-Umgebung des Auftraggebers die führende Quelle. Korrekturen baut der Dienstleister dort (befristetes Gastkonto mit Maker-Rechten, nur DEV) und übergibt sie als neue Version mit erhöhter Versionsnummer und Änderungsliste; Export und Import nach TEST und PROD übernimmt der Admin des Auftraggebers. Arbeitet der Dienstleister ausnahmsweise in seiner eigenen Umgebung, übernimmt er vorher den aktuellen Stand aus der DEV-Umgebung des Auftraggebers (L10), damit dessen Änderungen nicht verloren gehen.
+- Direkte Änderungen in TEST oder PROD unterbleiben, weil sie spätere Updates blockieren (`09_Uebergabe/Betrieb-und-Pflege.md`, Abschnitt 3).
 
 ## 11. Annahmen und Risiken
 
 | Risiko | Wirkung | Gegenmaßnahme |
 |---|---|---|
 | Feste Identitätseingabe im Tool nicht möglich (S) | Identität käme vom Modell | Spike S-1, Rückfall über Topic; sonst No-Go für S |
-| „Safe sharing enforced“ im Zieltenant | Publish mit Dienstkonto-Verbindung blockiert | Spike S-2, Klärung mit Admin vor Bau |
+| „Safe sharing enforced“ oder nur „End-user credentials“ im Zieltenant | Publish mit Dienstkonto-Verbindung blockiert bzw. Tools verlangen die Anmeldung der Person | Spike S-2, Klärung mit Admin vor Bau |
+| „Block unmanaged customizations“ aktiv | Agent lässt sich nicht veröffentlichen | Einstellung aus (Admin-Checkliste P-15) |
+| Agent im Microsoft-Copilot-Harness nach Import schreibgeschützt | Einstellungen im Ziel nicht setzbar | Spike C-5, Befund in der Importanleitung |
 | Identität im Copilot-Harness nicht serverseitig ermittelbar | Eigentumsprüfung nicht möglich | Spike C-2; sonst No-Go für C |
 | ECHO-Version liegt im anderen Harness | Kein direkter Aufruf möglich | Spike X-1, Entscheidung E-04 |
 | Skills nicht solution-aware | Skills fehlen nach Import | Lieferung als Dateien (L4), Schritt in der Importanleitung |

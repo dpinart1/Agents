@@ -2,7 +2,7 @@
 
 ## Version 2.0 (04.12.2026): Übergabepaket für den Dienstleister
 
-Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2026) vollständig. Grundlage war eine Prüfung des v1-Pakets mit mehreren unabhängigen Prüfdurchläufen und eine Recherche zum aktuellen Stand von Copilot Studio (Stand 04.12.2026).
+Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2026) vollständig. Grundlage war eine Prüfung des v1-Pakets mit mehreren unabhängigen Prüfdurchläufen und eine Recherche zum aktuellen Stand von Copilot Studio (Stand 04.12.2026). Der Entwurf von v2 wurde danach ein zweites Mal unabhängig gegengeprüft; die Ergebnisse stehen im Abschnitt „Gegenprüfung des v2-Entwurfs“.
 
 ### Ziel und Struktur
 
@@ -22,15 +22,17 @@ Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2
 | Scopes mit Fehlerpfad, jeder Pfad endet mit einer Antwort an den Agenten | In v1 endete der Flow bei einer ungültigen Nummer ohne Antwort |
 | Eingabeprüfung aller Auswahlwerte, Secure inputs/outputs, feste ASCII-Aktionsnamen | ungültige Werte und Freitexte im Ausführungsverlauf waren in v1 nicht behandelt |
 | Gremium ohne Löschrecht; Mitarbeitende ohne direkten Listenzugriff (S, C1) | Berechtigungen waren in v1 nur grob beschrieben |
+| Dienstkonto in allen Varianten, Anmeldename als Umgebungsvariable `DienstkontoUpn` | F5 (und in C2 F7) müssen alle Einträge lesen; der SharePoint-Connector kennt keinen Service Principal |
 
 ### Funktionen
 
 | Änderung | Grund |
 |---|---|
 | Neuer Flow F3 „Eintrag ergänzen“ | Das v1-Konzept sah vor, dass derselbe Eintrag von der Idee zur Ausarbeitung reift. Es gab dafür aber nur einen Flow zum Anlegen; eine Ausarbeitung hätte einen zweiten Eintrag erzeugt |
-| F4 mit Fortsetzen, Reaktivieren und Löschen (nur unbewertet) | v1 kannte nur Pausieren und Zurückziehen; Löschen auf Wunsch fehlte (Betroffenenrechte) |
-| Neuer Flow F5: Nachricht an die einreichende Person bei Status- oder Einstufungsänderung, Feld `Rueckmeldung` | in v1 erfuhr die Person nur auf Nachfrage, was aus ihrer Idee wurde |
-| Schnellerfassung: gespeichert nach höchstens zwei Nachrichten, Nora formuliert Titel und Beschreibung selbst | Kernziel „niederschwellig“; v1 führte über vier Modi, die Nora auch im Gespräch nannte („Modus 3“) |
+| F4 mit Fortsetzen, Reaktivieren und Löschen; Löschen, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war | v1 kannte nur Pausieren und Zurückziehen; Löschen auf Wunsch fehlte (Betroffenenrechte) |
+| Neuer Flow F5: eine Nachricht an die einreichende Person, wenn Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung ändern; Feld `Rueckmeldung` | in v1 erfuhr die Person nur auf Nachfrage, was aus ihrer Idee wurde |
+| Neuer Flow F7 (nur Schreibweg C2): Wächter für direkte Änderungen in der Liste | in C2 können Mitarbeitende eigene Einträge an den Flows vorbei ändern |
+| Schnellerfassung: gespeichert nach höchstens zwei inhaltlichen Nachrichten der Person (die Bestätigung zählt nicht mit und entfällt nie), Nora formuliert Titel und Beschreibung selbst | Kernziel „niederschwellig“; v1 führte über vier Modi, die Nora auch im Gespräch nannte („Modus 3“) |
 | KI-Bezug um `Keiner` und `Offen` erweitert, mit Begründung in `KIBegruendung` | in v1 musste jede Idee KI, Automation oder Hybrid sein; organisatorische Ideen passten nicht |
 | Gesprächsführung in Nora selbst (Gesprächsleitfaden, gemeinsamer Abschnitt in allen Spezialisten) | Motivation ohne Druck muss in jeder Antwort wirken, nicht in einem eigenen Teilgespräch |
 | Schnittstellenvertrag mit Datensatz-Format für alle Spezialisten | v1 hatte kein einheitliches Rückgabeformat; Speichern hing vom jeweiligen Prompt ab |
@@ -48,7 +50,7 @@ Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2
 | Status `Abgelehnt`, Einstufung `abgelehnt` | `Nicht weiterverfolgt`, `nicht bestätigt`, mit Pflicht zur Rückmeldung | auch nicht bestätigte Ideen können umgesetzt werden; Begründung für die Person |
 | `Einreicher` (E-Mail) | `EinreicherId` (Objekt-ID) + `Einreicher` (UPN) + `EinreicherName` | siehe Sicherheit |
 | `LetzteAktualisierung` | entfällt (`Modified`) | Systemspalte genügt |
-| – | `Quelle`, `Workshop`, `Bereich`, `Nutzenindikation`, `StatusVorPause`, `Rueckmeldung`, Gremiumsfelder 1 bis 5, `BewertetAm`, `Erfindungspruefung` | Nachvollziehbarkeit, Fortsetzen nach Pause, Gremiumsbewertung, Erfindungsweiche |
+| – | `Quelle` (Herkunft des aktuellen Stands: F1 setzt die Erfassung, F3 die letzte Vertiefung), `Workshop`, `Bereich`, `Nutzenindikation`, `StatusVorher`, `GeaendertNachBewertung`, `Rueckmeldung`, Gremiumsfelder 1 bis 5, `BewertetAm`, `Erfindungspruefung` | Nachvollziehbarkeit, Wiederherstellen des Status nach Pause oder Zurückziehen, Ergänzungen nach der Bewertung sichtbar machen, Gremiumsbewertung, Erfindungsweiche |
 
 Übernahme eines v1-Bestands: `04_Daten-und-Flows/Datenmodell.md`, Abschnitt 8.
 
@@ -57,7 +59,7 @@ Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2
 | Änderung | Grund |
 |---|---|
 | Liste nur per Skript; Excel-Importweg entfällt | ein Import aus Excel erzeugt abweichende interne Spaltennamen |
-| Skript mit Indizes, Ansichten, Berechtigungsstufe „Nora Bewerten“, Option für Elementebene-Berechtigungen, UTF-8 mit BOM | vollständige und wiederholbare Einrichtung |
+| Skript mit Indizes, fünf Ansichten („Alle Einträge“, „Zu sichten“, „Zu bewerten“, „Rückmeldung fehlt“, „Geändert nach Bewertung“), Listenvalidierung für die Rückmeldepflicht, Berechtigungsstufen „Nora Bewerten“ und für C2 „Nora Mitwirken“, „Nora Pflege“, „Nora Dienstkonto“, Option für Elementebene-Berechtigungen und Suchausschluss (`-NoCrawl`, E-19), UTF-8 mit BOM | vollständige und wiederholbare Einrichtung |
 | Testdaten synthetisch mit Platzhaltern für Testpersonen | die v1-Beispieldatei enthielt eine personenbezogene Beispieladresse |
 
 ### Governance
@@ -67,6 +69,32 @@ Version 2.0 ersetzt das v1-Paket („Nora-Innovationsmanagement“, Stand Juni 2
 | Ordner `08_Governance` mit Vorlagen für Datenschutzhinweis, VVT, DSFA-Schwellwert, Eckpunkte Betriebsvereinbarung, Löschkonzept, KI-Verordnung und Admin-Checkliste | v1 enthielt dazu keine Unterlagen |
 | Keine Bewertung von Personen als Grundsatz in Datenmodell, Prompts und Ansichten; Gremiumsansicht ohne Einreicher | Mitbestimmung und Einordnung nach KI-Verordnung |
 | Recherche-Prompt nur für interne, freigegebene Werkzeuge; Ansprechstellen als Rollen | v1 sah die Recherche mit internen Dokumenten in beliebigen Werkzeugen vor |
+
+### Gegenprüfung des v2-Entwurfs
+
+Der v2-Entwurf wurde von mehreren unabhängigen Prüfdurchläufen gegengelesen, getrennt nach Flows und Sicherheit, Prompts und Gesprächsführung, Daten und Setup, Übergabe und Governance. Plattformaussagen wurden gegen Microsoft Learn geprüft (Stand 04.12.2026). Wesentliche Korrekturen:
+
+| Befund | Korrektur |
+|---|---|
+| Ein „Pre tool use“-Hook im Microsoft-Copilot-Harness kann die Identität nicht sicher liefern (keine garantierten Metadaten, Fehlermodus „Continue“) | Identität in Variante C ausschließlich im Workflow über „Get my profile (V2)“ (Flow-Spezifikation 2.3, Spike C-2) |
+| Neben „Sharing agents with embedded maker credentials“ kann auch „Control maker credential options“ Maker-Credentials verhindern | beide Einstellungen in Spike S-2, Admin-Checkliste P-09 und Importanleitung |
+| „Block unmanaged customizations“ war als Schutz gegen Änderungen in TEST und PROD vorgesehen; laut Microsoft lässt sich dann kein Copilot-Studio-Agent veröffentlichen | Einstellung aus (P-15); Schutz über managed Solution und eng vergebene Bearbeitungsrechte (P-14, SI-19) |
+| Klassische SharePoint-Benachrichtigungen („Alerts“) hat Microsoft ab Juli 2026 abgeschaltet | Sichtung über eine SharePoint-Regel der Liste oder einen kleinen Flow, dazu die Ansicht „Zu sichten“ |
+| C2: Mitarbeitende konnten mit „Mitwirken“ löschen; Gremium, Ideenmanagement und Dienstkonto sahen ohne „Override List Behaviors“ fremde Einträge nicht | Stufe „Nora Mitwirken“ ohne Löschen, Stufen mit „Override List Behaviors“, Löschen über Child Flow `NoraC2_Loeschen`, Wächter F7 |
+| Löschen nach einer Bewertung war über Pausieren oder Zurückziehen erreichbar; Fortsetzen stellte nur den Status vor einer Pause wieder her | `StatusVorher` für Pausieren und Zurückziehen, Löschprüfung schließt ihn ein; Papierkorb (93 Tage) im Löschkonzept |
+| F3 konnte bewertete Ideen ändern, ohne dass das Gremium es bemerkt | nach der Bewertung nur Anhängen, Kennzeichen `GeaendertNachBewertung`, Ansicht „Geändert nach Bewertung“ |
+| F5 schickte bei Einstufung, Status und Rückmeldung bis zu drei Nachrichten | Bündelung über fünf Minuten, eine Nachricht mit dem Endstand (FL-12, FL-13) |
+| Speicherfrage doppelt (Spezialist und Nora) | Spezialist fragt einmal; kommt ein Datensatz zurück, speichert Nora ohne erneute Frage (Schnittstellenvertrag, Spike S-3) |
+| Datenhinweis kam erst nach der Zustimmung und nannte die Protokollierung nicht | Hinweis vor der ersten Speicher- oder Vertiefungsfrage, wortgleich in Nora und `08_Governance`, mit `{{TRANSKRIPT_FRIST}}` (G-11) |
+| ECHO-Punktwerte wären im Datensatz gelandet | `BusinessCase` in Worten ohne Zahlenwerte; Punktwerte nur im Gespräch als KI-Einschätzung |
+| Abnahmeschwellen standen an mehreren Stellen mit abweichenden Werten | eine Schwellentabelle in Leistungsbeschreibung 7.1; Testskripte für die Schnellerfassung (Testfälle 3a); KI-Einordnung mit erlaubten Werten im Evaluations-Testset |
+| Umgebungsvariablen mit Standardwert fragt der Import nicht ab | Export ohne Standardwert außer `MaxEintraegeStatus` (Konfigurationswerte, A-02) |
+| Nach der Übergabe war offen, wo Änderungen entstehen | DEV-Umgebung des Auftraggebers ist führend; Dienstleister arbeitet dort oder übernimmt vorher deren Stand (Leistungsbeschreibung 10, Betrieb 3) |
+| Testdaten kollidierten mit den Erfassungstests | Testdaten so gewählt, dass R-01 bis R-03 und D-01 keinen Eintrag treffen; R-09 nutzt einen nicht ausgearbeiteten Eintrag |
+
+Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-20, FL-12 bis FL-18 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
+
+Nicht geprüft: Die PowerShell-Skripte wurden nicht ausgeführt und nicht mit einem PowerShell-Parser geprüft. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus.
 
 ### Nicht übernommen
 

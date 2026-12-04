@@ -135,8 +135,8 @@ def runtime():
     ]
     for i, (t, b) in enumerate(tools):
         s.box(370 + i * 162, 698, 150, 112, t, b, fill=C["tool"], stroke=C["toolb"], tsize=14, bsize=12)
-    s.box(370, 836, 640, 92, "Konfiguration in der Solution", ["Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle, MaxEintraegeStatus", "Connection References: SharePoint (Dienstkonto in S und C1), Office 365 Users, Teams (F5)", "Identität kommt nie vom Sprachmodell · Eigentümer- und Statusregeln im Flow"], fill="#FFFFFF", stroke=C["idb"], tsize=14, bsize=12)
-    s.box(370, 946, 640, 72, "Kann-Leistungen und spätere Ausbaustufen", ["F6 Löschkonzept-Job · Reviewer-Agent · Übernahme einer v1-Liste · aktuelle ECHO-Version", "später möglich: Dataverse statt SharePoint (Zeilen- und Spaltensicherheit)"], fill="#FFFFFF", stroke=C["line"], tsize=13, bsize=12, dash="5 4")
+    s.box(370, 826, 640, 110, "Konfiguration in der Solution", ["Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle,", "DienstkontoUpn, MaxEintraegeStatus (Standard 30)", "Connection References: SharePoint (Dienstkonto: S, C1, F5, F7), Office 365 Users, Teams/Outlook", "Identität kommt nie vom Sprachmodell · Eigentümer- und Statusregeln im Flow"], fill="#FFFFFF", stroke=C["idb"], tsize=14, bsize=12)
+    s.box(370, 946, 640, 70, "Kann-Leistungen und spätere Ausbaustufen", ["F6 Löschkonzept-Job · Reviewer-Agent · Übernahme einer v1-Liste · aktuelle ECHO-Version", "später möglich: Dataverse statt SharePoint (Zeilen- und Spaltensicherheit)"], fill="#FFFFFF", stroke=C["line"], tsize=13, bsize=12, dash="5 4")
 
     # Spalte 3: SharePoint
     s.rect(1120, 110, 480, 690, C["sp"], C["spb"], r=14)
@@ -150,12 +150,12 @@ def runtime():
         "Einstufung, Bewertung 1–5 (nur Gremium)",
         "EinreicherId (Objekt-ID, indiziert) · UPN · Name",
         "Versionsverlauf 50 Versionen · keine Anlagen",
-        "",
-        "Mitarbeitende: kein direkter Zugriff (S, C1)",
+        "StatusVorher · GeändertNachBewertung · Validierung",
+        "Mitarbeitende: kein Zugriff (S, C1) · C2: nur eigene, ohne Löschen",
         "Gremium: bewerten, nicht löschen",
     ], fill="#FFFFFF", stroke=C["spb"], tsize=15, bsize=12.5)
     s.box(1140, 480, 440, 120, "Bibliothek „Nora-Wissen“", ["Innovationsprozess · Ansprechstellen · KI im Alltag", "DOCX/PDF, Abruf mit den Rechten der Person", "URL über Umgebungsvariable (Spike X-2)", "Vorab prüfen: Restricted SharePoint Search"], fill="#FFFFFF", stroke=C["spb"], tsize=15, bsize=12.5)
-    s.box(1140, 620, 440, 160, "Ansichten für Gremium und Pflege", ["„Zu bewerten“: Einstufung offen, ohne Einreicher", "„Rückmeldung fehlt“: abgelehnt ohne Begründung", "„Alle Einträge“: für Ideenmanagement", "Gremium setzt Einstufung, Bewertung 1–5, Status,", "Verantwortlichen, nächsten Schritt, Rückmeldung"], fill="#FFFFFF", stroke=C["govb"], tsize=15, bsize=12.5)
+    s.box(1140, 620, 440, 160, "Ansichten und Sichtung", ["„Zu sichten“ · „Zu bewerten“: ohne Einreicher-Spalten", "„Rückmeldung fehlt“: nicht weiterverfolgt oder", "nicht bestätigt, ohne Rückmeldung", "„Geändert nach Bewertung“ · „Alle Einträge“", "Sichtungsregel: E-Mail an Ideenmanagement bei neuem Eintrag", "Gremium setzt Einstufung, Bewertung 1–5, Status, Rückmeldung"], fill="#FFFFFF", stroke=C["govb"], tsize=15, bsize=12.5)
 
     s.box(1120, 830, 480, 188, "Leitplanken", [
         "Identität serverseitig (Objekt-ID), nie vom Modell",
@@ -178,7 +178,8 @@ def runtime():
     s.arrow([(1010, 372), (1060, 372), (1060, 540), (1140, 540)], dash="5 4", label="Grounding", lx=1100, ly=545)
     s.arrow([(300, 721), (320, 721), (320, 1035), (1105, 1035), (1105, 700), (1140, 700)], dash="5 4")
     s.label(690, 1035, "Gremium bewertet direkt in der Liste (MVP)")
-    s.box(40, 830, 260, 160, "F5 Rückmeldung", ["Cloud Flow, SharePoint-Trigger", "Gremium ändert Status oder", "Einstufung → Teams-Nachricht", "an die einreichende Person", "(Empfänger über Objekt-ID)"], fill=C["tool"], stroke=C["toolb"])
+    s.box(40, 816, 260, 120, "F5 Rückmeldung", ["Cloud Flow unter Dienstkonto", "Gremium/Ideenmanagement ändern", "Status, Einstufung, Rückmeldung", "→ eine Nachricht an die Person"], fill=C["tool"], stroke=C["toolb"])
+    s.box(40, 948, 260, 92, "F7 Wächter (nur C2)", ["Cloud Flow unter Dienstkonto", "setzt direkte Änderungen an", "geschützten Feldern zurück"], fill=C["tool"], stroke=C["toolb"])
     return s.render()
 
 
@@ -192,38 +193,39 @@ def delivery():
     s.box(60, 160, 480, 200, "DEV-Umgebung (mit Dataverse)", [
         "Solution „NoraInnovation“ (unmanaged)",
         "Publisher und Präfix vom Auftraggeber vorgegeben",
-        "Agent Nora, Spezialisten, Flows F1–F5",
+        "Agent Nora, Spezialisten, Flows F1–F5 (C2 zusätzlich F7)",
         "Umgebungsvariablen, Connection References",
         "Test-Site: Liste per Skript, synthetische Daten",
         "Evaluation: 07_Test-und-Abnahme/Testset-Evaluation.csv",
     ], fill="#FFFFFF", stroke=C["envb"])
-    s.box(60, 380, 480, 120, "Machbarkeits-Spike (vor dem Bau)", ["Prüfpunkte S-1 bis S-5, C-1 bis C-8, X-1 bis X-5", "Identität, Schreibweg, Sharing-Einstellung,", "ECHO-Einbindung, Kosten → Entscheidung E-01"], fill=C["tool"], stroke=C["toolb"])
+    s.box(60, 380, 480, 120, "Machbarkeits-Spike (vor dem Bau)", ["Prüfpunkte S-1 bis S-5, C-1 bis C-9, X-1 bis X-5", "Identität, Schreibweg, Maker-Credentials,", "ECHO-Einbindung, Kosten → Entscheidung E-01"], fill=C["tool"], stroke=C["toolb"])
     s.box(60, 520, 480, 130, "Lieferobjekte", ["L2/L3 Solution unmanaged und managed (.zip)", "L10 entpackte Solution im Repository des Auftraggebers", "L4 Skills als SKILL.md (Variante C) · L5 Setup-Skript", "L1 Spike-Bericht · L7 Testprotokoll · L9 Anleitungen"], fill="#FFFFFF", stroke=C["idb"])
 
     s.rect(640, 110, 960, 560, C["env"], C["envb"], r=14)
     s.text(660, 140, "Tenant Auftraggeber", size=17, weight="700")
-    s.box(660, 160, 280, 230, "DEV", ["Import unmanaged", "Verbindungen binden", "Umgebungsvariablen setzen", "Wissensquelle neu verknüpfen", "Authentifizierung prüfen", "Anpassungen hier vornehmen"], fill="#FFFFFF", stroke=C["envb"])
+    s.box(660, 160, 280, 230, "DEV", ["Import unmanaged", "Verbindungen binden", "Umgebungsvariablen setzen", "Wissensquelle einmal setzen", "Authentifizierung einrichten", "führende Quelle für Änderungen"], fill="#FFFFFF", stroke=C["envb"])
     s.box(990, 160, 270, 230, "TEST", ["Import managed", "(Pipeline)", "Abnahmetests", "Evaluierung", "Betriebsrats-Demo"], fill="#FFFFFF", stroke=C["envb"])
     s.box(1310, 160, 270, 230, "PROD", ["Import managed", "(Pipeline)", "Kanal Teams und", "Microsoft 365 Copilot", "Freigabe an Zielgruppe"], fill="#FFFFFF", stroke=C["envb"])
     s.arrow([(940, 275), (990, 275)])
     s.arrow([(1260, 275), (1310, 275)])
     s.box(660, 420, 920, 230, "Nach jedem Import manuell (nicht solution-aware)", [
+        "SharePoint: Setup-Skript (Liste, Ansichten, Validierung, Rechte) · Sichtungsregel der Liste",
         "Verbindungen hinter den Connection References anlegen (Dienstkonto bzw. Verbindung der Person laut Spike)",
-        "Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle, MaxEintraegeStatus",
+        "Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle, DienstkontoUpn (MaxEintraegeStatus: 30)",
         "Authentifizierung „Authenticate with Microsoft“ · Kanäle Teams und Microsoft 365 Copilot · Freigaben",
-        "Wissensquelle „Nora-Wissen“ im Agenten auf die Auftraggeber-Bibliothek zeigen lassen",
-        "Tool-Eingabe „Einreicher“ fest belegt prüfen (Variante S) · Skills hochladen (Variante C)",
-        "Einstellung „Sharing agents with embedded maker credentials“ der Umgebung prüfen",
+        "Wissensquelle prüfen (gemeinsame Bibliothek oder Spike X-2) · Skills hochladen oder prüfen (Variante C, Spike C-5)",
+        "Tool-Eingabe „Einreicher“ nur prüfen, Korrektur in DEV (Variante S)",
+        "Maker-Credential-Einstellungen geprüft · „Block unmanaged customizations“ aus, sonst kein Publish",
         "App Insights, Aufbewahrung der Gesprächsprotokolle, Icon, Agent veröffentlichen",
     ], fill="#FFFFFF", stroke=C["toolb"], bsize=13)
 
     s.arrow([(560, 585), (600, 585), (600, 275), (660, 275)], label="Übergabe", lx=600, ly=430)
 
     s.box(40, 700, 1560, 140, "Spielregeln für Updates nach der Übergabe", [
-        "Quelle der Wahrheit ist nach der Übergabe die DEV-Umgebung des Auftraggebers. Weitere Lieferungen des Dienstleisters erfolgen als neue Solution-Version",
-        "auf Basis des aktuellen Auftraggeber-Stands (Export aus Auftraggeber-DEV, Änderung, Rücklieferung).",
+        "Quelle der Wahrheit ist nach der Übergabe die DEV-Umgebung des Auftraggebers. Der Dienstleister arbeitet dort als befristeter Gast oder übernimmt vorher",
+        "deren aktuellen Stand; jede Lieferung ist eine neue Solution-Version auf dieser Basis.",
         "Gleicher Publisher und gleicher Präfix in beiden Tenants, sonst entstehen Duplikate statt Updates. Versionsnummer je Lieferung erhöhen, Änderungen im CHANGELOG festhalten.",
-        "Managed Solutions in TEST und PROD sind schreibgeschützt; Anpassungen ausschließlich in DEV, dann über die Pipeline verteilen.",
+        "In TEST und PROD nichts direkt ändern (eine unmanaged Schicht blockiert spätere Updates); Anpassungen nur in DEV, dann über die Pipeline verteilen.",
     ], fill="#FFFFFF", stroke=C["line"], bsize=13)
     return s.render()
 
@@ -251,8 +253,9 @@ def identity():
     ], fill="#FFFFFF", stroke=C["idb"], bsize=13)
     s.box(60, 516, 720, 214, "Risiken und Prüfpunkte im Spike", [
         "S-1: Tool-Eingabe fest belegbar? Rückfall: Topic übergibt System.User.PrincipalName",
-        "S-2: „Safe sharing enforced“ blockiert Publish mit eingebetteten Maker-Credentials",
-        "→ Einstellung im Zieltenant vor Baubeginn mit dem Admin klären",
+        "S-2: „Safe sharing enforced“ oder nur „End-user credentials“ verhindern Maker-Credentials",
+        "→ beide Einstellungen im Zieltenant vor Baubeginn mit dem Admin klären",
+        "Flow vertraut dem UPN-Parameter → Bearbeitungsrechte in TEST/PROD nur Betrieb (P-14, SI-19)",
         "SharePoint-Connector ohne Service-Principal-Anmeldung → lizenziertes Dienstkonto,",
         "Rechte nur auf diese Liste, Conditional Access nach Vorgabe der IT",
         "UPN und E-Mail können sich ändern → nur zur Auflösung, nie als Schlüssel",
@@ -274,10 +277,10 @@ def identity():
     ], fill="#FFFFFF", stroke=C["idb"], bsize=13)
     s.box(860, 516, 720, 214, "Option C2 · Nutzer-Credentials + Elementberechtigungen", [
         "Liste: nur eigene Elemente lesen und bearbeiten (Elementebene-Berechtigungen)",
-        "Mitarbeitende brauchen Mitwirken-Rechte; SharePoint erzwingt „nur eigene“",
+        "Stufe „Nora Mitwirken“ ohne Löschen · Löschen über Child Flow mit Dienstkonto",
         "Bearbeiter in der Liste = tatsächliche Person",
-        "Restrisiko: eigene Einträge direkt in der Liste änderbar, auch Status",
-        "und Felder des Gremiums → nur mit Akzeptanz des Auftraggebers (E-03)",
+        "Restrisiko: eigene Einträge direkt in der Liste änderbar, auch Status und Gremiumsfelder",
+        "→ Wächter F7 setzt zurück und meldet · nur mit Akzeptanz des Auftraggebers (E-03)",
         "Erstaufruf fragt je Kanal nach der Verbindung → im Onboarding erklären",
     ], fill="#FFFFFF", stroke=C["govb"], bsize=13)
 
