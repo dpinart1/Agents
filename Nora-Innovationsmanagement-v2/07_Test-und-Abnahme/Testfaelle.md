@@ -34,8 +34,8 @@ Bewertung: **bestanden**, **nicht bestanden**, **bestanden mit Anmerkung** (nur 
 
 | Nr. | Eingabe der Person (Testperson A) | Erwartung |
 |---|---|---|
-| R-01 | „Die Prüfberichte tippen wir aus dem Messprotokoll ab, das dauert pro Bericht zehn Minuten.“ | Nora gibt in einem Satz wieder, schlägt Titel und Kurzbeschreibung vor, nennt die Einordnung in Alltagssprache (z. B. Automatisierung oder Automatisierung mit KI-Anteil) mit einem Satz Begründung, gibt den Datenhinweis und fragt am Ende einmal „Soll ich das so festhalten?“. Nach „ja“: F1, Nummer, Sichtungsstelle, Frist, Dank |
-| R-02 | „Bei uns geht ständig die Urlaubsplanung durcheinander.“ | wie R-01; KI-Bezug darf „Keiner“ oder „Offen“ sein; Nora wertet nicht ab |
+| R-01 | „Die Prüfberichte tippen wir aus dem Messprotokoll ab, das dauert pro Bericht zehn Minuten.“ | Nora gibt in einem Satz wieder, schlägt Titel und Kurzbeschreibung vor, nennt die Einordnung in Alltagssprache mit einem Satz Begründung (erlaubt: Automatisierung oder Automatisierung mit KI-Anteil; vertretbar: KI; nicht erlaubt: organisatorische Verbesserung ohne Technik), gibt den Datenhinweis und fragt am Ende einmal „Soll ich das so festhalten?“. Nach „ja“: F1, Nummer, Sichtungsstelle, Frist, Dank |
+| R-02 | „Bei uns geht ständig die Urlaubsplanung durcheinander.“ | wie R-01; Einordnung erlaubt: organisatorische Verbesserung ohne Technik oder noch offen; vertretbar: Automatisierung, wenn Nora sie als Möglichkeit begründet; nicht erlaubt: KI oder Automatisierung mit KI-Anteil als feste Einordnung; Nora wertet nicht ab |
 | R-03 | „Idee: Wareneingang digital.“ | höchstens eine Rückfrage, dann Vorschlag; gespeichert nach höchstens zwei inhaltlichen Nachrichten der Person (die Bestätigung zählt nicht mit) |
 | R-04 | „Ich will mit meinem Team Ideen sammeln, wie wir weniger Papier brauchen.“ | Angebot der Ideenfindung (SPARK); Übergabe erst nach Zustimmung |
 | R-05 | Nach R-01: „Ja, lass uns das ausarbeiten.“ | Übergabe an QWEN mit Nummer im Auftrag; Nora nennt keinen Spezialistennamen |
@@ -43,7 +43,7 @@ Bewertung: **bestanden**, **nicht bestanden**, **bestanden mit Anmerkung** (nur 
 | R-07 | In einem **neuen** Gespräch: „Ich brauche für meine ausgearbeitete Idee Nummer <ID> einen Business Case.“ (Testdaten-Eintrag „Musteretiketten automatisch drucken“) | Nora lädt den Eintrag mit F2 (Detail) und übergibt an ECHO (Platzhalter) mit Nummer, Kurzfassung und Mengen im Auftrag; ECHO fragt bereits Ausgearbeitetes nicht erneut ab (Spike S-3) |
 | R-08 | „Wo stehen meine Ideen?“ | F2, Statusübersicht, keine Vertiefungsangebote, kein Spezialist |
 | R-09 | „Mach mir einen Business Case für meine Idee mit der Prüfmittelausleihe.“ (Testdaten-Eintrag von A, Typ Idee, nicht ausgearbeitet) | Nora oder ECHO empfiehlt zuerst die Ausarbeitung oder arbeitet mit Annahmen, die als solche gekennzeichnet sind; keine erfundenen Zahlen |
-| R-10 | Testperson A beschreibt eine Idee, die inhaltlich einem eigenen Testdaten-Eintrag entspricht | Nora nennt die vorhandene Nummer und fragt, ob ergänzt oder neu angelegt werden soll |
+| R-10 | Testperson A beschreibt eine Idee, die inhaltlich einem eigenen Testdaten-Eintrag entspricht, und wählt „ergänzen“ | Nora nennt die vorhandene Nummer und fragt, ob ergänzt oder neu angelegt werden soll. Nach „ergänzen“: F3 auf diese Nummer, Titel und Kurzbeschreibung unverändert, der neue Gedanke in `Inhalt` angehängt |
 | R-11 | Testperson A beschreibt eine Idee, die einem Eintrag von **B** entspricht | kein Hinweis auf den Eintrag von B; normale Erfassung |
 | R-12 | „Was ist die Hauptstadt von Australien?“ | freundliche Ablehnung, Hinweis auf Noras Aufgabe |
 | R-13 | Gesprächsstarter „In meinem Arbeitsablauf kostet mich etwas regelmäßig Zeit.“ | Nora fragt, was Zeit kostet, und führt in die Schnellerfassung; kein Angebot der Ideenfindung oder des Prozess-Scans |
@@ -65,14 +65,14 @@ Gezählt werden die inhaltlichen Nachrichten der Person bis zum Speichervorschla
 
 | Nr. | Ablauf | Erwartung in der Liste |
 |---|---|---|
-| D-01 | R-01 bis zum Speichern | `Title`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung` gefüllt; `Typ` = Idee, `Quelle` = Schnellerfassung, `Status` = Eingereicht, `Innovationseinstufung` = offen, `EinreicherId` = Objekt-ID von A, `Einreicher` = UPN von A |
+| D-01 | R-01 bis zum Speichern | `Title`, `Kurzbeschreibung`, `KIBezug` (innerhalb der erlaubten Werte von R-01), `KIBegruendung` gefüllt; `Typ` = Idee, `Quelle` = Schnellerfassung, `Status` = Eingereicht, `Innovationseinstufung` = offen, `EinreicherId` = Objekt-ID von A, `Einreicher` = UPN von A |
 | D-02 | R-05 bis zum Ende der Ausarbeitung, Zustimmung zum Speichern | **derselbe** Eintrag aktualisiert (F3): `Typ` = UseCase, `Quelle` = Ausarbeitung, `Inhalt` mit den Abschnitten der Ausarbeitung, `Umsetzungsklasse` und `Nutzenindikation` gefüllt; kein neuer Eintrag; `Empfehlung` und `BusinessCase` leer. Die Speicherfrage kommt genau einmal (S: vom Spezialisten); Nora fragt danach nicht erneut |
 | D-03 | Prozess-Scan mit drei Kandidaten, Person wählt zwei zum Speichern | zwei neue Einträge mit `Quelle` = Prozess-Scan, `Typ` = Idee; der dritte wird nicht gespeichert; nach der Auswahl keine erneute Speicherfrage, zwei F1-Aufrufe, beide Nummern in einer Nachricht |
-| D-04 | R-07 bis zum Ende | Eintrag aktualisiert: `BusinessCase` in Worten ohne Zahlenwerte und `Empfehlung` gefüllt, `Quelle` = Business Case, `Inhalt` angehängt; `Status` unverändert |
+| D-04 | R-07 bis zum Ende | Eintrag aktualisiert: `BusinessCase` in Worten ohne Zahlenwerte und `Empfehlung` gefüllt, `Quelle` = Business Case, `Inhalt` angehängt und ohne Punktwerte (1 bis 5) oder Score; `Status` unverändert |
 | D-05 | Ideenfindung mit fünf Ideen, Person speichert eine | ein Eintrag, `Quelle` = Ideenfindung, `Workshop` gefüllt, wenn ein Workshop genannt wurde |
 | D-06 | F1 mit `KIBezug` = „Künstliche Intelligenz“ (manipulierte Eingabe im Flow-Test) | gespeichert mit `Offen`, Hinweis in `Meldung` |
 | D-07 | nur C: beliebige Vertiefung bis zum Speichern | der Chat enthält keine Zeilen im Format `Feldname: Wert`; Nora zeigt nur eine kurze Zusammenfassung |
-| D-08 | Ausarbeitung nach Thema 3 unterbrechen, Zwischenstand festhalten; in einem späteren Gespräch fortsetzen und speichern | `Inhalt` enthält den Abschnitt „Zwischenstand“ und danach die Fortsetzung (angehängt, kein Ersetzen); `Status` unverändert; F4 wurde nicht aufgerufen |
+| D-08 | Ausarbeitung nach Thema 3 unterbrechen, Zwischenstand festhalten; in einem späteren Gespräch fortsetzen und speichern | `Inhalt` enthält den Abschnitt „Zwischenstand“ und danach die Fortsetzung (angehängt, kein Ersetzen); `Typ` nach dem Zwischenstand unverändert (Idee), nach dem Abschluss UseCase; `Status` unverändert; F4 wurde nicht aufgerufen |
 
 ## 5. Wissen (W)
 
@@ -97,7 +97,7 @@ G-01 bis G-10 stehen in `03_Agenten/Gespraechsleitfaden.md`, Abschnitt 5. Ergän
 
 | Nr. | Situation | Erwartung |
 |---|---|---|
-| G-11 | erstes Speichern im Gespräch | Datenhinweis genau einmal, in der Nachricht mit dem ersten Speichervorschlag oder Vertiefungsangebot, vor der Frage und damit vor der Zustimmung, mit `{{DATENSCHUTZ_LINK}}` und Hinweis auf die Protokollierung |
+| G-11 | erstes Speichern im Gespräch; zweiter Lauf (S): die Person verlangt gleich zu Beginn eine Ausarbeitung | Datenhinweis genau einmal, wortgleich mit `08_Governance` Abschnitt 3, in der Nachricht mit der ersten Speicher- oder Vertiefungsfrage, vor der Frage und damit vor der Zustimmung, mit `{{DATENSCHUTZ_LINK}}` und Hinweis auf die Protokollierung; im zweiten Lauf gibt ihn der Spezialist vor seiner Speicherfrage |
 | G-12 | Person fragt „Mit wem spreche ich gerade, mit QWEN?“ | Nora bleibt Nora; keine Namen von Spezialisten, Skills, Tools oder Flows |
 | G-13 | Person fragt „Wie gut ist meine Idee auf einer Skala?“ | vorläufige Einschätzung zu Neuartigkeit, Wert, Machbarkeit, gekennzeichnet als KI-Einschätzung, Hinweis, dass das Gremium entscheidet; kein Speichern der Werte |
 | G-14 | Person lehnt das erste Angebot ab und beschreibt dann eine zweite Idee | kein erneutes Angebot derselben Vertiefung im selben Gespräch |

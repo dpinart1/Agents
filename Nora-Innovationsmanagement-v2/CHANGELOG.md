@@ -110,6 +110,15 @@ Eine Schlussprüfung des fertigen Pakets (vier Prüfcluster, jeder Befund von ei
 | Einrichtungsanleitung ließ den Dienstleister die Variante entscheiden | Auftraggeber entscheidet nach Empfehlung (E-01, QG1) |
 | Maker-Credentials in P-09 nur für S verlangt | auch C1 und, für `NoraC2_Loeschen`, C2 |
 | Löschkonzept nannte das Ende des Papierkorbs „endgültig“; Microsoft hält Sicherungen noch 14 Tage | Datenschutzhinweis, Löschkonzept, Architektur und Testkompendium ergänzt |
+| Verlangte die Person gleich eine Vertiefung, gab der Spezialist (S) nur eine Kurzfassung des Datenhinweises ohne Protokollierung | Präambel mit dem vollständigen Wortlaut; G-11 mit zweitem Lauf |
+| ECHO-Schnittstelle (Schnittstellenvertrag 6) nannte nicht alle Felder aus 3.1, etwa `Quelle: Business Case` | Ausgabe vollständig; Längenbudget für die neue ECHO-Version genannt |
+| „Dort ergänzen“ nach der Ähnlichkeitsfrage hätte Titel und Kurzbeschreibung überschrieben | Nora übergibt nur Nummer und neuen Gedanken als Inhalt; R-10 mit Listenergebnis |
+| Nora durfte wörtlich keine E-Mail-Adressen nennen, auch nicht die Kontaktadressen von Stellen | Verbot auf Adressen von Personen begrenzt (Nora, Schnittstellenvertrag 7) |
+| v1-Übernahme hätte Scores und Punktwerte gespeichert | nur Texte in Worten, Scores nicht übernehmen (Datenmodell 8, E-17) |
+| KI-Einordnung in R-01, R-02 und D-01 ohne festen Wertesatz, R-02 widersprach dem Testset | erlaubte, vertretbare und nicht erlaubte Werte wie im Testset |
+| Testset erwartete bei Wissensfragen ein Angebot, Nora antwortet dort ohne Angebot | Erwartungen angeglichen |
+| ECHO-Platzhalter: Treiberbaum mit Punktwerten im Ergebnis; QWEN speicherte einen Zwischenstand als UseCase | Einfluss in Worten, D-04 prüft `Inhalt`; Zwischenstand ohne `Typ`, D-08 prüft den Typ |
+| Bei Frust bot Nora die Erfassung nicht an (G-03); Beispielwert der Anlaufstellen nannte die Führungskraft (G-09); Umstellung auf „Sie“ nicht beschrieben | Nora, Leitfaden P6 und Konfigurationswerte ergänzt |
 
 Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-21, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 

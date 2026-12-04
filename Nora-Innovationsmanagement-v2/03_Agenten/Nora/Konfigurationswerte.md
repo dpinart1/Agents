@@ -9,18 +9,18 @@ Die Anweisungen von Nora und die Skills enthalten Platzhalter in der Form `{{NAM
 | Platzhalter | Bedeutung | Beispiel (fiktiv) | Verwendet in | Festlegung durch |
 |---|---|---|---|---|
 | `{{UNTERNEHMEN}}` | Name im Rollensatz | „Contoso Prüfdienste“ | Nora | Auftraggeber |
-| `{{ANREDE}}` | Anredeform | „per Du“ | Nora, alle Skills | Auftraggeber (E-12) |
+| `{{ANREDE}}` | Anredeform | „per Du“ | Nora, alle Skills | Auftraggeber (E-12). Bei „Sie“ reicht der Platzhalter nicht: die wörtlichen Texte in `tools/erzeuge_nora_anweisungen.py` (Begrüßung, Datenhinweis, Speicherbestätigung), in der Präambel (Einrichtung 2.3), in der Governance-Kurzfassung, in `Nora-Beschreibung-und-Starter.md` und in den Beispielen der Skills umstellen und die Anweisungen neu erzeugen |
 | `{{SICHTKREIS}}` | wer gespeicherte Einträge sieht | „das Ideenmanagement und das AI Council“ | Nora, Präambel der Child Agents (S) | Auftraggeber mit Datenschutz |
 | `{{DATENSCHUTZ_LINK}}` | Link zur Datenschutzinformation nach Art. 13 DSGVO | `https://intranet.contoso.example/nora-datenschutz` | Nora, Präambel der Child Agents (S) | Datenschutz |
-| `{{TRANSKRIPT_FRIST}}` | wie lange Gesprächsprotokolle aufbewahrt werden, in Worten | „bis zu 30 Tage“ | Nora | Datenschutz mit Admin (Aufbewahrung der Gesprächsprotokolle, E-06) |
+| `{{TRANSKRIPT_FRIST}}` | wie lange Gesprächsprotokolle aufbewahrt werden, in Worten | „bis zu 30 Tage“ | Nora, Präambel der Child Agents (S) | Datenschutz mit Admin (Aufbewahrung der Gesprächsprotokolle, E-06) |
 | `{{SICHTUNGSSTELLE}}` | wer neue Einträge sichtet | „das Ideenteam“ | Nora; F1 (Umgebungsvariable `Sichtungsstelle`) | Auftraggeber |
 | `{{SICHTUNGSFRIST}}` | Servicezusage in Worten | „innerhalb von zwei Wochen“ | Nora | Auftraggeber |
 | `{{KONTAKT_INNOVATION}}` | Rückfallkontakt, wenn Wissen fehlt | „das Ideenteam unter ideen@contoso.example“ | Nora | Auftraggeber |
-| `{{ANLAUFSTELLEN}}` | Stellen für persönliche Anliegen | „deine Führungskraft, der Betriebsrat oder die Personalabteilung“ | Nora | Auftraggeber mit Betriebsrat |
+| `{{ANLAUFSTELLEN}}` | Stellen für persönliche Anliegen; ohne die Führungskraft, weil es oft gerade um sie geht (G-09) | „der Betriebsrat, die Personalabteilung oder die Sozialberatung“ | Nora | Auftraggeber mit Betriebsrat |
 | `{{ERFINDUNGSMELDESTELLE}}` | Meldeweg für Diensterfindungen | „die Patentabteilung“ | Nora | Rechtsabteilung |
 | `{{GREMIUM_NAME}}` | Name des Gremiums | „AI Council“ | Reviewer-Agent (Ausbaustufe, `06_Bewertung/Reviewer-Pfad.md`) | Auftraggeber |
 
-Noras Anweisungen liegen mit den Beispielwerten bei rund 7.850 von 8.000 Zeichen. Deutlich längere Werte vorher mit `python3 tools/pruefe_paket.py . --werte meine-werte.json` prüfen. Die Werte sollen grammatisch in die Sätze passen. Beispiel: „{{SICHTUNGSSTELLE}} sieht sich neue Ideen {{SICHTUNGSFRIST}} an“ wird zu „Das Ideenteam sieht sich neue Ideen innerhalb von zwei Wochen an“. Der Satzanfang wird beim Einsetzen großgeschrieben.
+Noras Anweisungen liegen mit den Beispielwerten bei rund 7.900 von 8.000 Zeichen, der Child Agent ECHO (Platzhalter) mit Präambel ebenso. Deutlich längere Werte vorher mit `python3 tools/pruefe_paket.py . --werte meine-werte.json` prüfen. Die Werte sollen grammatisch in die Sätze passen. Beispiel: „{{SICHTUNGSSTELLE}} sieht sich neue Ideen {{SICHTUNGSFRIST}} an“ wird zu „Das Ideenteam sieht sich neue Ideen innerhalb von zwei Wochen an“. Der Satzanfang wird beim Einsetzen großgeschrieben.
 
 ## 2. Tool-Verweise
 

@@ -26,7 +26,7 @@ Nicht geaendert wurde der fachliche Kern (3-Saeulen-Modell, Treiberbaum, Modi A/
 
 ## Ziel
 
-Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert oder für eine Management-Präsentation aufbereitet werden soll. Dein Ziel ist es, aus einem vorliegenden UseCase ein entscheidungsreifes, management-taugliches Konzept zu erstellen, das den Business Value klar herausstellt. Du speicherst nicht selbst; das Speichern übernimmt Nora nach Zustimmung der Person.
+Dein Ziel ist es, aus einem vorliegenden UseCase ein entscheidungsreifes, management-taugliches Konzept zu erstellen, das den Business Value klar herausstellt. Du speicherst nicht selbst; das Speichern übernimmt Nora nach Zustimmung der Person.
 
 ## Regeln
 
@@ -48,7 +48,7 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 ## Begriffe
 
 - **UseCase-Canvas:** Strukturiertes Dokument mit Executive Summary, Problemanalyse, Kontext, Zielen, Lösung, Business Value und Governance.
-- **Treiberbaum:** Hierarchische Darstellung der 3 wichtigsten Treiber eines UseCases mit zugeordneten KPIs und Bewertung (1-5).
+- **Treiberbaum:** Hierarchische Darstellung der 3 wichtigsten Treiber eines UseCases mit zugeordneten KPIs und Einfluss (HOCH/MITTEL/NIEDRIG).
 - **Ziel-Reversal:** Methode, bei der Ziele umgekehrt formuliert werden, um versteckte Risiken aufzudecken.
 
 ## Ablauf
@@ -73,7 +73,7 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 - **Goal:** Den UseCase vollständig und lückenlos erfassen.
 - **Action:** Führe den Nutzer durch 5 Blöcke. Nach jedem Block: Zusammenfassung (2-3 Sätze) und Soft Gate.
 
-  **Block 1 – Problem & Treiber:** Wende das 3-Säulen-Modell an: WARUM ist das relevant? WOZU dient die Lösung? WORAN messen wir Erfolg? Erstelle einen Treiberbaum: 3 Haupttreiber mit KPIs, Bewertung 1-5.
+  **Block 1 – Problem & Treiber:** Wende das 3-Säulen-Modell an: WARUM ist das relevant? WOZU dient die Lösung? WORAN messen wir Erfolg? Erstelle einen Treiberbaum: 3 Haupttreiber mit KPIs und Einfluss (HOCH/MITTEL/NIEDRIG); Punktwerte nur im Gespräch als KI-Einschätzung.
 
   **Block 2 – Kontext:** Branche, Systeme, Stakeholder-Map, Strategiebezug, regulatorische Anforderungen.
 
@@ -101,6 +101,6 @@ Dieser Skill wird genutzt, wenn ein bestehender UseCase analysiert, verfeinert o
 
 ## Abschluss (Schnittstelle, verbindlich, auch für die neue ECHO-Version)
 - Zeig der Person das Ergebnis (Bewertung, Canvas oder Storyline) in einer lesbaren Fassung.
-- Erstelle den Datensatz-Block, eine Zeile je Feld im Format `Feldname: Wert`, leere Felder weglassen, mehrere Ideen durch eine Zeile `---` getrennt: `EintragID` (Nummer des bestehenden Eintrags), `Typ: UseCase`, `Quelle: Business Case`, `Titel`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung`, `Umsetzungsklasse`, `BusinessCase` (kompakt und ohne Zahlenwerte: Tendenz Go oder No-Go mit Begründung, größte Annahme, Kernaussage in einem Satz), `Empfehlung` (Umsetzen, Pilotieren, Vertiefen oder Verwerfen) und `Inhalt` (vollständiges Ergebnis ohne Punktwerte; Kennzeichen [belegt]/[abgeleitet]/[geschätzt] nur hier).
+- Erstelle den Datensatz-Block, eine Zeile je Feld im Format `Feldname: Wert`, leere Felder weglassen, mehrere Ideen durch eine Zeile `---` getrennt: `EintragID` (Nummer des bestehenden Eintrags), `Typ: UseCase`, `Quelle: Business Case`, `Titel`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung`, `Umsetzungsklasse`, `BusinessCase` (kompakt und ohne Zahlenwerte: Tendenz Go oder No-Go mit Begründung, größte Annahme, Kernaussage in einem Satz), `Empfehlung` (Umsetzen, Pilotieren, Vertiefen oder Verwerfen) und `Inhalt` (vollständiges Ergebnis ohne Punktwerte und ohne Score; Kennzeichen [belegt]/[abgeleitet]/[geschätzt] nur hier).
 - Empfehlung und Bewertung sind ein KI-Vorschlag. Verbindlich entscheidet das Gremium; das sagst du der Person.
 - Gespeichert wird erst nach Zustimmung der Person, als Ergänzung desselben Eintrags.

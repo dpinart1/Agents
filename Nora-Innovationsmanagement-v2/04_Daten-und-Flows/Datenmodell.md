@@ -173,7 +173,7 @@ Existiert im Zieltenant bereits eine Liste nach dem v1-Schema, wird sie nicht um
 | `AIBezug` | `KIBezug` | Wert unverändert; leer → `Offen` |
 | `Prioritaet` | `Umsetzungsklasse` | Wert unverändert |
 | `Empfehlung` | `Empfehlung` | unverändert |
-| `Bewertung` | `BusinessCase` bzw. `Inhalt` | Ergebnisse aus ECHO nach `BusinessCase`; alle anderen Bewertungstexte (z. B. Business-Value-Score aus QWEN) als Abschnitt „Bewertung (v1)“ an `Inhalt` anhängen |
+| `Bewertung` | `BusinessCase` bzw. `Inhalt` | Ergebnisse aus ECHO nach `BusinessCase`, aber nur in Worten: Punktwerte, Scores und andere Zahlenwerte vorher entfernen (Grundsatz 7). Übrige Bewertungstexte nur in Worten als Abschnitt „Bewertung (v1)“ an `Inhalt` anhängen; Scores aus v1 (z. B. Business-Value-Score aus QWEN) werden nicht übernommen |
 | `Status` | `Status` | `Abgelehnt` → `Nicht weiterverfolgt`; ASCII-Schreibweisen wie `In Pruefung` → `In Prüfung` |
 | `Innovationseinstufung` | `Innovationseinstufung` | `abgelehnt` → `nicht bestätigt` |
 | – | `Rueckmeldung` | Rückmeldung aus v1 übernehmen, wo eine vorhanden ist (z. B. in `NaechsterSchritt` oder `Bewertung`). Bei `Nicht weiterverfolgt` oder `nicht bestätigt` ohne Rückmeldung einen Standardtext des Ideenmanagements eintragen, z. B. „Entscheidung aus dem früheren Ideenspeicher übernommen. Fragen beantwortet <Sichtungsstelle>.“ Sonst lehnt die Listenvalidierung das Speichern ab |
