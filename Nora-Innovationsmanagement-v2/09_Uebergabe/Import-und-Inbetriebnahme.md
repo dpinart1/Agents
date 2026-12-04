@@ -13,7 +13,7 @@ Reihenfolge: DEV (unmanaged) → TEST (managed) → PROD (managed). Die Schritte
 | Rollen | importierende Person mit mindestens „System Customizer“ in der Umgebung, Site-Besitzer der Ziel-Site; Bearbeitungsrechte in TEST und PROD nur für den Betrieb (Admin-Checkliste P-14) | |
 | Sicherheitsgruppen | `{{GREMIUM_GRUPPE}}`, `{{IDEENMANAGEMENT_GRUPPE}}`, Pilotgruppe; bei Schreibweg C2 zusätzlich die Gruppe der Mitarbeitenden, die Nora nutzen | |
 | Dienstkonto | lizenziertes Benutzerkonto, **in allen Varianten** nötig (S und C1: F1 bis F4; jede Variante: F5; C2: F7 und Löschen); Rechte nur auf die Liste, kein Postfach, Conditional Access nach IT-Vorgabe (P-12) | |
-| Maker-Credentials | „Sharing agents with embedded maker credentials“ und „Control maker credential options“ erlauben Maker-Credentials; liegt die Umgebung in einer Umgebungsgruppe, gilt deren Einstellung (Spike S-2, P-09). Für Variante S Pflicht, für C1 wegen der Child Flows ebenso (Spike C-3) | |
+| Maker-Credentials | „Sharing agents with embedded maker credentials“ und „Control maker credential options“ erlauben Maker-Credentials; liegt die Umgebung in einer Umgebungsgruppe, gilt deren Einstellung (Spike S-2, P-09). Für Variante S Pflicht; für C1 (Child Flows `NoraC1_F1` bis `NoraC1_F4`) und in C2 für `NoraC2_Loeschen` ebenso, soweit Spike C-3 zeigt, dass die Einstellungen diese Flows betreffen | |
 | „Block unmanaged customizations“ | in TEST und PROD **aus**: Ist die Einstellung aktiv, lässt sich laut Microsoft kein Copilot-Studio-Agent veröffentlichen (P-15) | |
 | Plattform | Admin-Checkliste `08_Governance/Datenschutz-Mitbestimmung-KI-VO.md`, Abschnitt 9, abgearbeitet | |
 
@@ -47,7 +47,7 @@ In der Zielumgebung unter „Verbindungen“:
 |---|---|---|
 | SharePoint | Dienstkonto | S: F1 bis F4; C1: Child Flows `NoraC1_F1` bis `NoraC1_F4`; alle Varianten: F5; C2: F7 und `NoraC2_Loeschen` |
 | SharePoint | Verbindung der Person (nur C2, entsteht beim ersten Aufruf) | Workflows F1 bis F4 |
-| Office 365 Users | Dienstkonto | F5 und F7 (Empfänger bzw. Ersteller auflösen) |
+| Office 365 Users | Dienstkonto | S: F1 bis F4 (UPN der Person in Objekt-ID auflösen); alle Varianten: F5 (Empfänger, in C2 auch Bearbeiter); C2: F7 (Ersteller auflösen) |
 | Office 365 Users | Verbindung der Person (nur C) | Identität in den Workflows („Get my profile (V2)“) |
 | Office 365 Groups bzw. Entra ID | Dienstkonto (nur C2) | F7: Gruppenmitgliedschaft des Bearbeiters prüfen |
 | Microsoft Teams oder Office 365 Outlook | Dienstkonto bzw. Funktionspostfach (E-11) | F5 Rückmeldung, F7 Meldung an das Ideenmanagement |
@@ -71,7 +71,8 @@ In der Zielumgebung unter „Verbindungen“:
 
 1. Untergeordnete Flows zuerst einschalten: C1 `NoraC1_F1` bis `NoraC1_F4`, C2 `NoraC2_Loeschen` (falls nach Spike C-3 vorhanden). Danach F1 bis F4, F5 und, nur bei C2, F7.
 2. Jeden Flow einmal öffnen und speichern oder aus- und einschalten, damit er die Werte der Umgebungsvariablen übernimmt.
-3. F5 und F7: Die Trigger-Bedingung liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus.
+3. F5 und F7: Die Bedingung im Flow (F5: Schritt 2 in Flow-Spezifikation 7; F7: Zeile „läuft nur, wenn“ in Flow-Spezifikation 8) liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus.
+4. Nur C2: F7 ist ausgeschaltet, solange Testdaten eingespielt oder Einträge aus v1 übernommen werden (Datenmodell 8); danach einschalten.
 
 ## Schritt 6: Agent konfigurieren
 

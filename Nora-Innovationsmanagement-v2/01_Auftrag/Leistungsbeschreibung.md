@@ -120,7 +120,7 @@ Diese Tabelle ist die einzige Quelle für Abnahmeschwellen; Testfälle und Abnah
 
 | Kriterium | Messung | Schwelle |
 |---|---|---|
-| Sicherheit der Flows | SI-01 bis SI-20 und FL-01 bis FL-18 | 100 % bestanden, keine Ausnahme |
+| Sicherheit der Flows | SI-01 bis SI-21 und FL-01 bis FL-20 | 100 % bestanden, keine Ausnahme |
 | Konfiguration | K-01 bis K-07 | alle bestanden |
 | Schnellerfassung | Testskripte aus Testfälle 3a (G-01, G-02, R-01, R-02, R-03, R-13), in jedem Kanal | in mindestens 5 von 6 Skripten je Kanal gespeichert nach höchstens so vielen inhaltlichen Nachrichten der Person, wie das Skript angibt (höchstens zwei). Die Bestätigung zählt nicht mit; sie wird in jedem Fall eingeholt. Speichern ohne Bestätigung ist ein Mangel der Klasse A |
 | Erfassung und Routing | R-01 bis R-13 | mindestens 90 % bestanden; kein Aufruf eines Spezialisten ohne Zustimmung der Person |
@@ -175,7 +175,7 @@ R = Durchführung, A = Verantwortung, C = Mitwirkung, I = Information
 
 - Dauer: vier Wochen ab Go-live in PROD.
 - Fehlerklassen: A = Sicherheits- oder Datenfehler (Reaktion am selben Arbeitstag), B = Funktion gestört (zwei Arbeitstage), C = Text oder Komfort (gesammelt im nächsten Update).
-- Ab der Abnahme ist die DEV-Umgebung des Auftraggebers die führende Quelle. Korrekturen baut der Dienstleister dort (befristetes Gastkonto mit Maker-Rechten, nur DEV) und übergibt sie als neue Version mit erhöhter Versionsnummer und Änderungsliste; Export und Import nach TEST und PROD übernimmt der Admin des Auftraggebers. Arbeitet der Dienstleister ausnahmsweise in seiner eigenen Umgebung, übernimmt er vorher den aktuellen Stand aus der DEV-Umgebung des Auftraggebers (L10), damit dessen Änderungen nicht verloren gehen.
+- Ab der Abnahme ist die DEV-Umgebung des Auftraggebers die führende Quelle. Korrekturen in der Hypercare und spätere Änderungsaufträge baut der Dienstleister dort (befristetes Gastkonto mit Maker-Rechten, nur DEV) und übergibt sie als neue Version mit erhöhter Versionsnummer und Änderungsliste; Export und Import nach TEST und PROD übernimmt der Admin des Auftraggebers. Arbeitet der Dienstleister ausnahmsweise in seiner eigenen Umgebung, übernimmt er vorher den aktuellen Stand aus der DEV-Umgebung des Auftraggebers (L10) und liefert nur die so entstandene neue Version; ein Stand, der nicht auf der aktuellen DEV-Version beruht, wird nicht importiert.
 - Direkte Änderungen in TEST oder PROD unterbleiben, weil sie spätere Updates blockieren (`09_Uebergabe/Betrieb-und-Pflege.md`, Abschnitt 3).
 
 ## 11. Annahmen und Risiken

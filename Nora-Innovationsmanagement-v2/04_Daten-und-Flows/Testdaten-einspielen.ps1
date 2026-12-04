@@ -17,8 +17,13 @@
       -ObjektIdC "<guid>" -UpnC "o'neill@<tenant>.onmicrosoft.com" -NameC "Testperson C" `
       -Testumgebung
 
+  Variante C2: mit -C2 ausfuehren. Das Skript setzt dann Ersteller (Author) und Bearbeiter (Editor)
+  jedes Eintrags auf die Testperson, weil "nur eigene Elemente" nach dem Ersteller geht; sonst sehen
+  A, B und C ihre Testeintraege nicht. Den Waechter-Flow F7 vorher ausschalten und danach wieder
+  einschalten, sonst behandelt er jeden Testeintrag als neuen Eintrag der ausfuehrenden Person.
+
   Reihenfolge: Testfaelle R-01 bis R-03 und D-01 brauchen keine Testdaten; die Testdaten
-  treffen diese Eingaben bewusst nicht (keine Dublettenfrage).
+  treffen diese Eingaben bewusst nicht (keine Dublettenfrage). Loeschende Tests (FL-19) zuletzt.
 #>
 
 param(
@@ -35,11 +40,16 @@ param(
   [Parameter(Mandatory = $true)] [string]$ObjektIdC,
   [Parameter(Mandatory = $true)] [string]$UpnC,
   [string]$NameC = "Testperson C",
+  [switch]$C2,
   [switch]$Testumgebung
 )
 
 $ErrorActionPreference = "Stop"
 if (-not $Testumgebung) { throw "Nur mit -Testumgebung ausfuehren." }
+if ($C2) {
+  $f7 = Read-Host "Variante C2: Ist der Waechter-Flow F7 ausgeschaltet? (j/n)"
+  if ($f7 -ne "j") { Write-Host "Abgebrochen. F7 zuerst ausschalten."; return }
+}
 
 $ersetzen = @{
   "<OID_A>" = $ObjektIdA.ToLower(); "<UPN_A>" = $UpnA.ToLower(); "<NAME_A>" = $NameA
@@ -74,7 +84,13 @@ foreach ($z in $zeilen) {
       default                  { $werte[$p.Name] = $v }
     }
   }
-  Add-PnPListItem -List $ListName -Values $werte | Out-Null
+  $item = Add-PnPListItem -List $ListName -Values $werte
+  if ($C2 -and $werte.ContainsKey("Einreicher")) {
+    # "nur eigene Elemente" richtet sich nach dem Ersteller; ohne neue Version ueberschreiben
+    Set-PnPListItem -List $ListName -Identity $item.Id -UpdateType UpdateOverwriteVersion `
+      -Values @{ Author = $werte["Einreicher"]; Editor = $werte["Einreicher"] } | Out-Null
+  }
   $n++
 }
 Write-Host "$n Testeintraege angelegt." -ForegroundColor Green
+if ($C2) { Write-Host "Variante C2: Waechter-Flow F7 jetzt wieder einschalten." -ForegroundColor Yellow }

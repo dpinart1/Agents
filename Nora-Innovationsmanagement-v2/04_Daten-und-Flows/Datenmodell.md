@@ -28,9 +28,9 @@ Legende Schreiber: **A** = Agent über Flow (F1/F3/F4), **S** = System bzw. Flow
 | Typ | `Typ` | Auswahl | ja | A | `Idee` · `UseCase` (Standard `Idee`) |
 | Kurzbeschreibung | `Kurzbeschreibung` | Mehrzeilig, nur Text | ja | A | 1 bis 3 Sätze |
 | Inhalt | `Inhalt` | Mehrzeilig, nur Text | nein | A | Ergebnis einer Ausarbeitung (Markdown als Text), max. 20.000 Zeichen |
-| Bereich | `Bereich` | Einzeltext | nein | A | Organisationseinheit oder Ablauf, z. B. „Labor Elektro“, „Auftragsannahme“ |
+| Bereich | `Bereich` | Einzeltext (255) | nein | A | Organisationseinheit oder Ablauf, z. B. „Labor Elektro“, „Auftragsannahme“ |
 | Quelle | `Quelle` | Auswahl | ja | A | `Schnellerfassung` · `Ideenfindung` · `Ausarbeitung` · `Prozess-Scan` · `Business Case`. Herkunft des aktuellen Stands: F1 setzt die Quelle der Erfassung, F3 die der letzten Vertiefung |
-| Workshop | `Workshop` | Einzeltext | nein | A | Name einer moderierten Ideenfindung, falls zutreffend |
+| Workshop | `Workshop` | Einzeltext (255) | nein | A | Name einer moderierten Ideenfindung, falls zutreffend |
 
 ### 2.2 KI-Ersteinschätzung (Agent, vorläufig)
 
@@ -52,7 +52,7 @@ Bedeutung KI-Bezug: `KI` = Kern ist Verstehen, Bewerten oder Erzeugen von Inhalt
 | Anzeigename | Interner Name | Typ | Pflicht | Schreiber | Werte / Regel |
 |---|---|---|---|---|---|
 | Status | `Status` | Auswahl | ja | S / A (F4) / G | `Eingereicht` · `In Prüfung` · `In Bearbeitung` · `Pilot` · `Umgesetzt` · `Pausiert` · `Zurückgezogen` · `Nicht weiterverfolgt` (Standard `Eingereicht`) |
-| Status vorher | `StatusVorher` | Einzeltext | nein | S (F4) | technisch: merkt den Status beim Pausieren und Zurückziehen, damit „Fortsetzen“ bzw. „Reaktivieren“ ihn wiederherstellt und „Loeschen“ ihn prüfen kann. In Ansichten ausblenden |
+| Status vorher | `StatusVorher` | Einzeltext | nein | S (F4; C2 auch F7) | technisch: merkt den Status beim Pausieren und Zurückziehen, damit „Fortsetzen“ bzw. „Reaktivieren“ ihn wiederherstellt und „Loeschen“ ihn prüfen kann. Gültig sind nur `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot`; andere Werte behandeln die Flows wie in Flow-Spezifikation 6 beschrieben. Nie von der Person gesetzt (C2: F7 setzt direkte Änderungen zurück). In Ansichten ausblenden |
 | Verantwortlich | `Verantwortlicher` | Einzeltext | nein | S / G | Rolle oder Stelle für den nächsten Schritt; F1 setzt den Konfigurationswert `Sichtungsstelle` |
 | Nächster Schritt | `NaechsterSchritt` | Mehrzeilig, nur Text | nein | S / G | F1 setzt „Erstsichtung durch <Sichtungsstelle>“ |
 | Rückmeldung | `Rueckmeldung` | Mehrzeilig, nur Text | nein | G | Rückmeldung an die einreichende Person. **Pflicht** (Prozessregel), wenn Status `Nicht weiterverfolgt` oder Einstufung `nicht bestätigt` gesetzt wird |
@@ -97,7 +97,7 @@ Nutzende können über Nora (Flow F4) nur diese Übergänge auslösen. Der Flow 
 | `Reaktivieren` | `Zurückgezogen` | Status = `StatusVorher` (leer → `Eingereicht`), `StatusVorher` geleert |
 | `Loeschen` | `Eingereicht` oder `In Prüfung`; oder `Pausiert` bzw. `Zurückgezogen` mit `StatusVorher` leer, `Eingereicht` oder `In Prüfung`; jeweils **nur** mit `Innovationseinstufung` = `offen` **und** `BewertetAm` leer | Eintrag wird gelöscht. Er liegt danach bis zu 93 Tage im Papierkorb der Site (erste und zweite Stufe zusammen) und kann so lange von Site-Besitzern bzw. Websitesammlungsadministratoren wiederhergestellt werden (Löschkonzept, E-05) |
 
-Löschen über Nora geht damit, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war. Pausieren oder Zurückziehen öffnet keinen Umweg, weil `StatusVorher` mitgeprüft wird. Andere Löschwünsche gehen an das Ideenmanagement.
+Löschen über Nora geht damit, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war. Pausieren oder Zurückziehen öffnet keinen Umweg, weil `StatusVorher` mitgeprüft wird und nur F4 bzw. in C2 der Wächter F7 es setzen; eine direkte Änderung in der Liste (C2) setzt F7 zurück (Flow-Spezifikation 8). Andere Löschwünsche gehen an das Ideenmanagement.
 
 Alle anderen Übergänge (`In Prüfung`, `In Bearbeitung`, `Pilot`, `Umgesetzt`, `Nicht weiterverfolgt`) setzt ausschließlich das Gremium bzw. Ideenmanagement in der Liste. Aus `Umgesetzt` und `Nicht weiterverfolgt` gibt es keine Nutzeraktion; Nora verweist auf die verantwortliche Stelle.
 
@@ -107,7 +107,7 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 
 | Einstellung | Wert | Grund |
 |---|---|---|
-| Versionsverlauf | an, 50 Hauptversionen | Nachvollziehbarkeit: Änderungen über Nora erscheinen mit dem Dienstkonto als Bearbeiter und sind immer Aktionen der einreichenden Person (nur sie darf über die Flows ändern); Änderungen des Gremiums erscheinen mit dem Namen des Mitglieds |
+| Versionsverlauf | an, 50 Hauptversionen | Nachvollziehbarkeit. S und C1: Änderungen über Nora erscheinen mit dem Dienstkonto als Bearbeiter und sind Aktionen der einreichenden Person (nur sie darf über die Flows ändern). C2: Änderungen über Nora und direkte Änderungen erscheinen mit dem Namen der Person; Einträge mit dem Dienstkonto stammen von F7 (Rücksetzungen) oder vom Löschen über `NoraC2_Loeschen`. Änderungen des Gremiums erscheinen mit dem Namen des Mitglieds |
 | Inhaltsgenehmigung | aus | Flows schreiben direkt |
 | Anlagen | aus | Dateien gehören nicht in die Liste; Ausarbeitungen stehen in `Inhalt` |
 | Elementebene-Berechtigungen | nur bei Variante C2 (siehe `02_Architektur`), mit den Berechtigungsstufen aus Abschnitt 5 | sonst nicht nötig |
@@ -125,7 +125,7 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 | `Zu bewerten` | `Innovationseinstufung` = `offen` und `Status` nicht `Zurückgezogen`, `Pausiert`, `Umgesetzt` oder `Nicht weiterverfolgt`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Umsetzungsklasse, Nutzenindikation, Status, Bereich, Created | Arbeitsliste des Gremiums. **Ohne** Einreicher-Spalten (Bewertung der Idee, nicht der Person) |
 | `Geändert nach Bewertung` | `GeaendertNachBewertung` = `Ja` | Titel, Status, Innovationseinstufung, Modified | Ergänzungen nach der Bewertung sichten, danach `Nein` setzen |
 | `Alle Einträge` | keiner (Standardansicht) | alle außer `StatusVorher` | Ideenmanagement |
-| `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und `Rueckmeldung` leer | Titel, Status, Innovationseinstufung, Rueckmeldung | Prozesskontrolle Rückmeldepflicht |
+| `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und `Rueckmeldung` leer | Titel, Status, Innovationseinstufung, Rueckmeldung, Modified | Prozesskontrolle Rückmeldepflicht |
 
 Nicht angelegt werden Ansichten, die nach Einreicher gruppieren oder zählen.
 
@@ -176,9 +176,12 @@ Existiert im Zieltenant bereits eine Liste nach dem v1-Schema, wird sie nicht um
 | `Bewertung` | `BusinessCase` bzw. `Inhalt` | Ergebnisse aus ECHO nach `BusinessCase`; alle anderen Bewertungstexte (z. B. Business-Value-Score aus QWEN) als Abschnitt „Bewertung (v1)“ an `Inhalt` anhängen |
 | `Status` | `Status` | `Abgelehnt` → `Nicht weiterverfolgt`; ASCII-Schreibweisen wie `In Pruefung` → `In Prüfung` |
 | `Innovationseinstufung` | `Innovationseinstufung` | `abgelehnt` → `nicht bestätigt` |
+| – | `Rueckmeldung` | Rückmeldung aus v1 übernehmen, wo eine vorhanden ist (z. B. in `NaechsterSchritt` oder `Bewertung`). Bei `Nicht weiterverfolgt` oder `nicht bestätigt` ohne Rückmeldung einen Standardtext des Ideenmanagements eintragen, z. B. „Entscheidung aus dem früheren Ideenspeicher übernommen. Fragen beantwortet <Sichtungsstelle>.“ Sonst lehnt die Listenvalidierung das Speichern ab |
 | `Einreicher` (E-Mail) | `Einreicher`, `EinreicherId`, `EinreicherName` | E-Mail per Office 365 Users auflösen: UPN, Objekt-ID, Anzeigename. Nicht auflösbar (ausgeschieden) → `EinreicherId` leer, Eintrag nur für das Ideenmanagement sichtbar; Löschkonzept beachten |
 | `LetzteAktualisierung` | entfällt | `Modified` der neuen Liste |
 | – | `Quelle` | leer lassen |
 | – | `StatusVorher`, `GeaendertNachBewertung` | leer bzw. `Nein` |
+
+Ablauf: In C2 ist der Wächter F7 während der Übernahme ausgeschaltet, sonst behandelt er jeden übernommenen Eintrag als neuen Eintrag der übernehmenden Person (Identität, Status und Gremiumsfelder würden überschrieben). In C2 setzt die Übernahme außerdem `Author` und `Editor` auf die einreichende Person (wie `Testdaten-einspielen.ps1 -C2`), sonst sieht die Person ihre Einträge nicht. Den Standardtext nicht durch eine Übernahme ohne Validierung ersetzen: Die Validierung prüft bei jeder späteren Änderung den ganzen Eintrag, und Einträge ohne Pflicht-Rückmeldung ließen sich dann auch über F3 nicht mehr ändern.
 
 Vor der Übernahme mit Datenschutz klären, ob Altbestände nach dem Löschkonzept zuerst bereinigt werden.

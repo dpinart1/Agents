@@ -2,7 +2,7 @@
 
 Stand: 04.12.2026
 
-Dieses Dokument beschreibt, wie die Bausteine aus `03_Agenten` in Copilot Studio eingerichtet werden. Variante S nutzt den Standard-Harness (Child Agents, Agent Flows). Variante C nutzt den Microsoft-Copilot-Harness (Skills, Workflows). Welche Variante gebaut wird, entscheidet der Dienstleister nach dem Machbarkeits-Spike (`01_Auftrag/Machbarkeits-Spike.md`). Ein Agent im Microsoft-Copilot-Harness lässt sich nicht in den Standard-Harness zurückführen.
+Dieses Dokument beschreibt, wie die Bausteine aus `03_Agenten` in Copilot Studio eingerichtet werden. Variante S nutzt den Standard-Harness (Child Agents, Agent Flows). Variante C nutzt den Microsoft-Copilot-Harness (Skills, Workflows). Welche Variante gebaut wird, entscheidet der Auftraggeber nach der Empfehlung des Dienstleisters aus dem Machbarkeits-Spike (`01_Auftrag/Machbarkeits-Spike.md`; Entscheidungsregister E-01, QG1). Ein Agent im Microsoft-Copilot-Harness lässt sich nicht in den Standard-Harness zurückführen.
 
 ## 1. Gemeinsam für beide Varianten
 

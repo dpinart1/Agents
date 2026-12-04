@@ -37,7 +37,7 @@ Kennzahlen nur aggregiert und ohne Personenbezug: Anzahl Ideen pro Monat, Anteil
 
 **Grundregel:** Geändert wird nur in DEV. TEST und PROD erhalten Änderungen ausschließlich als neue Version der managed Solution. Direkte Änderungen in einer managed Umgebung legen eine unmanaged Schicht über die Komponente; spätere Updates wirken dann nicht mehr. Einzige bekannte Ausnahme ist eine nach Import Schritt 7 neu angelegte Wissensquelle; sie steht im Änderungsprotokoll und wird nach jedem Update geprüft.
 
-**Führende Quelle:** Ab der Abnahme ist die DEV-Umgebung des Auftraggebers die einzige Quelle für neue Versionen. Der Dienstleister arbeitet danach nur dort, während der Hypercare oder für einen Änderungsauftrag mit befristetem Gastkonto und Maker-Rechten in DEV, nie in TEST oder PROD. Ein Stand aus der Umgebung des Dienstleisters wird nicht mehr importiert, weil er die Änderungen des Auftraggebers überschreiben würde.
+**Führende Quelle:** Ab der Abnahme ist die DEV-Umgebung des Auftraggebers die einzige Quelle für neue Versionen. Der Dienstleister arbeitet danach, während der Hypercare oder für einen Änderungsauftrag, dort mit befristetem Gastkonto und Maker-Rechten in DEV, nie in TEST oder PROD. Arbeitet er ausnahmsweise in seiner eigenen Umgebung, übernimmt er vorher den aktuellen Stand aus der DEV-Umgebung des Auftraggebers (L10) und liefert nur die so entstandene neue Solution-Version. Ein Stand, der nicht auf der aktuellen DEV-Version beruht, wird nicht importiert, weil er die Änderungen des Auftraggebers überschreiben würde.
 
 **Versionen:** Solution-Version `Major.Minor.Build.Revision`. Minor bei fachlicher Änderung (Anweisungen, Felder, Flows), Build bei Korrektur. Jede Version, die TEST erreicht, wird als managed und unmanaged ZIP mit Änderungsnotiz abgelegt; so lässt sich jede Version erneut einspielen.
 
@@ -80,7 +80,7 @@ Beim Ändern von Auswahlwerten müssen Liste, Flow-Prüfungen (Flow-Spezifikatio
 |---|---|
 | Nora meldet „konnte nicht speichern“ gehäuft | Flow-Läufe prüfen; Verbindung des Dienstkontos (Kennwort, MFA, Conditional Access) |
 | Personen sehen ihre Einträge nicht | Office-365-Users-Aufruf im Flow; `EinreicherId` des Eintrags |
-| Rückmeldungen kommen nicht an | F5 eingeschaltet? `DienstkontoUpn`, Trigger-Bedingung, Teams-Verbindung, Person noch im Tenant |
+| Rückmeldungen kommen nicht an | F5 eingeschaltet? `DienstkontoUpn`, Bedingung im Flow (Flow-Spezifikation 7, Schritt 2), Teams-Verbindung, Person noch im Tenant |
 | Sichtung erfährt nichts von neuen Ideen | Regel der Liste aktiv und Empfänger aktuell? Ansicht „Zu sichten“ nutzen |
 | nur C2: Wächter F7 setzt Änderungen zurück, die Gremium oder Ideenmanagement gemacht haben | Gruppenprüfung in F7, Mitgliedschaft der Person in der Gruppe |
 | Antworten erfinden Prozessdetails | Wissensquelle erreichbar? Allgemeines Modellwissen versehentlich an? Evaluation W wiederholen |

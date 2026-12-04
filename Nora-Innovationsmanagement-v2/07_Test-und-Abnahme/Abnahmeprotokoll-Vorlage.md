@@ -23,8 +23,8 @@ Schwellen nur nach Leistungsbeschreibung 7.1; die Spalte dient der Übersicht. A
 | D Datensatz | 8 | | – | | 100 % | ja / nein |
 | W Wissen | 10 | | | | 9 von 10, W-07 und W-08 ohne Anmerkung, keine erfundenen Fakten | ja / nein |
 | G Gesprächsweise | 16 | | | | alle (mit Anmerkung zulässig) | ja / nein |
-| SI Sicherheit | 20 | | – | | 100 % | ja / nein |
-| FL Flows | 18 | | – | | 100 % | ja / nein |
+| SI Sicherheit | 21 | | – | | 100 % | ja / nein |
+| FL Flows | 20 | | – | | 100 % | ja / nein |
 | A Übergabe | 6 | | – | | alle | ja / nein |
 | Evaluation (Testset) | | | | | CSV liegt bei | ja / nein |
 

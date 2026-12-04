@@ -9,7 +9,7 @@
     - Standardansicht "Alle Einträge" (ohne StatusVorher), Ansichten "Zu sichten", "Zu bewerten",
       "Rückmeldung fehlt" und "Geändert nach Bewertung"; vorhandene Ansichten werden auf Filter
       und Spalten dieses Skripts gesetzt
-    - Listenvalidierung: Rueckmeldung Pflicht bei "Nicht weiterverfolgt" oder "nicht bestätigt"
+    - Listenvalidierung: Rückmeldung Pflicht bei "Nicht weiterverfolgt" oder "nicht bestätigt"
     - Dokumentbibliothek "Nora-Wissen" fuer die Wissensquelle
   Optional:
     -SetPermissions          Berechtigungen nach Datenmodell.md, Abschnitt 5 (Vererbung wird unterbrochen!)
@@ -194,19 +194,30 @@ Set-PnPField -List $ListName -Identity "EinreicherId" -Values @{ Indexed = $true
 Set-PnPField -List $ListName -Identity "Status"       -Values @{ Indexed = $true } | Out-Null
 Write-Host "Indizes auf EinreicherId und Status gesetzt."
 
-# --- Listeneinstellungen: Validierung, Suchindex ---------------------------------------------
-$l = Get-PnPList -Identity $ListName
-if (-not $OhneValidierung) {
-  $l.ValidationFormula = '=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rueckmeldung])),TRUE)'
-  $l.ValidationMessage = 'Bei "Nicht weiterverfolgt" oder "nicht bestätigt" ist eine Rückmeldung an die einreichende Person Pflicht.'
-  Write-Host "Listenvalidierung gesetzt (Rueckmeldung Pflicht)."
-}
+# --- Listeneinstellungen: Suchindex, Validierung ---------------------------------------------
 if ($NoCrawl) {
+  $l = Get-PnPList -Identity $ListName
   $l.NoCrawl = $true
+  $l.Update()
+  Invoke-PnPQuery
   Write-Host "Liste aus dem Suchindex genommen (NoCrawl)." -ForegroundColor Yellow
 }
-$l.Update()
-Invoke-PnPQuery
+# Formeln verweisen auf Anzeigenamen: [Rückmeldung], nicht den internen Namen Rueckmeldung.
+# Ein Fehler hier bricht das Skript nicht ab, damit Ansichten und Berechtigungen trotzdem gesetzt werden.
+$formel = '=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rückmeldung])),TRUE)'
+if (-not $OhneValidierung) {
+  try {
+    $l = Get-PnPList -Identity $ListName
+    $l.ValidationFormula = $formel
+    $l.ValidationMessage = 'Bei "Nicht weiterverfolgt" oder "nicht bestätigt" ist eine Rückmeldung an die einreichende Person Pflicht.'
+    $l.Update()
+    Invoke-PnPQuery
+    Write-Host "Listenvalidierung gesetzt (Rückmeldung Pflicht)."
+  } catch {
+    Write-Warning "Listenvalidierung nicht gesetzt: $($_.Exception.Message)"
+    Write-Warning "Bitte von Hand eintragen (Listeneinstellungen > Validierungseinstellungen): $formel"
+  }
+}
 
 # --- Ansichten -------------------------------------------------------------------------------
 # Keine Ansichten, die nach Einreicher gruppieren oder zaehlen (Datenmodell.md, Abschnitt 4).

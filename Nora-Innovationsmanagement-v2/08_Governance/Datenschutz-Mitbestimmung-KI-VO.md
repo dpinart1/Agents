@@ -40,7 +40,7 @@ Nora gibt den Hinweis einmal im Gespräch, direkt vor der Frage ihres ersten Spe
 5. Daten: Kennung (Entra-Objekt-ID, Benutzername, Anzeigename), Inhalte der Idee mit der ersten KI-Einschätzung von Nora und einer etwaigen Ausarbeitung oder Business-Case-Zusammenfassung, Gesprächsinhalte (Protokollierung {{TRANSKRIPT_FRIST}}).
 6. Empfänger: {{SICHTKREIS}}; Microsoft als Auftragsverarbeiter. Keine Auswertungen einzelner Personen für Führungskräfte.
 7. Verarbeitung außerhalb der EU: [nach Admin-Checkliste, Abschnitt 9: EU-Datengrenze, Ausnahmen wie Websuche oder Flex Routing benennen oder ausschließen]
-8. Speicherdauer: [nach Löschkonzept, Abschnitt 8]. Gelöschte Einträge liegen bis zu 93 Tage im Papierkorb der SharePoint-Site und werden danach endgültig entfernt.
+8. Speicherdauer: [nach Löschkonzept, Abschnitt 8]. Gelöschte Einträge liegen bis zu 93 Tage im Papierkorb der SharePoint-Site. Danach werden sie gelöscht; in Sicherungskopien von Microsoft bleiben sie höchstens weitere 14 Tage erhalten und sind danach nicht mehr wiederherstellbar.
 9. Rechte: Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch (Art. 21), Beschwerde bei der Aufsichtsbehörde. Eigene Einträge lassen sich über Nora einsehen, ergänzen, pausieren und zurückziehen. Löschen über Nora geht, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war; danach und für alles Weitere über [Kontakt].
 10. Freiwilligkeit: Die Nutzung von Nora ist freiwillig. Ideen können auch über [anderer Weg] eingereicht werden.
 11. Keine automatisierte Entscheidung: Über Ideen entscheidet das Gremium. Die Einschätzungen von Nora sind als KI-Einschätzung gekennzeichnet und nicht verbindlich (Art. 22 DSGVO).
@@ -112,7 +112,7 @@ Ein Beschäftigtendatengesetz ist am 04.12.2026 nicht in Kraft. Vor Go-live erne
 | Eintrag „Umgesetzt“ | Urheberschaft halten, solange Prämien- oder Vergütungsansprüche bestehen können; danach wie oben | Abstimmung mit Rechtsabteilung |
 | Eintrag „Eingereicht“, „Pausiert“ ohne Aktivität | Erinnerung an die Person nach [Z Monaten], Löschung nach [Z + n Monaten] | optional |
 | Löschwunsch der Person | über Nora (F4), solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war; sonst über das Ideenmanagement | Datenmodell 3 |
-| Gelöschte Einträge | bis zu 93 Tage im Papierkorb der Site (erste und zweite Stufe zusammen), danach endgültig gelöscht | Wiederherstellung nur durch Site-Besitzer bzw. Websitesammlungsadministratoren; bei einem Löschverlangen nach Art. 17 DSGVO auf Wunsch zusätzlich aus dem Papierkorb entfernen (E-05) |
+| Gelöschte Einträge | bis zu 93 Tage im Papierkorb der Site (erste und zweite Stufe zusammen), danach gelöscht; Sicherungen von Microsoft höchstens weitere 14 Tage (Wiederherstellung dann nur für die ganze Websitesammlung über den Microsoft-Support) | Wiederherstellung aus dem Papierkorb nur durch Site-Besitzer bzw. Websitesammlungsadministratoren; bei einem Löschverlangen nach Art. 17 DSGVO auf Wunsch zusätzlich aus dem Papierkorb entfernen (E-05); auch danach bestehen Sicherungen noch bis zu 14 Tage |
 | Ausgeschiedene Personen | `EinreicherId` nicht mehr auflösbar: F5 sendet nicht; Identitätsfelder nach [Frist] leeren | F6 oder manuell |
 | Transkripte in Dataverse (Variante S) | Standard 30 Tage, Frist änderbar, oder Speichern aus (E-06); Wert in `{{TRANSKRIPT_FRIST}}` übernehmen | Admin |
 | Gesprächsverlauf im Microsoft-Copilot-Harness (Variante C) | nach Befund aus Spike C-7 | Admin; `{{TRANSKRIPT_FRIST}}` danach anpassen |
@@ -134,7 +134,7 @@ Hinweis: Ob SharePoint- oder Purview-Aufbewahrungsbezeichnungen das Leeren einze
 | P-06 | Transkripte | Speichern in Dataverse und Frist nach E-06; Rolle „Bot Transcript Viewer“ eng vergeben | |
 | P-07 | Memory (C) | aus (E-07) | |
 | P-08 | DLP-Richtlinie | SharePoint, Office 365 Users, Microsoft Teams und die Copilot-Studio-Connectoren in derselben Datengruppe (Business) | |
-| P-09 | Maker-Credentials | „Sharing agents with embedded maker credentials“ und „Control maker credential options“ geprüft (Spike S-2); liegt die Umgebung in einer Umgebungsgruppe, gilt deren Einstellung. Für Variante S müssen beide Maker-Credentials erlauben | |
+| P-09 | Maker-Credentials | „Sharing agents with embedded maker credentials“ und „Control maker credential options“ geprüft (Spike S-2); liegt die Umgebung in einer Umgebungsgruppe, gilt deren Einstellung. Für Variante S müssen beide Maker-Credentials erlauben; ebenso für C1 (Child Flows `NoraC1_F1` bis `NoraC1_F4`) und in C2 für `NoraC2_Loeschen`, soweit Spike C-3 zeigt, dass die Einstellungen diese Flows betreffen | |
 | P-10 | Restricted SharePoint Search | beeinträchtigt die Wissensquelle nicht bzw. Site ist zugelassen | |
 | P-11 | Application Insights | falls genutzt: keine Gesprächsinhalte protokollieren, Zugriff eng | |
 | P-12 | Dienstkonto | lizenziert, Rechte nur auf die Liste, kein Postfach, Conditional Access nach IT-Vorgabe, Verantwortliche Person benannt | |

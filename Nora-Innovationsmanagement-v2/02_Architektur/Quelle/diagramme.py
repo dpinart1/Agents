@@ -239,7 +239,7 @@ def identity():
     s.rect(40, 110, 760, 640, C["env"], C["envb"], r=14)
     s.text(60, 142, "Variante S · Standard-Harness (GA)", size=18, weight="700", color=C["norab"])
     s.box(60, 165, 220, 110, "Nora", ["ruft F1–F4", "Eingabe Einreicher:", "fest = User.PrincipalName"], fill="#FFFFFF", stroke=C["norab"])
-    s.box(320, 165, 220, 110, "Agent Flow", ["Office 365 Users:", "Get user profile (V2)", "UPN → Objekt-ID"], fill=C["tool"], stroke=C["toolb"])
+    s.box(320, 165, 220, 110, "Agent Flow", ["Office 365 Users:", "Get user profile (V2)", "UPN → Objekt-ID", "Verbindung: Dienstkonto"], fill=C["tool"], stroke=C["toolb"])
     s.box(580, 165, 200, 110, "SharePoint-Liste", ["Verbindung:", "Dienstkonto", "(Maker-Credentials)"], fill=C["sp"], stroke=C["spb"])
     s.arrow([(280, 220), (320, 220)])
     s.arrow([(540, 220), (580, 220)], both=True)

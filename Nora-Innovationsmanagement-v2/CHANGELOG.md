@@ -92,7 +92,26 @@ Der v2-Entwurf wurde von mehreren unabhängigen Prüfdurchläufen gegengelesen, 
 | Nach der Übergabe war offen, wo Änderungen entstehen | DEV-Umgebung des Auftraggebers ist führend; Dienstleister arbeitet dort oder übernimmt vorher deren Stand (Leistungsbeschreibung 10, Betrieb 3) |
 | Testdaten kollidierten mit den Erfassungstests | Testdaten so gewählt, dass R-01 bis R-03 und D-01 keinen Eintrag treffen; R-09 nutzt einen nicht ausgearbeiteten Eintrag |
 
-Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-20, FL-12 bis FL-18 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
+Eine Schlussprüfung des fertigen Pakets (vier Prüfcluster, jeder Befund von einem zweiten, anderen Modell gegengeprüft) ergab weitere Korrekturen:
+
+| Befund | Korrektur |
+|---|---|
+| C2: Die Person konnte `StatusVorher` direkt setzen oder direkt pausieren (`StatusVorher` leer) und so Löschregel und Fortsetzen umgehen | F7 schützt `StatusVorher` und setzt es selbst wie F4; F4 und `NoraC2_Loeschen` werten nur `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot` aus (Flow-Spezifikation 6 und 8, SI-21) |
+| C2: F7 setzte die Markierung `GeaendertNachBewertung` aus F3 zurück; direkte Änderungen an Inhalt oder Business Case nach der Bewertung blieben unmarkiert | Wechsel auf Ja bleibt, Ja → Nein durch die Person wird zurückgesetzt; jede inhaltliche Änderung nach der Bewertung setzt Ja (FL-17 gilt auch für C2) |
+| Listenvalidierung verwies auf den internen Namen `[Rueckmeldung]`; Formeln lösen Anzeigenamen auf, das Skript wäre vor den Berechtigungen abgebrochen | Formel mit `[Rückmeldung]`; ein Fehler dort bricht das Skript nicht mehr ab (Setup-Skript, Reviewer-Pfad) |
+| C2: Testeinträge gehörten dem einspielenden Konto; F7 hätte Import und v1-Übernahme als neue Einträge überschrieben | Schalter `-C2` in `Testdaten-einspielen.ps1` (Ersteller = Testperson), F7 während Import und Übernahme aus, Besitzergruppe von F7 ausgenommen |
+| Bereich und Workshop wurden erst bei 500 Zeichen gekürzt, die Spalten fassen 255 | Längen in Flow-Spezifikation 2.5 und Datenmodell 2.1 angeglichen |
+| Testdaten prüften die Löschbedingungen nicht getrennt; kein positiver Löschfall | zwei Testeinträge ergänzt (bewertet in Prüfung; in Bearbeitung ohne Bewertung), FL-19 für erfolgreiches Löschen und `NoraC2_Loeschen` |
+| F5: Eine spätere Änderung der Person oder des Dienstkontos konnte die Nachricht zu einer Gremiumsänderung verschlucken; Parallelität 1 hätte Nachrichten stundenlang verzögert; der C2-Ausschluss verglich den UPN | Bündelung berücksichtigt nur spätere Änderungen nicht ausgeschlossener Bearbeiter (FL-20); Parallelität Standard; Vergleich über die Objekt-ID |
+| v1-Übernahme: abgelehnte Altideen ohne Rückmeldung wären an der Listenvalidierung gescheitert | Rückmeldung übernehmen oder Standardtext des Ideenmanagements (Datenmodell 8) |
+| Versionsverlauf: Aussage galt nur für S und C1 | je Variante beschrieben (Datenmodell 4) |
+| ALM nach der Übergabe in Betrieb und Leistungsbeschreibung unterschiedlich | eine Regel: Arbeit in der DEV des Auftraggebers, ausnahmsweise eigene Umgebung nur auf Basis des aktuellen DEV-Stands |
+| Importanleitung: Office-365-Users-Verbindung mit Dienstkonto für F1 bis F4 in Variante S fehlte | Verbindungstabelle und Diagramm 3 ergänzt |
+| Einrichtungsanleitung ließ den Dienstleister die Variante entscheiden | Auftraggeber entscheidet nach Empfehlung (E-01, QG1) |
+| Maker-Credentials in P-09 nur für S verlangt | auch C1 und, für `NoraC2_Loeschen`, C2 |
+| Löschkonzept nannte das Ende des Papierkorbs „endgültig“; Microsoft hält Sicherungen noch 14 Tage | Datenschutzhinweis, Löschkonzept, Architektur und Testkompendium ergänzt |
+
+Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-21, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 
 Nicht geprüft: Die PowerShell-Skripte wurden nicht ausgeführt und nicht mit einem PowerShell-Parser geprüft. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus.
 

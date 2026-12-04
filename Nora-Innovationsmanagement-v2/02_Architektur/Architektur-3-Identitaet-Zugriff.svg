@@ -17,6 +17,7 @@
 <text x="334" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Office 365 Users:</text>
 <text x="334" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Get user profile (V2)</text>
 <text x="334" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">UPN → Objekt-ID</text>
+<text x="334" y="261.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindung: Dienstkonto</text>
 <rect x="580" y="165" width="200" height="110" rx="10" ry="10" fill="#EDF7F0" stroke="#2F8F5B" stroke-width="1.6"/>
 <text x="594" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">SharePoint-Liste</text>
 <text x="594" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindung:</text>

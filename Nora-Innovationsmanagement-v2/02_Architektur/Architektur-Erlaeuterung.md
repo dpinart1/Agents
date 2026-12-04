@@ -73,9 +73,9 @@ Der Eigentümerschlüssel ist die Entra-Objekt-ID (`EinreicherId`). Sie bleibt b
 
 Restrisiken bei C2 im Einzelnen:
 
-1. **Flows umgehen.** Die Person kann eigene Einträge direkt in SharePoint öffnen und ändern, auch `Status`, `Innovationseinstufung`, Gremiumsfelder und die Identitätsfelder. F7 setzt geschützte Felder aus dem Versionsverlauf zurück, lässt Statusänderungen nur bei zulässigem Übergang stehen und meldet jedes Rücksetzen dem Ideenmanagement. Bis F7 gelaufen ist, sind die geänderten Werte kurz sichtbar.
+1. **Flows umgehen.** Die Person kann eigene Einträge direkt in SharePoint öffnen und ändern, auch `Status`, `Innovationseinstufung`, Gremiumsfelder und die Identitätsfelder. F7 setzt geschützte Felder aus dem Versionsverlauf zurück, lässt Statusänderungen nur bei zulässigem Übergang stehen, setzt `StatusVorher` selbst (die Person kann es nicht setzen, damit Löschregel und Fortsetzen nicht umgangen werden; SI-21) und meldet jedes Rücksetzen dem Ideenmanagement. Bis F7 gelaufen ist, sind die geänderten Werte kurz sichtbar.
 2. **Anlegen an F1 vorbei.** Die Person kann direkt in der Liste einen Eintrag anlegen, auch mit fremder `EinreicherId` oder einem Status wie `Pilot`. F7 setzt die Identitätsfelder aus dem Ersteller und die Startwerte wie F1 (SI-17).
-3. **Änderung nach der Bewertung.** Ändert die Person danach Titel, Beschreibung oder Einordnung direkt, setzt F7 `GeaendertNachBewertung`; das Ideenmanagement sieht den Eintrag in der Ansicht „Geändert nach Bewertung“.
+3. **Änderung nach der Bewertung.** Ändert die Person danach einen Inhalt direkt (Titel, Beschreibung, Einordnung, Inhalt, Business Case und die übrigen inhaltlichen Felder), setzt F7 `GeaendertNachBewertung` = Ja; eine Markierung aus F3 bleibt stehen, ein Zurücksetzen auf Nein durch die Person macht F7 rückgängig. Direkt geänderte Titel oder ersetzte Inhalte setzt F7 nicht zurück; das Gremium sieht den Eintrag in der Ansicht „Geändert nach Bewertung“ und die Änderung im Versionsverlauf.
 4. **Ausfall des Wächters.** Läuft F7 nicht, bleiben direkte Änderungen stehen. Gegenmaßnahme: Warnung bei Flow-Fehlern (Import Schritt 13), Versionsverlauf, wöchentliche Sichtung der F7-Meldungen (Betrieb).
 5. **Sichtbare Felder.** Die Person sieht in der Liste alle Felder ihres Eintrags, auch die Bewertungszahlen des Gremiums. Das widerspricht der Vorbelegung von E-10, solange dort „nein“ gilt.
 6. **Verbindung der Person.** Beim ersten Aufruf fragt jeder Kanal nach der Verbindung der Person. Das muss im Onboarding erklärt werden.
@@ -86,7 +86,7 @@ Restrisiken bei C2 im Einzelnen:
 |---|---|---|---|
 | Liste „Innovations-Pipeline“ | Ideeninhalt, Objekt-ID, UPN, Anzeigename, Bewertung | nach Löschkonzept (E-05) | Berechtigungen nach Datenmodell 5; optional F6 |
 | Versionsverlauf der Liste | frühere Feldwerte | bis zu 50 Versionen je Eintrag | wird mit dem Eintrag gelöscht |
-| Papierkorb der Site | gelöschte Einträge mit Versionsverlauf | bis zu 93 Tage (erste und zweite Stufe zusammen) | Wiederherstellung nur durch Site-Besitzer bzw. Websitesammlungsadministratoren; Löschkonzept |
+| Papierkorb der Site | gelöschte Einträge mit Versionsverlauf | bis zu 93 Tage (erste und zweite Stufe zusammen), danach höchstens 14 Tage in Sicherungen von Microsoft | Wiederherstellung nur durch Site-Besitzer bzw. Websitesammlungsadministratoren; Löschkonzept |
 | Gesprächstranskripte in Dataverse (Variante S) | Gesprächsinhalt und Metadaten | Standard 30 Tage, änderbar | Admin-Einstellung, E-06 |
 | Sitzungsdaten im Copilot-Studio-Speicher | Gesprächsinhalt | bis zu 28 Tage, laut Microsoft nicht änderbar | Löschkonzept dokumentiert es |
 | Gesprächsverlauf im Microsoft-Copilot-Harness | laut Dokumentation keine Dataverse-Transkripte; Speicherort und Dauer im Spike klären | offen | Spike C-7 |

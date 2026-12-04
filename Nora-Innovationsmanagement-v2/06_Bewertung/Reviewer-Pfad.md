@@ -51,7 +51,7 @@ Hinweis: Freitexte in `Inhalt` können trotz Neutralisierung durch Nora Hinweise
 
 Sobald Status, Einstufung oder Rückmeldung gespeichert sind, benachrichtigt F5 die einreichende Person. Änderungen innerhalb von fünf Minuten fasst F5 zu einer Nachricht mit dem Endstand zusammen; trotzdem in einem Speichervorgang arbeiten, damit die Person keinen Zwischenstand sieht.
 
-Die Rückmeldepflicht setzt das Setup-Skript standardmäßig als Listenvalidierung (`-OhneValidierung` nur nach Entscheidung des Auftraggebers): `=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rueckmeldung])),TRUE)`. Sie gilt für jede Änderung, auch über F3; F3 ändert Status und Einstufung nicht und kommt deshalb mit ihr nicht in Konflikt (FL-17).
+Die Rückmeldepflicht setzt das Setup-Skript standardmäßig als Listenvalidierung (`-OhneValidierung` nur nach Entscheidung des Auftraggebers): `=IF(OR([Status]="Nicht weiterverfolgt",[Innovationseinstufung]="nicht bestätigt"),NOT(ISBLANK([Rückmeldung])),TRUE)`. Formeln verweisen auf den Anzeigenamen der Spalte (`Rückmeldung`), nicht auf den internen Namen. Sie gilt für jede Änderung, auch über F3; F3 ändert Status und Einstufung nicht und kommt deshalb mit ihr nicht in Konflikt (FL-17).
 
 ## 3. Bewertungsskala mit Ankern
 
