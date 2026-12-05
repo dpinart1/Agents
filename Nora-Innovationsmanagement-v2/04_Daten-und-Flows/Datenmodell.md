@@ -55,7 +55,7 @@ Bedeutung KI-Bezug: `KI` = Kern ist Verstehen, Bewerten oder Erzeugen von Inhalt
 | Status vorher | `StatusVorher` | Einzeltext | nein | S (F4; C2 auch F7) | technisch: merkt den Status beim Pausieren und Zurückziehen, damit „Fortsetzen“ bzw. „Reaktivieren“ ihn wiederherstellt und „Loeschen“ ihn prüfen kann. Gültig sind nur `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot`; andere Werte behandeln die Flows wie in Flow-Spezifikation 6 beschrieben. Nie von der Person gesetzt (C2: F7 setzt direkte Änderungen zurück). In Ansichten ausblenden |
 | Verantwortlich | `Verantwortlicher` | Einzeltext | nein | S / G | Rolle oder Stelle für den nächsten Schritt; F1 setzt den Konfigurationswert `Sichtungsstelle` |
 | Nächster Schritt | `NaechsterSchritt` | Mehrzeilig, nur Text | nein | S / G | F1 setzt „Erstsichtung durch <Sichtungsstelle>“ |
-| Rückmeldung | `Rueckmeldung` | Mehrzeilig, nur Text | nein | G | Rückmeldung an die einreichende Person. **Pflicht** (Prozessregel), wenn Status `Nicht weiterverfolgt` oder Einstufung `nicht bestätigt` gesetzt wird |
+| Rückmeldung | `Rueckmeldung` | Mehrzeilig, nur Text | nein | G | Rückmeldung an die einreichende Person. **Pflicht** (Prozessregel), wenn Status `Nicht weiterverfolgt` oder Einstufung `nicht bestätigt` gesetzt wird. In C2 setzt F7 bei einem Konflikt mit der Listenvalidierung den Platzhalter „Die Rückmeldung folgt. …“ (Flow-Spezifikation 8) |
 
 ### 2.4 Bewertung durch das Gremium (verbindlich, nur Menschen)
 
@@ -134,7 +134,7 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 | `Zu bewerten` | `Innovationseinstufung` = `offen` und `Status` nicht `Zurückgezogen`, `Pausiert`, `Umgesetzt` oder `Nicht weiterverfolgt`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Umsetzungsklasse, Nutzenindikation, Status, Bereich, Created | Arbeitsliste des Gremiums. **Ohne** Einreicher-Spalten (Bewertung der Idee, nicht der Person) |
 | `Geändert nach Bewertung` | `GeaendertNachBewertung` = `Ja` | Titel, Status, Innovationseinstufung, Modified | Ergänzungen nach der Bewertung sichten, danach `Nein` setzen |
 | `Alle Einträge` | keiner (Standardansicht) | alle außer `StatusVorher`, `GemeldetBisVersion` und `GeprueftBisVersion` | Ideenmanagement |
-| `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und `Rueckmeldung` leer | Titel, Status, Innovationseinstufung, Rueckmeldung, Modified | Prozesskontrolle Rückmeldepflicht |
+| `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und (`Rueckmeldung` leer oder beginnt mit dem Platzhalter „Die Rückmeldung folgt.“ von F7) | Titel, Status, Innovationseinstufung, Rueckmeldung, Modified | Prozesskontrolle Rückmeldepflicht |
 
 Nicht angelegt werden Ansichten, die nach Einreicher gruppieren oder zählen.
 
@@ -164,7 +164,7 @@ Eigene Dokumentbibliothek auf derselben Site (oder einer eigenen Site), getrennt
 | `SharePointSite` | Site der Liste | `https://contoso.sharepoint.com/sites/innovation` | Umgebungsvariable (Data source) |
 | `PipelineListe` | Liste | `Innovations-Pipeline` | Umgebungsvariable (Data source) |
 | `WissensUrl` | Bibliothek für Wissensquelle | `https://contoso.sharepoint.com/sites/innovation/Nora-Wissen` | Umgebungsvariable (Text), sofern im Harness verfügbar |
-| `Sichtungsstelle` | wer neue Einträge sichtet (F1, F5; in C2 auch F7) | `Team Ideenmanagement` | Umgebungsvariable (Text) |
+| `Sichtungsstelle` | wer neue Einträge sichtet (F1, F3, F4, in C1 deren Child Flows; in C2 auch F7) | `Team Ideenmanagement` | Umgebungsvariable (Text) |
 | `DienstkontoUpn` | Anmeldename des Dienstkontos (F5, F7; in C2 auch `NoraC2_Loeschen`) | `svc-nora@contoso.example` | Umgebungsvariable (Text) |
 | `SichtungsfristText` | Servicezusage in Worten | `innerhalb von zwei Wochen` | nur Prompt-Platzhalter `{{SICHTUNGSFRIST}}` |
 | `KontaktInnovation` | Rückfallkontakt | `ideen@contoso.example` | nur Prompt-Platzhalter `{{KONTAKT_INNOVATION}}` |

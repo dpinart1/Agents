@@ -250,7 +250,7 @@ $qBewerten = "<Where><And><Eq><FieldRef Name='Innovationseinstufung'/><Value Typ
              "</And></And></And></And></Where><OrderBy><FieldRef Name='Created' Ascending='TRUE'/></OrderBy>"
 Set-NoraView "Zu bewerten" $qBewerten @("LinkTitle","Typ","KIBezug","Kurzbeschreibung","Umsetzungsklasse","Nutzenindikation","Status","Bereich","Created")
 
-$qRueck = "<Where><And><Or><Eq><FieldRef Name='Status'/><Value Type='Choice'>Nicht weiterverfolgt</Value></Eq><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>nicht bestätigt</Value></Eq></Or><IsNull><FieldRef Name='Rueckmeldung'/></IsNull></And></Where>"
+$qRueck = "<Where><And><Or><Eq><FieldRef Name='Status'/><Value Type='Choice'>Nicht weiterverfolgt</Value></Eq><Eq><FieldRef Name='Innovationseinstufung'/><Value Type='Choice'>nicht bestätigt</Value></Eq></Or><Or><IsNull><FieldRef Name='Rueckmeldung'/></IsNull><BeginsWith><FieldRef Name='Rueckmeldung'/><Value Type='Note'>Die Rückmeldung folgt.</Value></BeginsWith></Or></And></Where>"
 Set-NoraView "Rückmeldung fehlt" $qRueck @("LinkTitle","Status","Innovationseinstufung","Rueckmeldung","Modified")
 
 $qGeaendert = "<Where><Eq><FieldRef Name='GeaendertNachBewertung'/><Value Type='Boolean'>1</Value></Eq></Where><OrderBy><FieldRef Name='Modified' Ascending='FALSE'/></OrderBy>"

@@ -13,7 +13,7 @@ Die Anweisungen von Nora und die Skills enthalten Platzhalter in der Form `{{NAM
 | `{{SICHTKREIS}}` | wer gespeicherte Einträge sieht | „das Ideenmanagement und das AI Council“ | Nora, Präambel der Child Agents (S) | Auftraggeber mit Datenschutz |
 | `{{DATENSCHUTZ_LINK}}` | Link zur Datenschutzinformation nach Art. 13 DSGVO | `https://intranet.contoso.example/nora-datenschutz` | Nora, Präambel der Child Agents (S) | Datenschutz |
 | `{{TRANSKRIPT_FRIST}}` | wie lange Gesprächsprotokolle aufbewahrt werden, in Worten | „bis zu 30 Tage“ | Nora, Präambel der Child Agents (S) | Datenschutz mit Admin (Aufbewahrung der Gesprächsprotokolle, E-06) |
-| `{{SICHTUNGSSTELLE}}` | wer neue Einträge sichtet | „das Ideenteam“ | Nora; F1 (Umgebungsvariable `Sichtungsstelle`) | Auftraggeber |
+| `{{SICHTUNGSSTELLE}}` | wer neue Einträge sichtet | „das Ideenteam“ | Nora; F1, F3, F4 und in C2 F7 (Umgebungsvariable `Sichtungsstelle`) | Auftraggeber |
 | `{{SICHTUNGSFRIST}}` | Servicezusage in Worten | „innerhalb von zwei Wochen“ | Nora | Auftraggeber |
 | `{{KONTAKT_INNOVATION}}` | Rückfallkontakt, wenn Wissen fehlt | „das Ideenteam unter ideen@contoso.example“ | Nora | Auftraggeber |
 | `{{ANLAUFSTELLEN}}` | Stellen für persönliche Anliegen; ohne die Führungskraft, weil es oft gerade um sie geht (G-09) | „der Betriebsrat, die Personalabteilung oder die Sozialberatung“ | Nora | Auftraggeber mit Betriebsrat |
@@ -34,7 +34,7 @@ Spezialisten werden in Variante S ebenfalls per `/`-Verweis auf den Child Agent 
 |---|---|---|
 | `SharePointSite`, `PipelineListe` | Umgebungsvariablen (Data source) | Site und Liste im Zieltenant |
 | `WissensUrl` | Umgebungsvariable (Text) oder direkte Wissensquelle | Bibliothek „Nora-Wissen“ |
-| `Sichtungsstelle` | Umgebungsvariable (Text) | wie `{{SICHTUNGSSTELLE}}`, für F1, F5 und in C2 für F7 |
+| `Sichtungsstelle` | Umgebungsvariable (Text) | wie `{{SICHTUNGSSTELLE}}`, für F1, F3, F4 (in C1 deren Child Flows) und in C2 für F7 |
 | `DienstkontoUpn` | Umgebungsvariable (Text) | Anmeldename des Dienstkontos; F5 und F7 erkennen daran eigene Änderungen, `NoraC2_Loeschen` die Versionen von F5 und F7 |
 | `MaxEintraegeStatus` | Umgebungsvariable (Decimal) | Standardwert 30 |
 | `{{GREMIUM_GRUPPE}}` | Sicherheitsgruppe | Mitglieder des AI Council |

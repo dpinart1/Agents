@@ -170,8 +170,9 @@ Eine Schlussprüfung dieser Korrekturen ergab:
 |---|---|
 | Bei einem Konflikt mit der Listenvalidierung und leerer aktueller Rückmeldung schrieb F7 nur `GeprueftBisVersion`; direkte Änderungen der Person (z. B. Einstufung zurück auf `offen`, `BewertetAm` geleert) blieben stehen, und `NoraC2_Loeschen` hätte eine bewertete Idee gelöscht | F7 schreibt bei jedem Validierungskonflikt den gültigen Stand und in `Rueckmeldung` einen festen Platzhalter mit der Sichtungsstelle; SI-22 dritter Lauf angepasst, vierter Lauf neu |
 | `DienstkontoUpn` in Datenmodell 7 ohne `NoraC2_Loeschen`; Folge eines falschen Werts für das Löschen in C2 nicht beschrieben | Datenmodell 7, Import Schritt 5 und Störungstabelle ergänzt |
+| Nachprüfung: Mit dem Platzhalter fiel der Eintrag aus der Ansicht „Rückmeldung fehlt“, die Reviewer-Pfad und Betrieb als vollständige Kontrolle nutzen | Ansicht zeigt auch Einträge mit dem Platzhalter (Setup-Skript, Datenmodell 4.1, Reviewer-Pfad, Betrieb); SI-22 prüft das |
 
-Zusätzlich präzisiert: Die Zeile „Ausgenommene Bearbeiter“ von F7 nennt ausdrücklich, dass Läufe nur mit Versionen des Dienstkontos nicht schreiben (zweimal von Prüfern als missverständlich angemerkt); die Kurzfassung der Löschregel in Architektur 2.3 folgt der Übergangstabelle.
+Zusätzlich präzisiert: Die Zeile „Ausgenommene Bearbeiter“ von F7 nennt ausdrücklich, dass Läufe nur mit Versionen des Dienstkontos nicht schreiben (zweimal von Prüfern als missverständlich angemerkt); die Kurzfassung der Löschregel in Architektur 2.3 folgt der Übergangstabelle; die Angaben, welche Flows `Sichtungsstelle` nutzen, nennen F3 und F4 statt F5.
 
 Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-24, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 

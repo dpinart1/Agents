@@ -24,7 +24,7 @@ Nora sieht und ändert nur Einträge der angemeldeten Person. Das Gremium brauch
 | Zu sichten | Status Eingereicht, älteste zuerst | Erstsichtung durch das Ideenmanagement; ohne Einreicher-Spalten |
 | Zu bewerten | Einstufung offen, Status nicht Zurückgezogen, Pausiert, Umgesetzt oder Nicht weiterverfolgt, älteste zuerst | Arbeitsliste des Gremiums; ohne Einreicher-Spalten, damit die Idee und nicht die Person bewertet wird |
 | Geändert nach Bewertung | Kennzeichen `GeaendertNachBewertung` = Ja | Ergänzungen der Person nach der Bewertung sichten |
-| Rückmeldung fehlt | Nicht weiterverfolgt oder nicht bestätigt, Rückmeldung leer | Kontrolle vor dem Abschluss einer Sitzung |
+| Rückmeldung fehlt | Nicht weiterverfolgt oder nicht bestätigt, Rückmeldung leer oder Platzhalter „Die Rückmeldung folgt. …“ von F7 (nur C2) | Kontrolle vor dem Abschluss einer Sitzung |
 | Alle Einträge | keiner | Ideenmanagement |
 
 Hinweis: Freitexte in `Inhalt` können trotz Neutralisierung durch Nora Hinweise auf Personen enthalten.
