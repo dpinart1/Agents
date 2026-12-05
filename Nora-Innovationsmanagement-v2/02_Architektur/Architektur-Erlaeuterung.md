@@ -46,7 +46,7 @@ Der Datensatz ist Text mit einer Zeile `Feldname: Wert` je Feld, weil Agent Flow
 
 ### 2.3 Status und Steuerung
 
-F2 liefert die eigenen Einträge als kompakte Textzeilen oder einen Eintrag im Detail. F4 ändert den Status nach den Übergangsregeln in `Datenmodell.md`, Abschnitt 3. Pausieren und Zurückziehen merken sich den bisherigen Status in `StatusVorher`; Fortsetzen und Reaktivieren stellen ihn wieder her. Löschen über Nora geht, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war; danach über das Ideenmanagement. Gelöschte Einträge liegen bis zu 93 Tage im Papierkorb der Site. In C2 löscht der Child Flow `NoraC2_Loeschen`, weil die Person selbst kein Löschrecht hat. F3 ändert nach einer Bewertung Titel, Beschreibung und Einordnung nicht mehr, hängt nur an und setzt `GeaendertNachBewertung`.
+F2 liefert die eigenen Einträge als kompakte Textzeilen oder einen Eintrag im Detail. F4 ändert den Status nach den Übergangsregeln in `Datenmodell.md`, Abschnitt 3. Pausieren und Zurückziehen merken sich den bisherigen Status in `StatusVorher`; Fortsetzen und Reaktivieren stellen ihn wieder her. Löschen über Nora geht, solange die Idee nicht bewertet ist und eingereicht oder in Prüfung ist oder aus einem dieser Status pausiert bzw. zurückgezogen wurde; sonst über das Ideenmanagement. Gelöschte Einträge liegen bis zu 93 Tage im Papierkorb der Site. In C2 löscht der Child Flow `NoraC2_Loeschen`, weil die Person selbst kein Löschrecht hat. F3 ändert nach einer Bewertung Titel, Beschreibung und Einordnung nicht mehr, hängt nur an und setzt `GeaendertNachBewertung`.
 
 ### 2.4 Rückmeldung
 

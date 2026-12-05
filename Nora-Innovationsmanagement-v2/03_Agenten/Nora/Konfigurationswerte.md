@@ -34,7 +34,7 @@ Spezialisten werden in Variante S ebenfalls per `/`-Verweis auf den Child Agent 
 |---|---|---|
 | `SharePointSite`, `PipelineListe` | Umgebungsvariablen (Data source) | Site und Liste im Zieltenant |
 | `WissensUrl` | Umgebungsvariable (Text) oder direkte Wissensquelle | Bibliothek „Nora-Wissen“ |
-| `Sichtungsstelle` | Umgebungsvariable (Text) | wie `{{SICHTUNGSSTELLE}}`, für F1 und F5 |
+| `Sichtungsstelle` | Umgebungsvariable (Text) | wie `{{SICHTUNGSSTELLE}}`, für F1, F5 und in C2 für F7 |
 | `DienstkontoUpn` | Umgebungsvariable (Text) | Anmeldename des Dienstkontos; F5 und F7 erkennen daran eigene Änderungen, `NoraC2_Loeschen` die Versionen von F5 und F7 |
 | `MaxEintraegeStatus` | Umgebungsvariable (Decimal) | Standardwert 30 |
 | `{{GREMIUM_GRUPPE}}` | Sicherheitsgruppe | Mitglieder des AI Council |

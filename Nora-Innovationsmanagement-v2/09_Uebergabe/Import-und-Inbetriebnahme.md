@@ -71,7 +71,7 @@ In der Zielumgebung unter „Verbindungen“:
 
 1. Untergeordnete Flows zuerst einschalten: C1 `NoraC1_F1` bis `NoraC1_F4`, C2 `NoraC2_Loeschen` (falls nach Spike C-3 vorhanden). Danach F1 bis F4, F5 und, nur bei C2, F7.
 2. Jeden Flow einmal öffnen und speichern oder aus- und einschalten, damit er die Werte der Umgebungsvariablen übernimmt.
-3. F5, F7 und `NoraC2_Loeschen`: Der Ausschluss im Flow (F5: Schritt 4 in Flow-Spezifikation 7; F7: Zeile „Ausgenommene Bearbeiter“ in Flow-Spezifikation 8; `NoraC2_Loeschen`: Abschnitt 6) liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus.
+3. F5, F7 und `NoraC2_Loeschen`: Der Ausschluss im Flow (F5: Schritt 4 in Flow-Spezifikation 7; F7: Zeile „Ausgenommene Bearbeiter“ in Flow-Spezifikation 8; `NoraC2_Loeschen`: Abschnitt 6) liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus, und in C2 lehnt `NoraC2_Loeschen` jedes Löschen mit „wird noch geprüft“ ab, weil es die Versionen von F7 als ungeprüft ansieht.
 4. Nur C2: F7 bleibt eingeschaltet, auch beim Einspielen von Testdaten und bei der Übernahme aus v1. Beides läuft unter einem Konto der Besitzergruppe, dessen Versionen F7 nicht auswertet (Datenmodell 8). F7 dafür auszuschalten wirkt nicht: Sein SharePoint-Trigger fragt in Intervallen ab und holt beim Wiedereinschalten alle Änderungen aus der Pause nach. Das Konto erst aus der Besitzergruppe entfernen, wenn F7 bei allen eingespielten Einträgen `GeprueftBisVersion` gefüllt hat (PnP-Abfrage); sonst wertet F7 die eingespielten Versionen bei der nächsten Änderung als Änderungen einer Person aus.
 
 ## Schritt 6: Agent konfigurieren
@@ -136,6 +136,7 @@ Application Insights verbinden (keine Gesprächsinhalte protokollieren), Warnung
 | Update der managed Solution ohne Wirkung | aktive unmanaged Anpassungen in TEST/PROD | „Remove active customizations“ an der Komponente, danach erneut importieren; bekannte Ausnahme aus Schritt 7 danach wiederherstellen |
 | Fehler „botcomponent_parent_bot“ beim Update | wie oben | wie oben |
 | F5 schickt Nachrichten bei Änderungen über Nora | `DienstkontoUpn` leer oder abweichend vom Konto der Verbindung | Wert korrigieren, Flow speichern |
+| C2: Löschen über Nora wird auch lange nach dem F7-Lauf mit „wird noch geprüft“ abgelehnt | `DienstkontoUpn` leer oder abweichend vom Konto der Verbindung | Wert korrigieren, `NoraC2_Loeschen` und F7 speichern |
 | Ansicht oder Listenvalidierung fehlt | Liste von Hand angelegt oder Skript mit `-OhneValidierung` | Skript erneut ausführen (idempotent) |
 | „Eintrag nicht gefunden“ für eigene Einträge | `EinreicherId` leer oder abweichend, z. B. nach Bestandsübernahme | Auflösung der Objekt-ID in der Übernahme prüfen |
 | Wissensfragen ohne Antwort | Bibliothek nicht indiziert, Leserechte fehlen, Restricted SharePoint Search | Rechte und Indizierung prüfen (P-10) |

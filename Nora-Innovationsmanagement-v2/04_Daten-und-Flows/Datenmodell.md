@@ -164,8 +164,8 @@ Eigene Dokumentbibliothek auf derselben Site (oder einer eigenen Site), getrennt
 | `SharePointSite` | Site der Liste | `https://contoso.sharepoint.com/sites/innovation` | Umgebungsvariable (Data source) |
 | `PipelineListe` | Liste | `Innovations-Pipeline` | Umgebungsvariable (Data source) |
 | `WissensUrl` | Bibliothek für Wissensquelle | `https://contoso.sharepoint.com/sites/innovation/Nora-Wissen` | Umgebungsvariable (Text), sofern im Harness verfügbar |
-| `Sichtungsstelle` | wer neue Einträge sichtet | `Team Ideenmanagement` | Umgebungsvariable (Text) |
-| `DienstkontoUpn` | Anmeldename des Dienstkontos (F5, F7) | `svc-nora@contoso.example` | Umgebungsvariable (Text) |
+| `Sichtungsstelle` | wer neue Einträge sichtet (F1, F5; in C2 auch F7) | `Team Ideenmanagement` | Umgebungsvariable (Text) |
+| `DienstkontoUpn` | Anmeldename des Dienstkontos (F5, F7; in C2 auch `NoraC2_Loeschen`) | `svc-nora@contoso.example` | Umgebungsvariable (Text) |
 | `SichtungsfristText` | Servicezusage in Worten | `innerhalb von zwei Wochen` | nur Prompt-Platzhalter `{{SICHTUNGSFRIST}}` |
 | `KontaktInnovation` | Rückfallkontakt | `ideen@contoso.example` | nur Prompt-Platzhalter `{{KONTAKT_INNOVATION}}` |
 | `MaxEintraegeStatus` | max. Zeilen in F2 | `30` | Umgebungsvariable (Zahl/Decimal) |
