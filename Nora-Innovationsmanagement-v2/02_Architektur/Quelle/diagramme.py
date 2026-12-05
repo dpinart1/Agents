@@ -149,7 +149,7 @@ def runtime():
         "Status · Rückmeldung · Verantwortlicher · Nächster Schritt",
         "Einstufung, Bewertung 1–5 (nur Gremium)",
         "EinreicherId (Objekt-ID, indiziert) · UPN · Name",
-        "Versionsverlauf 50 Versionen · keine Anlagen",
+        "Versionsverlauf 500 Versionen · keine Anlagen",
         "StatusVorher · GeändertNachBewertung · Validierung",
         "Mitarbeitende: kein Zugriff (S, C1) · C2: nur eigene, ohne Löschen",
         "Gremium: bewerten, nicht löschen",

@@ -64,14 +64,14 @@ In der Zielumgebung unter „Verbindungen“:
 | `PipelineListe` | Data source | Liste „Innovations-Pipeline“ |
 | `WissensUrl` | Text | URL der Bibliothek „Nora-Wissen“ |
 | `Sichtungsstelle` | Text | wie `{{SICHTUNGSSTELLE}}` |
-| `DienstkontoUpn` | Text | Anmeldename des Dienstkontos dieses Tenants; F5 und F7 erkennen daran eigene Änderungen |
+| `DienstkontoUpn` | Text | Anmeldename des Dienstkontos dieses Tenants; F5 und F7 erkennen daran eigene Änderungen, `NoraC2_Loeschen` die Versionen von F5 und F7 |
 | `MaxEintraegeStatus` | Decimal | Standardwert 30 |
 
 ## Schritt 5: Flows prüfen
 
 1. Untergeordnete Flows zuerst einschalten: C1 `NoraC1_F1` bis `NoraC1_F4`, C2 `NoraC2_Loeschen` (falls nach Spike C-3 vorhanden). Danach F1 bis F4, F5 und, nur bei C2, F7.
 2. Jeden Flow einmal öffnen und speichern oder aus- und einschalten, damit er die Werte der Umgebungsvariablen übernimmt.
-3. F5 und F7: Der Ausschluss im Flow (F5: Schritt 4 in Flow-Spezifikation 7; F7: Zeile „Ausgenommene Bearbeiter“ in Flow-Spezifikation 8) liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus.
+3. F5, F7 und `NoraC2_Loeschen`: Der Ausschluss im Flow (F5: Schritt 4 in Flow-Spezifikation 7; F7: Zeile „Ausgenommene Bearbeiter“ in Flow-Spezifikation 8; `NoraC2_Loeschen`: Abschnitt 6) liest das Dienstkonto aus `DienstkontoUpn`. Prüfen, dass der Wert dem Konto der SharePoint-Verbindung entspricht; sonst lösen eigene Änderungen von F3, F4 und F7 Nachrichten aus.
 4. Nur C2: F7 bleibt eingeschaltet, auch beim Einspielen von Testdaten und bei der Übernahme aus v1. Beides läuft unter einem Konto der Besitzergruppe, dessen Versionen F7 nicht auswertet (Datenmodell 8). F7 dafür auszuschalten wirkt nicht: Sein SharePoint-Trigger fragt in Intervallen ab und holt beim Wiedereinschalten alle Änderungen aus der Pause nach. Das Konto erst aus der Besitzergruppe entfernen, wenn F7 bei allen eingespielten Einträgen `GeprueftBisVersion` gefüllt hat (PnP-Abfrage); sonst wertet F7 die eingespielten Versionen bei der nächsten Änderung als Änderungen einer Person aus.
 
 ## Schritt 6: Agent konfigurieren

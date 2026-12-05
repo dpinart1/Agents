@@ -150,6 +150,20 @@ Eine vierte Prüfrunde auf diese Korrekturen (gleiches Verfahren) ergab:
 
 Bei der Einarbeitung zusätzlich korrigiert: Die Folgeantwort in R-03 („Lieferscheine …“) lag nah am Testdaten-Eintrag „Lieferscheine zentral ablegen“ und konnte die Dublettenfrage auslösen; sie nennt jetzt die Eingangskontrolle.
 
+Eine fünfte Prüfrunde auf diese Korrekturen (gleiches Verfahren) ergab:
+
+| Befund | Korrektur |
+|---|---|
+| `NoraC2_Loeschen` hätte für jede ungeprüfte Version die Gruppenprüfung von F7 gebraucht; Verbindung und `DienstkontoUpn` waren dafür in Import und Konfigurationswerten nicht vorgesehen | Regel vereinfacht: Ablehnung, solange nach `GeprueftBisVersion` eine Version liegt, die nicht vom Dienstkonto stammt; `DienstkontoUpn` für `NoraC2_Loeschen` in Import Schritt 4 und 5 und in den Konfigurationswerten ergänzt |
+| Testfälle 1 ordnete SI-23 vollständig den über Nora angelegten Einträgen zu, der zweite Lauf nutzt aber einen Testdaten-Eintrag | Zuordnung je Lauf genannt |
+| Nachweis „Version des Dienstkontos“ in SI-23 und in der Regel für Mehr-Versionen-Läufe unterschied F7 nicht vom Marker von F5 | Merkmal auf die Änderung von `GeprueftBisVersion` bezogen |
+| SI-22 Lauf 3 hätte auf dem Eintrag aus Lauf 2 (mit Rückmeldung von G) keinen Validierungskonflikt erzeugt | je Lauf ein eigener Eintrag ohne Rückmeldung; Rücksetzwert `offen` genannt |
+| FL-19 (C2) nannte für den Aufruf mit fremder Objekt-ID keinen Eintrag und keine Wartezeit auf F7; der Test hätte auch ohne Eigentumsprüfung bestehen können | löschbarer Eintrag „Kalibriertermine im Teamkalender“, erwartete Meldung, F7-Lauf vorher abwarten |
+| Diagramm 1 (Laufzeit) nannte noch 50 Versionen | Quelle geändert, Bild neu erzeugt |
+| Aussage zum Verhalten des SharePoint-Triggers nach dem Wiedereinschalten war der Quelle zugeschrieben, ohne dort zu stehen | Satz geteilt, Quelle für das Zusammenfassen (SharePoint-Connector, Known limitations) ergänzt, Auswertungsregel als Absicherung benannt |
+
+Zusätzlich präzisiert: Die Kurzfassung der Löschregel in Datenmodell 3 nennt dieselben Status wie die Übergangstabelle.
+
 Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-24, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 
 Nicht geprüft: Die PowerShell-Skripte wurden nicht ausgeführt und nicht mit einem PowerShell-Parser geprüft. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus.

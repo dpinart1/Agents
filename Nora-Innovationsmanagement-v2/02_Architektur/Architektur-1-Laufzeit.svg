@@ -118,7 +118,7 @@
 <text x="1154" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Status · Rückmeldung · Verantwortlicher · Nächster Schritt</text>
 <text x="1154" y="291.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Einstufung, Bewertung 1–5 (nur Gremium)</text>
 <text x="1154" y="309.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">EinreicherId (Objekt-ID, indiziert) · UPN · Name</text>
-<text x="1154" y="326.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Versionsverlauf 50 Versionen · keine Anlagen</text>
+<text x="1154" y="326.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Versionsverlauf 500 Versionen · keine Anlagen</text>
 <text x="1154" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">StatusVorher · GeändertNachBewertung · Validierung</text>
 <text x="1154" y="361.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende: kein Zugriff (S, C1) · C2: nur eigene, ohne Löschen</text>
 <text x="1154" y="379.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium: bewerten, nicht löschen</text>
