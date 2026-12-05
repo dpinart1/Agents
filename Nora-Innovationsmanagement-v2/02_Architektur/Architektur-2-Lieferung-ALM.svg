@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="860" viewBox="0 0 1640 860" role="img" aria-label="Nora: Lieferung und Übernahme (ALM)">
+<title>Nora: Lieferung und Übernahme (ALM)</title>
+<defs><marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker></defs>
+<rect x="0" y="0" width="1640" height="860" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1F2933" text-anchor="start">Nora: Lieferung und Übernahme in den Tenant des Auftraggebers</text>
+<text x="40" y="76" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#52606D" text-anchor="start">Der Dienstleister baut in seinem Tenant mit dem Publisher des Auftraggebers; der Auftraggeber übernimmt die Quelle und betreibt sie selbst</text>
+<rect x="40" y="110" width="520" height="560" rx="14" ry="14" fill="#F7F7FA" stroke="#616E7C" stroke-width="1.6"/>
+<text x="60" y="140" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Tenant Dienstleister</text>
+<rect x="60" y="160" width="480" height="200" rx="10" ry="10" fill="#FFFFFF" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="74" y="184" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">DEV-Umgebung (mit Dataverse)</text>
+<text x="74" y="204.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Solution „NoraInnovation“ (unmanaged)</text>
+<text x="74" y="221.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Publisher und Präfix vom Auftraggeber vorgegeben</text>
+<text x="74" y="239.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Agent Nora, Spezialisten, Flows F1–F5 (C2 zusätzlich F7)</text>
+<text x="74" y="256.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen, Connection References</text>
+<text x="74" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Test-Site: Liste per Skript, synthetische Daten</text>
+<text x="74" y="291.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Evaluation: 07_Test-und-Abnahme/Testset-Evaluation.csv</text>
+<rect x="60" y="380" width="480" height="120" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="74" y="404" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Machbarkeits-Spike (vor dem Bau)</text>
+<text x="74" y="424.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Prüfpunkte S-1 bis S-5, C-1 bis C-9, X-1 bis X-5</text>
+<text x="74" y="441.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Identität, Schreibweg, Maker-Credentials,</text>
+<text x="74" y="459.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">ECHO-Einbindung, Kosten → Entscheidung E-01</text>
+<rect x="60" y="520" width="480" height="130" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="74" y="544" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Lieferobjekte</text>
+<text x="74" y="564.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">L2/L3 Solution unmanaged und managed (.zip)</text>
+<text x="74" y="581.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">L10 entpackte Solution im Repository des Auftraggebers</text>
+<text x="74" y="599.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">L4 Skills als SKILL.md (Variante C) · L5 Setup-Skript</text>
+<text x="74" y="616.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">L1 Spike-Bericht · L7 Testprotokoll · L9 Anleitungen</text>
+<rect x="640" y="110" width="960" height="560" rx="14" ry="14" fill="#EEF4FB" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="660" y="140" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#1F2933" text-anchor="start">Tenant Auftraggeber</text>
+<rect x="660" y="160" width="280" height="230" rx="10" ry="10" fill="#FFFFFF" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="674" y="184" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">DEV</text>
+<text x="674" y="204.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Import unmanaged</text>
+<text x="674" y="221.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindungen binden</text>
+<text x="674" y="239.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen setzen</text>
+<text x="674" y="256.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Wissensquelle einmal setzen</text>
+<text x="674" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Authentifizierung einrichten</text>
+<text x="674" y="291.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">führende Quelle für Änderungen</text>
+<rect x="990" y="160" width="270" height="230" rx="10" ry="10" fill="#FFFFFF" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="1004" y="184" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">TEST</text>
+<text x="1004" y="204.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Import managed</text>
+<text x="1004" y="221.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">(Pipeline)</text>
+<text x="1004" y="239.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Abnahmetests</text>
+<text x="1004" y="256.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Evaluierung</text>
+<text x="1004" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Betriebsrats-Demo</text>
+<rect x="1310" y="160" width="270" height="230" rx="10" ry="10" fill="#FFFFFF" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="1324" y="184" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">PROD</text>
+<text x="1324" y="204.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Import managed</text>
+<text x="1324" y="221.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">(Pipeline)</text>
+<text x="1324" y="239.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Kanal Teams und</text>
+<text x="1324" y="256.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Microsoft 365 Copilot</text>
+<text x="1324" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Freigabe an Zielgruppe</text>
+<path d="M940,275 L990,275" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<path d="M1260,275 L1310,275" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<rect x="660" y="420" width="920" height="230" rx="10" ry="10" fill="#FFFFFF" stroke="#D9822B" stroke-width="1.6"/>
+<text x="674" y="444" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Nach jedem Import manuell (nicht solution-aware)</text>
+<text x="674" y="464" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">SharePoint: Setup-Skript (Liste, Ansichten, Validierung, Rechte) · Sichtungsregel der Liste</text>
+<text x="674" y="482" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Verbindungen hinter den Connection References anlegen (Dienstkonto bzw. Verbindung der Person laut Spike)</text>
+<text x="674" y="500" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle, DienstkontoUpn (MaxEintraegeStatus: 30)</text>
+<text x="674" y="518" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Authentifizierung „Authenticate with Microsoft“ · Kanäle Teams und Microsoft 365 Copilot · Freigaben</text>
+<text x="674" y="536" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Wissensquelle prüfen (gemeinsame Bibliothek oder Spike X-2) · Skills hochladen oder prüfen (Variante C, Spike C-5)</text>
+<text x="674" y="554" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Tool-Eingabe „Einreicher“ nur prüfen, Korrektur in DEV (Variante S)</text>
+<text x="674" y="572" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Maker-Credential-Einstellungen geprüft · „Block unmanaged customizations“ aus, sonst kein Publish</text>
+<text x="674" y="590" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">App Insights, Aufbewahrung der Gesprächsprotokolle, Icon, Agent veröffentlichen</text>
+<path d="M560,585 L600,585 L600,275 L660,275" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<rect x="567.12" y="416" width="65.76" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="600" y="431" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">Übergabe</text>
+<rect x="40" y="700" width="1560" height="140" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6"/>
+<text x="54" y="724" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Spielregeln für Updates nach der Übergabe</text>
+<text x="54" y="744" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Quelle der Wahrheit ist nach der Übergabe die DEV-Umgebung des Auftraggebers. Der Dienstleister arbeitet dort als befristeter Gast oder übernimmt vorher</text>
+<text x="54" y="762" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">deren aktuellen Stand; jede Lieferung ist eine neue Solution-Version auf dieser Basis.</text>
+<text x="54" y="780" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Gleicher Publisher und gleicher Präfix in beiden Tenants, sonst entstehen Duplikate statt Updates. Versionsnummer je Lieferung erhöhen, Änderungen im CHANGELOG festhalten.</text>
+<text x="54" y="798" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">In TEST und PROD nichts direkt ändern (eine unmanaged Schicht blockiert spätere Updates); Anpassungen nur in DEV, dann über die Pipeline verteilen.</text>
+</svg>

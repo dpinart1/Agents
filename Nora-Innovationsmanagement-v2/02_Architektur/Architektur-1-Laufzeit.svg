@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1080" viewBox="0 0 1640 1080" role="img" aria-label="Nora: Laufzeitarchitektur (Zielbild)">
+<title>Nora: Laufzeitarchitektur (Zielbild)</title>
+<defs><marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker></defs>
+<rect x="0" y="0" width="1640" height="1080" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1F2933" text-anchor="start">Nora: Laufzeitarchitektur (Zielbild)</text>
+<text x="40" y="76" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#52606D" text-anchor="start">Stand 12/2026 · Daten in SharePoint Online · gilt für Variante S (Standard-Harness) und Variante C (Microsoft-Copilot-Harness)</text>
+<rect x="40" y="130" width="260" height="112" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="54" y="154" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Mitarbeitende</text>
+<text x="54" y="174.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">bringen Gedanken, Ideen,</text>
+<text x="54" y="191.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Prozessprobleme, Fragen</text>
+<text x="54" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Text · Diktat · Foto (Whiteboard)</text>
+<rect x="40" y="280" width="260" height="70" rx="10" ry="10" fill="#F5F7FA" stroke="#616E7C" stroke-width="1.6"/>
+<text x="54" y="304" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Microsoft Teams</text>
+<text x="54" y="324.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">1:1-Chat mit Nora</text>
+<rect x="40" y="368" width="260" height="70" rx="10" ry="10" fill="#F5F7FA" stroke="#616E7C" stroke-width="1.6"/>
+<text x="54" y="392" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Microsoft 365 Copilot</text>
+<text x="54" y="412.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Agent im Copilot-Chat</text>
+<rect x="40" y="476" width="260" height="132" rx="10" ry="10" fill="#F5F7FA" stroke="#616E7C" stroke-width="1.6"/>
+<text x="54" y="500" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Microsoft Entra ID</text>
+<text x="54" y="520.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Authenticate with Microsoft</text>
+<text x="54" y="537.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Schlüssel: Entra-Objekt-ID</text>
+<text x="54" y="555.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">S: UPN fest an Tool, Flow löst auf</text>
+<text x="54" y="572.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">C: Workflow liest eigenes Profil</text>
+<rect x="40" y="646" width="260" height="150" rx="10" ry="10" fill="#FDF0F0" stroke="#C2453D" stroke-width="1.6"/>
+<text x="54" y="670" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Gremium (AI Council)</text>
+<text x="54" y="690.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Sicherheitsgruppe, verbindliche</text>
+<text x="54" y="707.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Einstufung und Rückmeldung</text>
+<text x="54" y="725.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">MVP: Ansicht „Zu bewerten“</text>
+<text x="54" y="742.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Ausbau: Reviewer-Agent</text>
+<text x="54" y="760.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">(separat, gruppen-gegatet)</text>
+<rect x="340" y="110" width="700" height="930" rx="14" ry="14" fill="#EEF4FB" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="360" y="140" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F5FBF" text-anchor="start">Power-Platform-Umgebung · Copilot Studio · Solution „NoraInnovation“</text>
+<rect x="370" y="160" width="640" height="290" rx="12" ry="12" fill="#FFFFFF" stroke="#1F5FBF" stroke-width="2.2"/>
+<text x="390" y="192" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="700" fill="#1F5FBF" text-anchor="start">Nora: Hauptagent</text>
+<text x="390" y="214" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">führt den Dialog · bietet Vertiefung an · speichert nach Zustimmung · meldet Status</text>
+<rect x="390" y="232" width="240" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="510.0" y="248.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Schnellerfassung (≤ 2 Nachrichten)</text>
+<rect x="640" y="232" width="150" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="715.0" y="248.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Status &amp; Steuerung</text>
+<rect x="800" y="232" width="140" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="870.0" y="248.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Dublettenabgleich</text>
+<rect x="390" y="266" width="232" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="506.0" y="282.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">KI-/Automations-Ersteinschätzung</text>
+<rect x="632" y="266" width="190" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="727.0" y="282.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Wissensfragen aus Quellen</text>
+<rect x="832" y="266" width="120" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="892.0" y="282.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Rollengrenzen</text>
+<rect x="390" y="300" width="230" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="505.0" y="316.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Motivierend, nicht aufdringlich</text>
+<rect x="630" y="300" width="250" height="24" rx="12" ry="12" fill="#E4ECF7" stroke="none" stroke-width="0"/>
+<text x="755.0" y="316.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#1F2933" text-anchor="middle">Datenhinweis vor erstem Speichern</text>
+<text x="390" y="352" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Wissen: Bibliothek „Nora-Wissen“ (Prozess · Ansprechstellen · KI im Alltag)</text>
+<text x="390" y="372" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Begrüßung mit KI-Hinweis · sechs Gesprächsstarter · Datenschutz-Link</text>
+<text x="390" y="392" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Anweisungen ≤ 8.000 Zeichen · Tool- und Spezialistenverweise per „/“</text>
+<text x="390" y="428" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F5FBF" text-anchor="start">Datensatz je Ergebnis → Zustimmung der Person → F1 bzw. F3</text>
+<text x="370" y="488" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#7A5AC8" text-anchor="start">Spezialisten · S: Child Agents · C: Skills</text>
+<rect x="370" y="502" width="150" height="112" rx="10" ry="10" fill="#F4F0FB" stroke="#7A5AC8" stroke-width="1.6"/>
+<text x="384" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">SPARK</text>
+<text x="384" y="546" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Ideen finden</text>
+<text x="384" y="563" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">allein oder als</text>
+<text x="384" y="580" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Workshop-Moderation</text>
+<rect x="532" y="502" width="150" height="112" rx="10" ry="10" fill="#F4F0FB" stroke="#7A5AC8" stroke-width="1.6"/>
+<text x="546" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">QWEN</text>
+<text x="546" y="546" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Idee ausarbeiten</text>
+<text x="546" y="563" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Mengen, KI-Check</text>
+<text x="546" y="580" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">kein Score, kein ROI</text>
+<rect x="694" y="502" width="150" height="112" rx="10" ry="10" fill="#F4F0FB" stroke="#7A5AC8" stroke-width="1.6"/>
+<text x="708" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Discovery</text>
+<text x="708" y="546" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Ablauf durchleuchten</text>
+<text x="708" y="563" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Muster → Kandidaten</text>
+<text x="708" y="580" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">mit Umsetzungsklasse</text>
+<rect x="856" y="502" width="154" height="112" rx="10" ry="10" fill="#FFFFFF" stroke="#7A5AC8" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="870" y="526" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">ECHO</text>
+<text x="870" y="546" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Business Case, Pitch</text>
+<text x="870" y="563" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Platzhalter (veraltet)</text>
+<text x="870" y="580" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Einbindung: Spike X-1</text>
+<text x="370" y="640" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Ergebnis: Datensatz „Feldname: Wert“ (Schnittstellenvertrag) · gespeichert wird nur über Nora</text>
+<text x="370" y="684" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#D9822B" text-anchor="start">Werkzeuge · Agent Flows (S) bzw. Workflows (C) · synchron &lt; 100 s</text>
+<rect x="370" y="698" width="150" height="112" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="384" y="722" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">F1 Anlegen</text>
+<text x="384" y="742" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">neuer Eintrag</text>
+<text x="384" y="759" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Eingereicht, offen</text>
+<text x="384" y="776" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Werte geprüft</text>
+<rect x="532" y="698" width="150" height="112" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="546" y="722" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">F2 Eigene abrufen</text>
+<text x="546" y="742" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">nur eigene Einträge</text>
+<text x="546" y="759" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Übersicht oder Detail</text>
+<text x="546" y="776" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">inkl. Rückmeldung</text>
+<rect x="694" y="698" width="150" height="112" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="708" y="722" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">F3 Ergänzen</text>
+<text x="708" y="742" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Inhalt nachtragen</text>
+<text x="708" y="759" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Eigentümerprüfung</text>
+<text x="708" y="776" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Status bleibt</text>
+<rect x="856" y="698" width="150" height="112" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="870" y="722" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">F4 Status ändern</text>
+<text x="870" y="742" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Pausieren, Fortsetzen,</text>
+<text x="870" y="759" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Zurückziehen, Reakt.,</text>
+<text x="870" y="776" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Löschen (unbewertet)</text>
+<rect x="370" y="826" width="640" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="384" y="850" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600" fill="#1F2933" text-anchor="start">Konfiguration in der Solution</text>
+<text x="384" y="870" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Umgebungsvariablen: SharePointSite, PipelineListe, WissensUrl, Sichtungsstelle,</text>
+<text x="384" y="887" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">DienstkontoUpn, MaxEintraegeStatus (Standard 30)</text>
+<text x="384" y="904" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Connection References: SharePoint (Dienstkonto: S, C1, F5, F7), Office 365 Users, Teams/Outlook</text>
+<text x="384" y="921" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">Identität kommt nie vom Sprachmodell · Eigentümer- und Statusregeln im Flow</text>
+<rect x="370" y="946" width="640" height="70" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="384" y="970" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F2933" text-anchor="start">Kann-Leistungen und spätere Ausbaustufen</text>
+<text x="384" y="990" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">F6 Löschkonzept-Job · Reviewer-Agent · Übernahme einer v1-Liste · aktuelle ECHO-Version</text>
+<text x="384" y="1007" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="start">später möglich: Dataverse statt SharePoint (Zeilen- und Spaltensicherheit)</text>
+<rect x="1120" y="110" width="480" height="690" rx="14" ry="14" fill="#EDF7F0" stroke="#2F8F5B" stroke-width="1.6"/>
+<text x="1140" y="140" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#2F8F5B" text-anchor="start">SharePoint Online · Site des Auftraggebers</text>
+<rect x="1140" y="160" width="440" height="300" rx="10" ry="10" fill="#FFFFFF" stroke="#2F8F5B" stroke-width="1.6"/>
+<text x="1154" y="184" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Liste „Innovations-Pipeline“</text>
+<text x="1154" y="204.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">ein Eintrag je Idee; derselbe Eintrag wird ausgearbeitet</text>
+<text x="1154" y="221.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Titel · Typ · Kurzbeschreibung · Inhalt · Bereich · Quelle</text>
+<text x="1154" y="239.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">KI-Bezug · KI-Begründung · Umsetzungsklasse · Nutzen</text>
+<text x="1154" y="256.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">BusinessCase · Empfehlung (nur aus ECHO)</text>
+<text x="1154" y="274.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Status · Rückmeldung · Verantwortlicher · Nächster Schritt</text>
+<text x="1154" y="291.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Einstufung, Bewertung 1–5 (nur Gremium)</text>
+<text x="1154" y="309.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">EinreicherId (Objekt-ID, indiziert) · UPN · Name</text>
+<text x="1154" y="326.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Versionsverlauf 500 Versionen · keine Anlagen</text>
+<text x="1154" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">StatusVorher · GeändertNachBewertung · Validierung</text>
+<text x="1154" y="361.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende: kein Zugriff (S, C1) · C2: nur eigene, ohne Löschen</text>
+<text x="1154" y="379.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium: bewerten, nicht löschen</text>
+<rect x="1140" y="480" width="440" height="120" rx="10" ry="10" fill="#FFFFFF" stroke="#2F8F5B" stroke-width="1.6"/>
+<text x="1154" y="504" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Bibliothek „Nora-Wissen“</text>
+<text x="1154" y="524.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Innovationsprozess · Ansprechstellen · KI im Alltag</text>
+<text x="1154" y="541.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">DOCX/PDF, Abruf mit den Rechten der Person</text>
+<text x="1154" y="559.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">URL über Umgebungsvariable (Spike X-2)</text>
+<text x="1154" y="576.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Vorab prüfen: Restricted SharePoint Search</text>
+<rect x="1140" y="620" width="440" height="160" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
+<text x="1154" y="644" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Ansichten und Sichtung</text>
+<text x="1154" y="664.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Zu sichten“ · „Zu bewerten“: ohne Einreicher-Spalten</text>
+<text x="1154" y="681.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Rückmeldung fehlt“: nicht weiterverfolgt oder</text>
+<text x="1154" y="699.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">nicht bestätigt, ohne Rückmeldung</text>
+<text x="1154" y="716.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">„Geändert nach Bewertung“ · „Alle Einträge“</text>
+<text x="1154" y="734.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Sichtungsregel: E-Mail an Ideenmanagement bei neuem Eintrag</text>
+<text x="1154" y="751.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium setzt Einstufung, Bewertung 1–5, Status, Rückmeldung</text>
+<rect x="1120" y="830" width="480" height="188" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
+<text x="1134" y="854" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Leitplanken</text>
+<text x="1134" y="874.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Identität serverseitig (Objekt-ID), nie vom Modell</text>
+<text x="1134" y="891.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Lesen nur eigene Einträge · Schreiben mit Eigentümerprüfung</text>
+<text x="1134" y="909.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Statusübergänge und Auswahlwerte im Flow geprüft</text>
+<text x="1134" y="926.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">KI-Hinweis (Art. 50 KI-VO) und Datenschutzhinweis</text>
+<text x="1134" y="944.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Bewertet wird die Idee, nie die Person</text>
+<text x="1134" y="961.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Mitbestimmung (§ 87, § 90 BetrVG) vor Go-live</text>
+<text x="1134" y="979.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Transkripte und Löschfristen festgelegt</text>
+<path d="M300,315 L370,315" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<path d="M300,403 L336,403 L336,330 L370,330" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<path d="M300,540 L322,540 L322,420 L370,420" fill="none" stroke="#7B8794" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrE)"/>
+<rect x="285.76" y="456" width="72.48" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="322" y="471" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">Anmeldung</text>
+<path d="M900,450 L900,502" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<rect x="836.88" y="464" width="126.24000000000001" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="900" y="479" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">routet / Ergebnis</text>
+<path d="M1010,430 L1025,430 L1025,740 L1010,740" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<rect x="1005.56" y="648" width="38.88" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="1025" y="663" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">ruft</text>
+<path d="M1010,770 L1090,770 L1090,300 L1140,300" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<rect x="1026.88" y="460" width="126.24000000000001" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="1090" y="475" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">lesen / schreiben</text>
+<path d="M1010,372 L1060,372 L1060,540 L1140,540" fill="none" stroke="#7B8794" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<rect x="1063.76" y="531" width="72.48" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="1100" y="546" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">Grounding</text>
+<path d="M300,721 L320,721 L320,1035 L1105,1035 L1105,700 L1140,700" fill="none" stroke="#7B8794" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrE)"/>
+<rect x="542.88" y="1021" width="294.24" height="21" rx="4" fill="#FFFFFF" stroke="none" opacity="0.92"/>
+<text x="690" y="1036" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="400" fill="#52606D" text-anchor="middle">Gremium bewertet direkt in der Liste (MVP)</text>
+<rect x="40" y="816" width="260" height="120" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="54" y="840" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">F5 Rückmeldung</text>
+<text x="54" y="860.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Cloud Flow unter Dienstkonto</text>
+<text x="54" y="877.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Gremium/Ideenmanagement ändern</text>
+<text x="54" y="895.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Status, Einstufung, Rückmeldung</text>
+<text x="54" y="912.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">→ eine Nachricht an die Person</text>
+<rect x="40" y="948" width="260" height="92" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="54" y="972" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">F7 Wächter (nur C2)</text>
+<text x="54" y="992.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Cloud Flow unter Dienstkonto</text>
+<text x="54" y="1009.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">setzt direkte Änderungen an</text>
+<text x="54" y="1027.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">geschützten Feldern zurück</text>
+</svg>

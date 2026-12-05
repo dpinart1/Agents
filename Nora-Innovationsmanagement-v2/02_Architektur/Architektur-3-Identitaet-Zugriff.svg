@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="900" viewBox="0 0 1640 900" role="img" aria-label="Nora: Identitäts- und Zugriffsmodell je Variante">
+<title>Nora: Identitäts- und Zugriffsmodell je Variante</title>
+<defs><marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7B8794"/></marker></defs>
+<rect x="0" y="0" width="1640" height="900" fill="#FFFFFF"/>
+<text x="40" y="48" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="26" font-weight="700" fill="#1F2933" text-anchor="start">Nora: Identitäts- und Zugriffsmodell je Variante</text>
+<text x="40" y="76" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="400" fill="#52606D" text-anchor="start">Grundsatz: Das Sprachmodell trägt nie eine Identität ein. Schlüssel ist die Entra-Objekt-ID. Eigentümer- und Statusregeln liegen im Flow, nicht im Prompt.</text>
+<rect x="40" y="110" width="760" height="640" rx="14" ry="14" fill="#EEF4FB" stroke="#5B8DD6" stroke-width="1.6"/>
+<text x="60" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F5FBF" text-anchor="start">Variante S · Standard-Harness (GA)</text>
+<rect x="60" y="165" width="220" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#1F5FBF" stroke-width="1.6"/>
+<text x="74" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Nora</text>
+<text x="74" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">ruft F1–F4</text>
+<text x="74" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Eingabe Einreicher:</text>
+<text x="74" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">fest = User.PrincipalName</text>
+<rect x="320" y="165" width="220" height="110" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="334" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Agent Flow</text>
+<text x="334" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Office 365 Users:</text>
+<text x="334" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Get user profile (V2)</text>
+<text x="334" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">UPN → Objekt-ID</text>
+<text x="334" y="261.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindung: Dienstkonto</text>
+<rect x="580" y="165" width="200" height="110" rx="10" ry="10" fill="#EDF7F0" stroke="#2F8F5B" stroke-width="1.6"/>
+<text x="594" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">SharePoint-Liste</text>
+<text x="594" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindung:</text>
+<text x="594" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Dienstkonto</text>
+<text x="594" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">(Maker-Credentials)</text>
+<path d="M280,220 L320,220" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<path d="M540,220 L580,220" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<rect x="60" y="300" width="720" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="74" y="324" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Regeln im Flow</text>
+<text x="74" y="344" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">F2 Lesen: Filter EinreicherId eq '&lt;Objekt-ID&gt;', höchstens MaxEintraegeStatus Einträge</text>
+<text x="74" y="362" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">F2 Detail, F3, F4: Element holen → EinreicherId = Objekt-ID? sonst neutrale Meldung, keine Änderung</text>
+<text x="74" y="380" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">F4 Übergänge laut Datenmodell 3 · Löschen nur unbewertet · Plattform-Bestätigung (Spike S-5)</text>
+<text x="74" y="398" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">F1/F3 Auswahlwerte gegen erlaubte Liste prüfen, ungültig → Standardwert und Hinweis</text>
+<text x="74" y="416" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Mitarbeitende ohne Listenzugriff · Gremium bearbeitet über Ansichten, ohne Löschen</text>
+<text x="74" y="434" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Bearbeiter in der Liste = Dienstkonto · Herkunft über EinreicherId und Versionsverlauf</text>
+<rect x="60" y="516" width="720" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
+<text x="74" y="540" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Risiken und Prüfpunkte im Spike</text>
+<text x="74" y="560" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">S-1: Tool-Eingabe fest belegbar? Rückfall: Topic übergibt System.User.PrincipalName</text>
+<text x="74" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">S-2: „Safe sharing enforced“ oder nur „End-user credentials“ verhindern Maker-Credentials</text>
+<text x="74" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">→ beide Einstellungen im Zieltenant vor Baubeginn mit dem Admin klären</text>
+<text x="74" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Flow vertraut dem UPN-Parameter → Bearbeitungsrechte in TEST/PROD nur Betrieb (P-14, SI-19)</text>
+<text x="74" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">SharePoint-Connector ohne Service-Principal-Anmeldung → lizenziertes Dienstkonto,</text>
+<text x="74" y="650" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Rechte nur auf diese Liste, Conditional Access nach Vorgabe der IT</text>
+<text x="74" y="668" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">UPN und E-Mail können sich ändern → nur zur Auflösung, nie als Schlüssel</text>
+<rect x="840" y="110" width="760" height="640" rx="14" ry="14" fill="#F4F0FB" stroke="#7A5AC8" stroke-width="1.6"/>
+<text x="860" y="142" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#7A5AC8" text-anchor="start">Variante C · Microsoft-Copilot-Harness (Status: Spike C-1)</text>
+<rect x="860" y="165" width="220" height="110" rx="10" ry="10" fill="#FFFFFF" stroke="#7A5AC8" stroke-width="1.6"/>
+<text x="874" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Nora</text>
+<text x="874" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">ruft Workflow F1–F4</text>
+<text x="874" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">keine Systemvariablen,</text>
+<text x="874" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">keine Identität im Aufruf</text>
+<rect x="1120" y="165" width="220" height="110" rx="10" ry="10" fill="#FFF7EC" stroke="#D9822B" stroke-width="1.6"/>
+<text x="1134" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Workflow</text>
+<text x="1134" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Verbindung der Person</text>
+<text x="1134" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Get my profile (V2)</text>
+<text x="1134" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">→ Objekt-ID, UPN</text>
+<rect x="1380" y="165" width="200" height="110" rx="10" ry="10" fill="#EDF7F0" stroke="#2F8F5B" stroke-width="1.6"/>
+<text x="1394" y="189" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">SharePoint-Liste</text>
+<text x="1394" y="209.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Zugriff je nach</text>
+<text x="1394" y="226.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#52606D" text-anchor="start">Option C1 oder C2</text>
+<path d="M1080,220 L1120,220" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)"/>
+<path d="M1340,220 L1380,220" fill="none" stroke="#7B8794" stroke-width="1.8" marker-end="url(#arrE)" marker-start="url(#arrS)"/>
+<rect x="860" y="300" width="720" height="196" rx="10" ry="10" fill="#FFFFFF" stroke="#616E7C" stroke-width="1.6"/>
+<text x="874" y="324" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Option C1 · Identität prüfen, dann Dienstkonto</text>
+<text x="874" y="344" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Workflow ermittelt Objekt-ID und UPN über das eigene Profil (Verbindung der Person)</text>
+<text x="874" y="362" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">ruft Child Flow mit Dienstkonto-Verbindung auf (Objekt-ID, UPN, Daten)</text>
+<text x="874" y="380" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Child Flow nur in der Solution, nicht geteilt · Regeln wie Variante S</text>
+<text x="874" y="398" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Spike C-3: Aufruf möglich, direkter Start durch Mitarbeitende ausgeschlossen?</text>
+<rect x="860" y="516" width="720" height="214" rx="10" ry="10" fill="#FFFFFF" stroke="#C2453D" stroke-width="1.6"/>
+<text x="874" y="540" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Option C2 · Nutzer-Credentials + Elementberechtigungen</text>
+<text x="874" y="560" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Liste: nur eigene Elemente lesen und bearbeiten (Elementebene-Berechtigungen)</text>
+<text x="874" y="578" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Stufe „Nora Mitwirken“ ohne Löschen · Löschen über Child Flow mit Dienstkonto</text>
+<text x="874" y="596" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Bearbeiter in der Liste = tatsächliche Person</text>
+<text x="874" y="614" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Restrisiko: eigene Einträge direkt in der Liste änderbar, auch Status und Gremiumsfelder</text>
+<text x="874" y="632" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">→ Wächter F7 setzt zurück und meldet · nur mit Akzeptanz des Auftraggebers (E-03)</text>
+<text x="874" y="650" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Erstaufruf fragt je Kanal nach der Verbindung → im Onboarding erklären</text>
+<rect x="40" y="770" width="1560" height="104" rx="10" ry="10" fill="#FFFFFF" stroke="#7B8794" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="54" y="794" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="600" fill="#1F2933" text-anchor="start">Spätere Ausbaustufe: Dataverse-Tabelle statt SharePoint-Liste</text>
+<text x="54" y="814" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Eigentümer = angemeldete Person (Zeilensicherheit auf Benutzerebene), Spaltensicherheit für Innovationseinstufung und Status,</text>
+<text x="54" y="832" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="400" fill="#52606D" text-anchor="start">Tabelle reist in der Solution mit (kein PnP-Skript), Flows bleiben die einzige Schnittstelle des Agenten → Umstieg ändert nur die Flows.</text>
+</svg>
