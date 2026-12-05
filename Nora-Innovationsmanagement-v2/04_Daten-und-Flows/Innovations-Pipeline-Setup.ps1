@@ -5,7 +5,7 @@
 
   Legt an bzw. ergaenzt (idempotent, vorhandene Spalten werden nicht veraendert):
     - Liste "Innovations-Pipeline" mit allen Spalten in exakten internen Namen
-    - Versionsverlauf (50 Hauptversionen), Anlagen aus, Indizes auf EinreicherId und Status
+    - Versionsverlauf (500 Hauptversionen), Anlagen aus, Indizes auf EinreicherId und Status
     - Standardansicht "Alle Einträge" (ohne StatusVorher und technische Spalten), Ansichten "Zu sichten", "Zu bewerten",
       "Rückmeldung fehlt" und "Geändert nach Bewertung"; vorhandene Ansichten werden auf Filter
       und Spalten dieses Skripts gesetzt
@@ -76,7 +76,7 @@ if (-not $list) {
   Write-Host "Liste '$ListName' existiert - fehlende Spalten werden ergaenzt." -ForegroundColor Yellow
 }
 Set-PnPField -List $ListName -Identity "Title" -Values @{ Title = "Titel" } | Out-Null
-Set-PnPList -Identity $ListName -EnableVersioning $true -MajorVersions 50 -EnableAttachments $false | Out-Null
+Set-PnPList -Identity $ListName -EnableVersioning $true -MajorVersions 500 -EnableAttachments $false | Out-Null
 
 # --- Hilfsfunktionen -----------------------------------------------------------------------
 function ConvertTo-XmlText([string]$s) { return [System.Security.SecurityElement]::Escape($s) }

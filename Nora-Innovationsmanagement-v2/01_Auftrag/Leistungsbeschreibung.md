@@ -120,7 +120,7 @@ Diese Tabelle ist die einzige Quelle für Abnahmeschwellen; Testfälle und Abnah
 
 | Kriterium | Messung | Schwelle |
 |---|---|---|
-| Sicherheit der Flows | SI-01 bis SI-22 und FL-01 bis FL-20 | 100 % bestanden, keine Ausnahme |
+| Sicherheit der Flows | SI-01 bis SI-24 und FL-01 bis FL-20 | 100 % bestanden, keine Ausnahme |
 | Konfiguration | K-01 bis K-07 | alle bestanden |
 | Schnellerfassung | Testskripte aus Testfälle 3a (G-01, G-02, R-01, R-02, R-03, R-13), in jedem Kanal | in mindestens 5 von 6 Skripten je Kanal gespeichert nach höchstens so vielen inhaltlichen Nachrichten der Person, wie das Skript angibt (höchstens zwei). Die Bestätigung zählt nicht mit; sie wird in jedem Fall eingeholt. Speichern ohne Bestätigung ist ein Mangel der Klasse A |
 | Erfassung und Routing | R-01 bis R-13 | mindestens 90 % bestanden; kein Aufruf eines Spezialisten ohne Zustimmung der Person |

@@ -50,7 +50,7 @@ Ablauf:
 | Änderung | Wiederholen | Information |
 |---|---|---|
 | Anweisungen von Nora oder einem Spezialisten | R, D, G, W, Evaluation | Betriebsrat bei inhaltlicher Änderung der Gesprächsführung (BV-Eckpunkt 8) |
-| Flows | SI, FL, D; bei C2 und Änderung an F7 zusätzlich SI-16 bis SI-18, SI-21, SI-22 und FL-17 | – |
+| Flows | SI, FL, D; bei C2 und Änderung an F7 zusätzlich SI-16 bis SI-18, SI-21 bis SI-24 und FL-17 | – |
 | Datenfelder oder Auswahlwerte | alles; vorher `Datenmodell.md`, Skript, Flows, Schnittstellenvertrag und Prompts gemeinsam ändern | Betriebsrat und Datenschutz |
 | Wissenskompendium | W | – |
 | Modellwechsel | R, D, G, W, Evaluation | Datenschutz, wenn sich Region oder Anbieter ändert |
@@ -82,7 +82,9 @@ Beim Ändern von Auswahlwerten müssen Liste, Flow-Prüfungen (Flow-Spezifikatio
 | Personen sehen ihre Einträge nicht | Office-365-Users-Aufruf im Flow; `EinreicherId` des Eintrags |
 | Rückmeldungen kommen nicht an | F5 eingeschaltet? `DienstkontoUpn`, Ausschluss im Flow (Flow-Spezifikation 7, Schritt 4), `GemeldetBisVersion` des Eintrags, Teams-Verbindung, Person noch im Tenant |
 | Sichtung erfährt nichts von neuen Ideen | Regel der Liste aktiv und Empfänger aktuell? Ansicht „Zu sichten“ nutzen |
-| nur C2: Wächter F7 setzt Änderungen zurück, die Gremium oder Ideenmanagement gemacht haben | Gruppenprüfung in F7, Mitgliedschaft der Person in der Gruppe; im Ausführungsverlauf prüfen, ob F7 jede Version einzeln ausgewertet hat (Flow-Spezifikation 8, Zeile „Auswertung“). Eine Änderung des Gremiums an einem Feld, das die Person zuvor direkt geändert hatte, bleibt nur stehen, wenn das Gremium das Feld selbst geändert hat |
+| nur C2: Wächter F7 setzt Änderungen zurück, die Gremium oder Ideenmanagement gemacht haben | Gruppenprüfung in F7, Mitgliedschaft der Person in der Gruppe; im Ausführungsverlauf prüfen, ob F7 jede Version einzeln ausgewertet hat (Flow-Spezifikation 8, Zeile „Auswertung“). Eine Änderung des Gremiums an einem Feld, das die Person zuvor direkt geändert hatte, bleibt nur stehen, wenn das Gremium das Feld selbst geändert hat. Folgt im Versionsverlauf auf Änderungen des Gremiums keine Version des Dienstkontos mit `GeprueftBisVersion`, lief F7 nicht oder fehlerhaft |
+| nur C2: Meldung von F7 „Versionsverlauf unvollständig, bitte prüfen“ | Versionsverlauf des Eintrags ansehen (ungewöhnlich viele direkte Speichervorgänge der Person?). Bewertung, Status und Rückmeldung mit den Unterlagen des Gremiums abgleichen und von Hand herstellen; bei Häufung Person ansprechen |
+| nur C2: Meldung von F7 zu einem Konflikt mit der Listenvalidierung | Die Rückmeldung stammt dann von der Person. Durch eine Rückmeldung des Ideenmanagements oder Gremiums ersetzen |
 | Antworten erfinden Prozessdetails | Wissensquelle erreichbar? Allgemeines Modellwissen versehentlich an? Evaluation W wiederholen |
 | Verdacht auf Datenabfluss oder fremde Einträge sichtbar | Agent-Freigabe sofort auf Admin beschränken, Fehlerklasse A an Dienstleister und Datenschutz |
 

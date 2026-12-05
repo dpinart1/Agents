@@ -137,7 +137,20 @@ Eine dritte Prüfrunde auf diese Korrekturen (gleiches Verfahren) ergab:
 | A-05 verlangte SI und FL in TEST, die Testdaten waren nur für den Tenant des Dienstleisters freigegeben | Einspielen in die Testliste der TEST-Umgebung zugelassen, danach löschen |
 | Regressionstabelle (Betrieb 3) ohne SI-21 und FL-17; Testfälle nannten die XLSX statt der eingespielten CSV | ergänzt bzw. korrigiert |
 
-Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-22, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
+Eine vierte Prüfrunde auf diese Korrekturen (gleiches Verfahren) ergab:
+
+| Befund | Korrektur |
+|---|---|
+| F7 schrieb `GeprueftBisVersion` nur nach Läufen mit einer Personenversion. Versionen von Gremium, Ideenmanagement oder Import blieben bis zur nächsten Änderung der Person ungeprüft und wurden dann mit der späteren Gruppenmitgliedschaft bewertet; nach dem Austritt eines Gremiumsmitglieds oder des Importkontos hätte F7 Bewertungen zurückgesetzt oder Startwerte gesetzt | F7 schreibt den Marker in jedem Lauf mit einer Version, die nicht vom Dienstkonto stammt; Importkonto erst nach gefülltem Marker aus der Besitzergruppe entfernen (Datenmodell 8, Import 5.4, Testdaten-Skript); Testfall SI-23 |
+| Keine Regel, wenn die Ausgangsversion von F7 wegen des Versionslimits fehlt; der Rückfall hätte Startwerte gesetzt oder eine manipulierte Version als Ausgangspunkt genommen | Zeile „Unvollständiger Verlauf“ in Flow-Spezifikation 8: Ausgangspunkt ist die letzte Version eines ausgenommenen Bearbeiters vor der ersten Personenversion, sonst nur Marker; Meldung an das Ideenmanagement. Versionslimit 500 statt 50; Testfall SI-24 |
+| Die Versionsprüfung in `NoraC2_Loeschen` sperrte das Löschen dauerhaft, sobald irgendeine Version einen Bewertungs- oder Arbeitsstatus zeigte, und war über das Versionslimit umgehbar | Ablehnung nur, solange F7 noch nicht alle Versionen geprüft hat oder die Markerversion fehlt, mit der Bitte, es in einigen Minuten erneut zu versuchen; danach zählen die aktuellen Werte wie bei F4. Datenmodell 3 und Architektur 3.1 angeglichen; FL-19 und SI-21 auf benannten Testdaten-Einträgen (drei neue Einträge von A) |
+| Läufe mit mehreren Versionen hingen von Zeitbedingungen ab, die die Testperson nicht steuern kann („vor dem nächsten F7-Lauf“); einige bestanden auch ohne den geprüften Weg, SI-21 Lauf 2 und 4 waren nicht stabil | Testfälle 8: F7 bzw. F5 vor dem Testschritt aus- und danach einschalten, Nachweis über den Versionsverlauf bzw. den Ausführungsverlauf; SI-21 Lauf 1 und 2 warten auf den F7-Lauf |
+| FL-13 scheiterte, obwohl F5 wie spezifiziert arbeitete: Das Bündelungsfenster umfasst Abfrageintervall plus 5 Minuten, nicht 5 Minuten | FL-13 nach Eingang der ersten Nachricht, FL-12 innerhalb von 2 Minuten; Bündelungsfenster in Flow-Spezifikation 7 und Architektur 2.4 beschrieben |
+| Der aus mehreren Versionen gebildete gültige Stand von F7 konnte gegen die Listenvalidierung verstoßen („Nicht weiterverfolgt“ ohne Rückmeldung); der Schreibzugriff wäre bei jedem Lauf gescheitert | F7 prüft vor dem Schreiben gegen die Validierung, lässt dann die aktuelle Rückmeldung stehen und meldet den Konflikt; SI-22 dritter Lauf |
+
+Bei der Einarbeitung zusätzlich korrigiert: Die Folgeantwort in R-03 („Lieferscheine …“) lag nah am Testdaten-Eintrag „Lieferscheine zentral ablegen“ und konnte die Dublettenfrage auslösen; sie nennt jetzt die Eingangskontrolle.
+
+Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-24, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 
 Nicht geprüft: Die PowerShell-Skripte wurden nicht ausgeführt und nicht mit einem PowerShell-Parser geprüft. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus.
 

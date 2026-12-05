@@ -23,8 +23,10 @@
   setzt dann den Ersteller (Author) jedes Eintrags ohne neue Version auf die Testperson, weil
   "nur eigene Elemente" nach dem Ersteller geht; sonst sehen A, B und C ihre Testeintraege nicht.
   Der Bearbeiter (Editor) bleibt das ausfuehrende Konto. Der Waechter-Flow F7 bleibt eingeschaltet:
-  Er wertet Versionen von Konten der Besitzergruppe nicht aus. F7 nicht aus- und wieder einschalten:
-  Sein Trigger fragt in Intervallen ab und holt beim Wiedereinschalten alle Aenderungen nach.
+  Er wertet Versionen von Konten der Besitzergruppe nicht aus, schreibt aber je Eintrag GeprueftBisVersion.
+  F7 nicht aus- und wieder einschalten: Sein Trigger fragt in Intervallen ab und holt beim
+  Wiedereinschalten alle Aenderungen nach. Das ausfuehrende Konto erst aus der Besitzergruppe
+  entfernen, wenn GeprueftBisVersion bei allen Eintraegen gefuellt ist (Testfall SI-23).
 
   Reihenfolge: Testfaelle R-01 bis R-03 und D-01 brauchen keine Testdaten; die Testdaten
   treffen diese Eingaben bewusst nicht (keine Dublettenfrage). Loeschende Tests (FL-19) zuletzt.
