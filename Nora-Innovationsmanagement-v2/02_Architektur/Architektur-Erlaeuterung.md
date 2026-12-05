@@ -18,7 +18,7 @@ Drei Bilder gehören zu diesem Dokument (je als PNG und SVG). Ihre Quelle liegt 
 | Spezialisten SPARK, QWEN, Discovery, ECHO | Vertiefung im Gespräch mit der Person; liefern einen Datensatz nach `03_Agenten/Schnittstellenvertrag.md` | speichern nicht selbst, haben keine Tools und keine eigenen Wissensquellen |
 | F1 bis F4 (Agent Flows bzw. Workflows) | Identität ermitteln, Eingaben prüfen, Eigentum prüfen, in SharePoint lesen und schreiben | treffen keine inhaltlichen Entscheidungen |
 | Child Flows (nur C) | C1: `NoraC1_F1` bis `NoraC1_F4` schreiben mit Dienstkonto; C2: `NoraC2_Loeschen` löscht mit Dienstkonto | sind für Mitarbeitende nicht direkt startbar (Spike C-3) |
-| F5 (Cloud Flow, Dienstkonto) | einreichende Person benachrichtigen, wenn Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung ändern; eine Nachricht je Bearbeitungsvorgang | schreibt nicht in die Liste |
+| F5 (Cloud Flow, Dienstkonto) | einreichende Person benachrichtigen, wenn Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung ändern; eine Nachricht je Bearbeitungsvorgang | schreibt nur die technische Spalte `GemeldetBisVersion` |
 | F7 Wächter (Cloud Flow, Dienstkonto, nur C2) | direkte Änderungen der Mitarbeitenden in der Liste prüfen, geschützte Felder zurücksetzen, Ideenmanagement informieren | verhindert Änderungen nicht, sondern korrigiert sie nachträglich |
 | Sichtungsregel der Liste | Ideenmanagement per E-Mail über neue Einträge informieren (SharePoint-Regel, Import Schritt 2) | enthält keine Bewertung |
 | Liste „Innovations-Pipeline“ | ein Eintrag je Idee, alle Felder nach `04_Daten-und-Flows/Datenmodell.md` | ist keine Wissensquelle des Agenten |
@@ -50,7 +50,7 @@ F2 liefert die eigenen Einträge als kompakte Textzeilen oder einen Eintrag im D
 
 ### 2.4 Rückmeldung
 
-Ändern Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung, sendet F5 eine Nachricht an die einreichende Person (Teams oder E-Mail, E-11). F5 wartet fünf Minuten und sendet dann eine Nachricht mit dem Endstand, auch wenn mehrere Felder nacheinander gespeichert wurden.
+Ändern Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung, sendet F5 eine Nachricht an die einreichende Person (Teams oder E-Mail, E-11). F5 wartet fünf Minuten und sendet dann eine Nachricht mit dem Endstand, auch wenn mehrere Felder nacheinander gespeichert wurden. Welche Versionen schon gemeldet sind, hält F5 in der technischen Spalte `GemeldetBisVersion` fest, weil der SharePoint-Trigger mehrere Änderungen zu einem Lauf zusammenfassen kann.
 
 | Variante | Wer als Bearbeiter keine Nachricht auslöst |
 |---|---|
@@ -73,7 +73,7 @@ Der Eigentümerschlüssel ist die Entra-Objekt-ID (`EinreicherId`). Sie bleibt b
 
 Restrisiken bei C2 im Einzelnen:
 
-1. **Flows umgehen.** Die Person kann eigene Einträge direkt in SharePoint öffnen und ändern, auch `Status`, `Innovationseinstufung`, Gremiumsfelder und die Identitätsfelder. F7 setzt geschützte Felder aus dem Versionsverlauf zurück, lässt Statusänderungen nur bei zulässigem Übergang stehen, setzt `StatusVorher` selbst (die Person kann es nicht setzen, damit Löschregel und Fortsetzen nicht umgangen werden; SI-21) und meldet jedes Rücksetzen dem Ideenmanagement. Bis F7 gelaufen ist, sind die geänderten Werte kurz sichtbar.
+1. **Flows umgehen.** Die Person kann eigene Einträge direkt in SharePoint öffnen und ändern, auch `Status`, `Innovationseinstufung`, Gremiumsfelder und die Identitätsfelder. F7 setzt geschützte Felder aus dem Versionsverlauf zurück, lässt Statusänderungen nur bei zulässigem Übergang stehen, setzt `StatusVorher` selbst (die Person kann es nicht setzen, damit Löschregel und Fortsetzen nicht umgangen werden; SI-21) und meldet jedes Rücksetzen dem Ideenmanagement. F7 wertet dabei jede Version einzeln aus, auch wenn ein Lauf mehrere Änderungen umfasst; Änderungen von Gremium und Ideenmanagement bleiben stehen. Restrisiko: Bis F7 gelaufen ist (ein Abfrageintervall, in der Regel wenige Minuten), sind die geänderten Werte sichtbar und wirksam. Ein in dieser Zeit über Nora ausgelöstes Fortsetzen, etwa nach einem direkt gesetzten `StatusVorher`, setzt F7 danach zurück. Löschen ist auch in dieser Zeit geschützt, weil `NoraC2_Loeschen` zusätzlich den Versionsverlauf prüft (SI-21).
 2. **Anlegen an F1 vorbei.** Die Person kann direkt in der Liste einen Eintrag anlegen, auch mit fremder `EinreicherId` oder einem Status wie `Pilot`. F7 setzt die Identitätsfelder aus dem Ersteller und die Startwerte wie F1 (SI-17).
 3. **Änderung nach der Bewertung.** Ändert die Person danach einen Inhalt direkt (Titel, Beschreibung, Einordnung, Inhalt, Business Case und die übrigen inhaltlichen Felder), setzt F7 `GeaendertNachBewertung` = Ja; eine Markierung aus F3 bleibt stehen, ein Zurücksetzen auf Nein durch die Person macht F7 rückgängig. Direkt geänderte Titel oder ersetzte Inhalte setzt F7 nicht zurück; das Gremium sieht den Eintrag in der Ansicht „Geändert nach Bewertung“ und die Änderung im Versionsverlauf.
 4. **Ausfall des Wächters.** Läuft F7 nicht, bleiben direkte Änderungen stehen. Gegenmaßnahme: Warnung bei Flow-Fehlern (Import Schritt 13), Versionsverlauf, wöchentliche Sichtung der F7-Meldungen (Betrieb).

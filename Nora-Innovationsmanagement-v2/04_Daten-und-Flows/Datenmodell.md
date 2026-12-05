@@ -77,6 +77,15 @@ Bedeutung KI-Bezug: `KI` = Kern ist Verstehen, Bewerten oder Erzeugen von Inhalt
 | Einreicher | `Einreicher` | Einzeltext | ja | S (F1) | UPN zum Zeitpunkt der Einreichung, kleingeschrieben. Nur zur Kontaktaufnahme, **nicht** für Berechtigungen |
 | Einreicher Name | `EinreicherName` | Einzeltext | nein | S (F1) | Anzeigename aus dem Profil, nur zur Kontaktaufnahme durch das Ideenmanagement |
 
+### 2.6 Technische Spalten der Flows
+
+| Anzeigename | Interner Name | Typ | Pflicht | Schreiber | Werte / Regel |
+|---|---|---|---|---|---|
+| Gemeldet bis Version | `GemeldetBisVersion` | Einzeltext (20) | nein | S (F5) | Versionsbezeichnung (z. B. `7.0`), bis zu der F5 Änderungen an Status, Einstufung und Rückmeldung gemeldet hat (Flow-Spezifikation 7). Leer = noch nichts gemeldet. In Ansichten und Formularen ausblenden |
+| Geprüft bis Version | `GeprueftBisVersion` | Einzeltext (20) | nein | S (F7, nur C2) | Versionsbezeichnung, bis zu der der Wächter F7 direkte Änderungen ausgewertet hat (Flow-Spezifikation 8). In S und C1 leer. In Ansichten und Formularen ausblenden |
+
+Beide Spalten sind nötig, weil der SharePoint-Trigger Änderungen eines Abfrageintervalls zu einem Lauf zusammenfasst und die Grenzen dieses Fensters nicht als Versionen ausgibt. Mit ihnen weiß jeder Lauf, welche Versionen schon verarbeitet sind. Versionsbezeichnungen werden als Zahl verglichen, nicht als Text.
+
 Systemspalten von SharePoint, die genutzt werden: `ID` (Eintragsnummer, wird Nutzenden als „Nummer 42“ genannt), `Created`, `Modified` (Anzeige „zuletzt geändert“), Versionsverlauf.
 
 Bewusst **nicht** enthalten:
@@ -97,7 +106,7 @@ Nutzende können über Nora (Flow F4) nur diese Übergänge auslösen. Der Flow 
 | `Reaktivieren` | `Zurückgezogen` | Status = `StatusVorher` (leer → `Eingereicht`), `StatusVorher` geleert |
 | `Loeschen` | `Eingereicht` oder `In Prüfung`; oder `Pausiert` bzw. `Zurückgezogen` mit `StatusVorher` leer, `Eingereicht` oder `In Prüfung`; jeweils **nur** mit `Innovationseinstufung` = `offen` **und** `BewertetAm` leer | Eintrag wird gelöscht. Er liegt danach bis zu 93 Tage im Papierkorb der Site (erste und zweite Stufe zusammen) und kann so lange von Site-Besitzern bzw. Websitesammlungsadministratoren wiederhergestellt werden (Löschkonzept, E-05) |
 
-Löschen über Nora geht damit, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war. Pausieren oder Zurückziehen öffnet keinen Umweg, weil `StatusVorher` mitgeprüft wird und nur F4 bzw. in C2 der Wächter F7 es setzen; eine direkte Änderung in der Liste (C2) setzt F7 zurück (Flow-Spezifikation 8). Andere Löschwünsche gehen an das Ideenmanagement.
+Löschen über Nora geht damit, solange die Idee nicht bewertet ist und nicht in Bearbeitung oder im Pilot war. Pausieren oder Zurückziehen öffnet keinen Umweg, weil `StatusVorher` mitgeprüft wird und nur F4 bzw. in C2 der Wächter F7 es setzen. In C2 setzt F7 direkte Änderungen in der Liste erst nachträglich zurück (Flow-Spezifikation 8). Damit ein Löschwunsch kurz nach einer direkten Änderung, vor dem Lauf von F7, nichts löscht, prüft `NoraC2_Loeschen` zusätzlich den Versionsverlauf (Flow-Spezifikation 6). Andere Löschwünsche gehen an das Ideenmanagement.
 
 Alle anderen Übergänge (`In Prüfung`, `In Bearbeitung`, `Pilot`, `Umgesetzt`, `Nicht weiterverfolgt`) setzt ausschließlich das Gremium bzw. Ideenmanagement in der Liste. Aus `Umgesetzt` und `Nicht weiterverfolgt` gibt es keine Nutzeraktion; Nora verweist auf die verantwortliche Stelle.
 
@@ -107,7 +116,7 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 
 | Einstellung | Wert | Grund |
 |---|---|---|
-| Versionsverlauf | an, 50 Hauptversionen | Nachvollziehbarkeit. S und C1: Änderungen über Nora erscheinen mit dem Dienstkonto als Bearbeiter und sind Aktionen der einreichenden Person (nur sie darf über die Flows ändern). C2: Änderungen über Nora und direkte Änderungen erscheinen mit dem Namen der Person; Einträge mit dem Dienstkonto stammen von F7 (Rücksetzungen) oder vom Löschen über `NoraC2_Loeschen`. Änderungen des Gremiums erscheinen mit dem Namen des Mitglieds |
+| Versionsverlauf | an, 50 Hauptversionen | Nachvollziehbarkeit. S und C1: Änderungen über Nora erscheinen mit dem Dienstkonto als Bearbeiter und sind Aktionen der einreichenden Person (nur sie darf über die Flows ändern); dazu kommt nach jeder Rückmeldung eine Version von F5 (`GemeldetBisVersion`). C2: Änderungen über Nora und direkte Änderungen erscheinen mit dem Namen der Person. Versionen mit dem Dienstkonto stammen von F7 (Rücksetzungen, Startwerte neuer Einträge, `StatusVorher`, `GeaendertNachBewertung` = Ja, `GeprueftBisVersion`) oder von F5 (`GemeldetBisVersion`). Löschungen über `NoraC2_Loeschen` erzeugen keine Version; sie stehen im Papierkorb der Site mit dem Dienstkonto als „Gelöscht von“. Änderungen des Gremiums erscheinen mit dem Namen des Mitglieds |
 | Inhaltsgenehmigung | aus | Flows schreiben direkt |
 | Anlagen | aus | Dateien gehören nicht in die Liste; Ausarbeitungen stehen in `Inhalt` |
 | Elementebene-Berechtigungen | nur bei Variante C2 (siehe `02_Architektur`), mit den Berechtigungsstufen aus Abschnitt 5 | sonst nicht nötig |
@@ -124,7 +133,7 @@ Ergänzen (Flow F3) ist erlaubt, solange der Status nicht `Umgesetzt` oder `Nich
 | `Zu sichten` | `Status` = `Eingereicht`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Bereich, Created | Erstsichtung durch das Ideenmanagement innerhalb der Sichtungsfrist. **Ohne** Einreicher-Spalten |
 | `Zu bewerten` | `Innovationseinstufung` = `offen` und `Status` nicht `Zurückgezogen`, `Pausiert`, `Umgesetzt` oder `Nicht weiterverfolgt`, älteste zuerst | Titel, Typ, KI-Bezug, Kurzbeschreibung, Umsetzungsklasse, Nutzenindikation, Status, Bereich, Created | Arbeitsliste des Gremiums. **Ohne** Einreicher-Spalten (Bewertung der Idee, nicht der Person) |
 | `Geändert nach Bewertung` | `GeaendertNachBewertung` = `Ja` | Titel, Status, Innovationseinstufung, Modified | Ergänzungen nach der Bewertung sichten, danach `Nein` setzen |
-| `Alle Einträge` | keiner (Standardansicht) | alle außer `StatusVorher` | Ideenmanagement |
+| `Alle Einträge` | keiner (Standardansicht) | alle außer `StatusVorher`, `GemeldetBisVersion` und `GeprueftBisVersion` | Ideenmanagement |
 | `Rückmeldung fehlt` | (`Status` = `Nicht weiterverfolgt` oder `Innovationseinstufung` = `nicht bestätigt`) und `Rueckmeldung` leer | Titel, Status, Innovationseinstufung, Rueckmeldung, Modified | Prozesskontrolle Rückmeldepflicht |
 
 Nicht angelegt werden Ansichten, die nach Einreicher gruppieren oder zählen.
@@ -180,8 +189,8 @@ Existiert im Zieltenant bereits eine Liste nach dem v1-Schema, wird sie nicht um
 | `Einreicher` (E-Mail) | `Einreicher`, `EinreicherId`, `EinreicherName` | E-Mail per Office 365 Users auflösen: UPN, Objekt-ID, Anzeigename. Nicht auflösbar (ausgeschieden) → `EinreicherId` leer, Eintrag nur für das Ideenmanagement sichtbar; Löschkonzept beachten |
 | `LetzteAktualisierung` | entfällt | `Modified` der neuen Liste |
 | – | `Quelle` | leer lassen |
-| – | `StatusVorher`, `GeaendertNachBewertung` | leer bzw. `Nein` |
+| – | `StatusVorher`, `GeaendertNachBewertung`, `GemeldetBisVersion`, `GeprueftBisVersion` | leer, `GeaendertNachBewertung` = `Nein` |
 
-Ablauf: In C2 ist der Wächter F7 während der Übernahme ausgeschaltet, sonst behandelt er jeden übernommenen Eintrag als neuen Eintrag der übernehmenden Person (Identität, Status und Gremiumsfelder würden überschrieben). In C2 setzt die Übernahme außerdem `Author` und `Editor` auf die einreichende Person (wie `Testdaten-einspielen.ps1 -C2`), sonst sieht die Person ihre Einträge nicht. Den Standardtext nicht durch eine Übernahme ohne Validierung ersetzen: Die Validierung prüft bei jeder späteren Änderung den ganzen Eintrag, und Einträge ohne Pflicht-Rückmeldung ließen sich dann auch über F3 nicht mehr ändern.
+Ablauf: Die Übernahme läuft unter einem Konto der Besitzergruppe der Site und legt jeden Eintrag mit allen Werten in einem Schritt an. In C2 setzt sie danach `Author` ohne neue Version auf die einreichende Person (wie `Testdaten-einspielen.ps1 -C2`), sonst sieht die Person ihre Einträge nicht; `Editor` bleibt das übernehmende Konto. Der Wächter F7 bleibt eingeschaltet und wertet Versionen der Besitzergruppe nicht aus (Flow-Spezifikation 8). F7 nicht aus- und wieder einschalten: Sein SharePoint-Trigger fragt in Intervallen ab und holt beim Wiedereinschalten alle Änderungen aus der Pause nach; er würde dann jeden übernommenen Eintrag auswerten. F5 meldet übernommene Einträge nicht, weil Version 1.0 keine Vorversion hat und das Setzen von `Author` keine neue Version erzeugt (Flow-Spezifikation 7, Schritt 4). Den Standardtext nicht durch eine Übernahme ohne Validierung ersetzen: Die Validierung prüft bei jeder späteren Änderung den ganzen Eintrag, und Einträge ohne Pflicht-Rückmeldung ließen sich dann auch über F3 nicht mehr ändern.
 
 Vor der Übernahme mit Datenschutz klären, ob Altbestände nach dem Löschkonzept zuerst bereinigt werden.

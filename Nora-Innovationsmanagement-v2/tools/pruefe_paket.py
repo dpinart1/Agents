@@ -17,6 +17,7 @@ Prueft:
   6. Interne Spaltennamen: Datenmodell = Setup-Skript = Testdaten
   7. Verweise auf Paketdateien und auf Test-, Spike- und Entscheidungsnummern
   8. Hinweise: Gedankenstriche (Em-Dash) in Texten
+  9. Datenhinweis wortgleich in Governance, Generator, beiden Nora-Varianten und Praeambel
 
 Rueckgabewert 1, wenn ein FEHLER gefunden wurde.
 """
@@ -156,6 +157,25 @@ else:
 
 for nm in re.findall(r"^\| (?:SPARK|QWEN|Discovery|ECHO) \| `([^`]+)` \|", einr, re.M):
     (F if len(nm) > 42 else O)(f"Name Child Agent „{nm}“: {len(nm)} Zeichen (Grenze 42)")
+
+# ---------------------------------------------------------------- 9 Datenhinweis wortgleich
+hinweis_orte = [ROOT / "08_Governance" / "Datenschutz-Mitbestimmung-KI-VO.md", ROOT / "tools" / "erzeuge_nora_anweisungen.py",
+                AGENTEN / "Nora" / "Nora-Anweisungen-Variante-S.md", AGENTEN / "Nora" / "Nora-Anweisungen-Variante-C.md",
+                AGENTEN / "Einrichtung-Agent-Tools-Spezialisten.md"]
+hinweise = {}
+for p in hinweis_orte:
+    m = re.search(r"„(Kurz zur Einordnung:.*?Mehr: \{\{DATENSCHUTZ_LINK\}\})“", lies(p), re.S)
+    if m:
+        hinweise[p.relative_to(ROOT)] = " ".join(m.group(1).split())
+    else:
+        F(f"Datenhinweis in {p.relative_to(ROOT)} nicht gefunden")
+if len(set(hinweise.values())) > 1:
+    referenz = hinweise.get(Path("08_Governance/Datenschutz-Mitbestimmung-KI-VO.md"), "")
+    for k, v in hinweise.items():
+        if v != referenz:
+            F(f"Datenhinweis in {k} weicht von 08_Governance Abschnitt 3 ab")
+elif hinweise:
+    O(f"Datenhinweis wortgleich an {len(hinweise)} Stellen")
 
 # ---------------------------------------------------------------- 4 Platzhalter
 texte = [AGENTEN / "Nora" / "Nora-Anweisungen-Variante-S.md", AGENTEN / "Nora" / "Nora-Anweisungen-Variante-C.md",

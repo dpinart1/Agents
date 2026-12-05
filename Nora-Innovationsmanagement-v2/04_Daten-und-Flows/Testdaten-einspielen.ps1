@@ -2,7 +2,9 @@
   Testdaten-einspielen.ps1 - synthetische Testdaten in die Liste "Innovations-Pipeline"
   ---------------------------------------------------------------------------------------
   Stand: 04.12.2026
-  NUR fuer die Testumgebung des Dienstleisters bzw. eine Testliste. Nie in Produktion.
+  NUR fuer Testumgebungen: die Testumgebung des Dienstleisters oder, fuer die Abnahme in TEST
+  (Testfall A-05), die Testliste der TEST-Umgebung des Auftraggebers. Nie in Produktion.
+  Testeintraege nach der Abnahme loeschen.
 
   Voraussetzungen:
     - Liste mit Innovations-Pipeline-Setup.ps1 angelegt (exakte interne Namen)
@@ -17,10 +19,12 @@
       -ObjektIdC "<guid>" -UpnC "o'neill@<tenant>.onmicrosoft.com" -NameC "Testperson C" `
       -Testumgebung
 
-  Variante C2: mit -C2 ausfuehren. Das Skript setzt dann Ersteller (Author) und Bearbeiter (Editor)
-  jedes Eintrags auf die Testperson, weil "nur eigene Elemente" nach dem Ersteller geht; sonst sehen
-  A, B und C ihre Testeintraege nicht. Den Waechter-Flow F7 vorher ausschalten und danach wieder
-  einschalten, sonst behandelt er jeden Testeintrag als neuen Eintrag der ausfuehrenden Person.
+  Variante C2: mit -C2 ausfuehren, angemeldet mit einem Konto der Besitzergruppe der Site. Das Skript
+  setzt dann den Ersteller (Author) jedes Eintrags ohne neue Version auf die Testperson, weil
+  "nur eigene Elemente" nach dem Ersteller geht; sonst sehen A, B und C ihre Testeintraege nicht.
+  Der Bearbeiter (Editor) bleibt das ausfuehrende Konto. Der Waechter-Flow F7 bleibt eingeschaltet:
+  Er wertet Versionen von Konten der Besitzergruppe nicht aus. F7 nicht aus- und wieder einschalten:
+  Sein Trigger fragt in Intervallen ab und holt beim Wiedereinschalten alle Aenderungen nach.
 
   Reihenfolge: Testfaelle R-01 bis R-03 und D-01 brauchen keine Testdaten; die Testdaten
   treffen diese Eingaben bewusst nicht (keine Dublettenfrage). Loeschende Tests (FL-19) zuletzt.
@@ -47,8 +51,7 @@ param(
 $ErrorActionPreference = "Stop"
 if (-not $Testumgebung) { throw "Nur mit -Testumgebung ausfuehren." }
 if ($C2) {
-  $f7 = Read-Host "Variante C2: Ist der Waechter-Flow F7 ausgeschaltet? (j/n)"
-  if ($f7 -ne "j") { Write-Host "Abgebrochen. F7 zuerst ausschalten."; return }
+  Write-Host "Variante C2: mit einem Konto der Besitzergruppe angemeldet ausfuehren; F7 bleibt eingeschaltet." -ForegroundColor Yellow
 }
 
 $ersetzen = @{
@@ -86,11 +89,11 @@ foreach ($z in $zeilen) {
   }
   $item = Add-PnPListItem -List $ListName -Values $werte
   if ($C2 -and $werte.ContainsKey("Einreicher")) {
-    # "nur eigene Elemente" richtet sich nach dem Ersteller; ohne neue Version ueberschreiben
+    # "nur eigene Elemente" richtet sich nach dem Ersteller; ohne neue Version ueberschreiben.
+    # Editor bleibt das ausfuehrende Konto (Besitzergruppe), damit F7 die Version nicht auswertet.
     Set-PnPListItem -List $ListName -Identity $item.Id -UpdateType UpdateOverwriteVersion `
-      -Values @{ Author = $werte["Einreicher"]; Editor = $werte["Einreicher"] } | Out-Null
+      -Values @{ Author = $werte["Einreicher"] } | Out-Null
   }
   $n++
 }
 Write-Host "$n Testeintraege angelegt." -ForegroundColor Green
-if ($C2) { Write-Host "Variante C2: Waechter-Flow F7 jetzt wieder einschalten." -ForegroundColor Yellow }

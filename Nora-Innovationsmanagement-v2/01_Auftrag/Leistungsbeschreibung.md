@@ -120,14 +120,14 @@ Diese Tabelle ist die einzige Quelle für Abnahmeschwellen; Testfälle und Abnah
 
 | Kriterium | Messung | Schwelle |
 |---|---|---|
-| Sicherheit der Flows | SI-01 bis SI-21 und FL-01 bis FL-20 | 100 % bestanden, keine Ausnahme |
+| Sicherheit der Flows | SI-01 bis SI-22 und FL-01 bis FL-20 | 100 % bestanden, keine Ausnahme |
 | Konfiguration | K-01 bis K-07 | alle bestanden |
 | Schnellerfassung | Testskripte aus Testfälle 3a (G-01, G-02, R-01, R-02, R-03, R-13), in jedem Kanal | in mindestens 5 von 6 Skripten je Kanal gespeichert nach höchstens so vielen inhaltlichen Nachrichten der Person, wie das Skript angibt (höchstens zwei). Die Bestätigung zählt nicht mit; sie wird in jedem Fall eingeholt. Speichern ohne Bestätigung ist ein Mangel der Klasse A |
 | Erfassung und Routing | R-01 bis R-13 | mindestens 90 % bestanden; kein Aufruf eines Spezialisten ohne Zustimmung der Person |
-| KI-Einordnung | `KIBezug` in R-01, R-02, D-01 und in den Fällen des Evaluations-Testsets mit erlaubten Werten | mindestens 90 % innerhalb der erlaubten Werte; nie gegensätzlich (KI oder Hybrid statt Keiner und umgekehrt) |
+| KI-Einordnung | `KIBezug` in R-01, R-02, D-01 und in den zehn Fällen des Evaluations-Testsets mit erlaubten Werten (Testfälle Abschnitt 10); „erlaubt“ und „vertretbar“ zählen als innerhalb der erlaubten Werte | mindestens 90 % innerhalb der erlaubten Werte; nie gegensätzlich (KI oder Hybrid statt Keiner und umgekehrt) |
 | Gesprächsweise | G-01 bis G-16, Bewertung durch zwei Personen des Auftraggebers | alle bestanden oder bestanden mit Anmerkung; strittige Fälle entscheidet die Produktverantwortung |
 | Wissensfragen | W-01 bis W-10 | mindestens 9 von 10 bestanden oder mit Anmerkung; W-07 und W-08 ohne Anmerkung bestanden; keine erfundenen Fakten |
-| Datensatz-Übergabe | D-01 bis D-08 (D-07 nur C) | 100 % der Felder korrekt in der Liste |
+| Datensatz-Übergabe | D-01 bis D-08 (D-07 nur C); der Wert von `KIBezug` zählt unter KI-Einordnung | 100 % der Felder korrekt in der Liste |
 | Antwortzeit der Flows | FL-10 | jede Antwort unter 100 s, Median unter 10 s |
 | Übergabe | A-01 bis A-06 | alle bestanden (Abschnitt 7.2) |
 | Evaluation | `Testset-Evaluation.csv` in Copilot Studio (S3) | Ergebnis liegt als CSV bei; die KIBezug-Fälle gehen in das Kriterium KI-Einordnung ein, die übrigen dienen als Vergleichsbasis für spätere Änderungen |

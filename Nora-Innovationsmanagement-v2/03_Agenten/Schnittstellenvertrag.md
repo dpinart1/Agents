@@ -33,7 +33,7 @@ Variante C: Nora lädt den Skill selbst; der Auftrag ist der bisherige Gespräch
 
 ### 3.1 Datensatz-Block
 
-Jeder Spezialist erzeugt am Ende je Idee einen Datensatz-Block in diesem festen Zeilenformat. Leere Felder werden weggelassen. Mehrere Ideen werden durch eine Zeile `---` getrennt. `Quelle` beschreibt die Herkunft des aktuellen Stands; F3 überschreibt sie mit der Quelle der letzten Vertiefung. Ein unterbrochener Stand steht in `Inhalt` unter der Überschrift „Zwischenstand“.
+Jeder Spezialist erzeugt am Ende je Idee einen Datensatz-Block in diesem festen Zeilenformat. Leere Felder werden weggelassen. Mehrere Ideen werden durch eine Zeile `---` getrennt. `Quelle` beschreibt die Herkunft des aktuellen Stands; F3 überschreibt sie mit der Quelle der letzten Vertiefung. Ein unterbrochener Stand steht in `Inhalt` unter der Überschrift „Zwischenstand“; ein Zwischenstand enthält keine Zeile `Typ` (`UseCase` erst nach abgeschlossener Ausarbeitung).
 
 ```
 EintragID: <Nummer, nur wenn ein bestehender Eintrag ergänzt wird>
@@ -57,7 +57,7 @@ Wer welche Felder liefert:
 | Feld | SPARK | QWEN | Discovery | ECHO |
 |---|---|---|---|---|
 | Titel, Kurzbeschreibung, KIBezug, KIBegruendung | ja | ja | ja | ja |
-| Typ | `Idee` | `UseCase` | `Idee` (Kandidat) | `UseCase` |
+| Typ | `Idee` | `UseCase` (nur nach Abschluss) | `Idee` (Kandidat) | `UseCase` |
 | Quelle | `Ideenfindung` | `Ausarbeitung` | `Prozess-Scan` | `Business Case` |
 | Workshop | falls moderiert | – | – | – |
 | Umsetzungsklasse | – | grob | ja | ja |
@@ -114,7 +114,7 @@ Regel für ECHO (vom Auftraggeber in die aktuelle ECHO-Version zu übernehmen): 
 | Eingabe | `scopedRequest` mit `EintragID`, Titel, Kurzbeschreibung, Modus (`Analysieren` · `Ausarbeiten` · `Pitchen`); Inhalt per F2 Detail |
 | Ausgabe | Datensatz-Block nach 3.1 mit `EintragID`, `Typ: UseCase`, `Quelle: Business Case`, `Titel`, `Kurzbeschreibung`, `KIBezug`, `KIBegruendung`, `Umsetzungsklasse`, `BusinessCase` (kompakt und ohne Zahlenwerte: Tendenz Go oder No-Go mit Begründung, größte Annahme, Kernaussage in einem Satz), `Empfehlung` (KI-Vorschlag), `Inhalt` (Ergebnis ohne Punktwerte und ohne Score); in Variante S zusätzlich `answered`, `interactionSummary`, `openQuestions`. Punktwerte (Machbarkeit, Wert, Risiko) nennt ECHO nur im Gespräch, gekennzeichnet als KI-Einschätzung (Datenmodell, Grundsatz 7) |
 | Speichern | über Nora mit F3 auf dieselbe Nummer |
-| Einbindung | Variante S: Child Agent in derselben Solution oder Connected Agent (eigene Solution, gleiche Umgebung). Variante C: Skill oder Connected Agent (gleiche Umgebung, Status prüfen). Ein Connected Agent muss im selben Harness liegen wie Nora; eine Verbindung zwischen Standard-Harness und Microsoft-Copilot-Harness wird laut Microsoft derzeit nicht unterstützt (Spike X-1, Entscheidung E-04) |
+| Einbindung | Variante S: Child Agent in derselben Solution oder Connected Agent (eigene Solution, gleiche Umgebung). Variante C: Skill oder Connected Agent (gleiche Umgebung, Status prüfen). Ein Connected Agent muss im selben Harness liegen wie Nora; eine Verbindung zwischen Standard-Harness und Microsoft-Copilot-Harness wird laut Microsoft derzeit nicht unterstützt (Spike X-1, Entscheidung E-04). Für einen Connected Agent (S oder C) gilt die Präambel nicht: Die ECHO-Version muss deren Inhalt aus Einrichtung 2.3 selbst enthalten, einschließlich des wortgleichen Datenhinweises vor ihrer Speicherfrage, wenn Nora ihn im Gespräch noch nicht gegeben hat (Testfall R-07 in einem neuen Gespräch) |
 
 Bevor die aktuelle ECHO-Version eingebunden wird, prüft der Auftraggeber sie gegen diese Tabelle. Abweichungen werden hier nachgetragen. Als Child Agent (S) dürfen Präambel und ECHO-Text zusammen 8.000 Zeichen nicht überschreiten; für den ECHO-Text bleiben damit etwa 6.200 Zeichen (`tools/pruefe_paket.py`).
 

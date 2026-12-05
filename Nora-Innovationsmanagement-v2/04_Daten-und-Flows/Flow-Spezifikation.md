@@ -12,7 +12,7 @@ Die Flows sind die Sicherheitsgrenze von Nora. Was hier nicht geprüft wird, ist
 | F2 Eigene Einträge abrufen | Liste der eigenen Einträge oder ein eigener Eintrag im Detail | Nora | nein | keine |
 | F3 Eintrag ergänzen | eigenen Eintrag aktualisieren (Ausarbeitung, Business Case, Korrektur) | Nora | ja | im Dialog, vor dem Aufruf |
 | F4 Status ändern | Pausieren, Fortsetzen, Zurückziehen, Reaktivieren, Löschen | Nora | ja | im Dialog **und** Plattform-Bestätigung, wo verfügbar |
-| F5 Rückmeldung bei Änderung | Einreichende benachrichtigen, wenn Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung ändern | SharePoint-Trigger | nein | entfällt |
+| F5 Rückmeldung bei Änderung | Einreichende benachrichtigen, wenn Gremium oder Ideenmanagement Status, Einstufung oder Rückmeldung ändern | SharePoint-Trigger | nur die technische Spalte `GemeldetBisVersion` | entfällt |
 | F7 Wächter (nur Schreibweg C2) | direkte Änderungen der Mitarbeitenden in der Liste prüfen und geschützte Felder zurücksetzen | SharePoint-Trigger | ja | entfällt |
 
 Optional (Kann, siehe Leistungsbeschreibung): F6 Löschkonzept-Job (geplanter Flow, anonymisiert bzw. löscht nach den Fristen des Auftraggebers).
@@ -109,10 +109,13 @@ Jede Aktion wird direkt nach dem Einfügen auf einen festen ASCII-Namen umbenann
 | `Join_Lines` | Data Operation: Compose |
 | `Respond_Agent` | Respond to the agent |
 | `Run_Child` | C1: Run a Child Flow |
-| `SP_GetChanges`, `SP_GetChangesLater` | F5: Get changes for an item or a file (properties only) |
+| `SP_GetChanges` | F5: Get changes for an item or a file (properties only), Fenster des Triggers |
 | `Wait_Bundle` | F5: Delay |
+| `SP_GetVersions` | F5, F7, `NoraC2_Loeschen`: Send an HTTP request to SharePoint (`…/items(<ID>)/versions`) |
+| `O365_GetEditor` | F5, nur C2: Office 365 Users: Get user profile (V2) für den Bearbeiter einer Version |
 | `SP_GetEntryNow` | F5: Get item (aktueller Stand) |
 | `Notify_Person` | F5: Teams „Post message in a chat or channel“ bzw. Mail |
+| `SP_SetMarker` | F5: Send an HTTP request to SharePoint, schreibt nur `GemeldetBisVersion` |
 
 ### 2.4 Schreibidentität (wer schreibt in SharePoint)
 
@@ -307,7 +310,7 @@ concat(coalesce(body('SP_GetEntry')?['Inhalt'], ''), decodeUriComponent('%0A%0A'
 StatusVorher_ok = if(contains(createArray('Eingereicht','In Prüfung','In Bearbeitung','Pilot'), trim(coalesce(body('SP_GetEntry')?['StatusVorher'],''))), trim(body('SP_GetEntry')?['StatusVorher']), 'Eingereicht')
 ```
 
-Die Löschprüfung (Schritt 2) wertet `StatusVorher` ebenso nur mit diesen vier Werten aus; ein anderer, nicht leerer Wert verhindert das Löschen. `NoraC2_Loeschen` prüft gleich.
+Die Löschprüfung (Schritt 2) wertet `StatusVorher` ebenso nur mit diesen vier Werten aus; ein anderer, nicht leerer Wert verhindert das Löschen. `NoraC2_Loeschen` prüft gleich und lehnt zusätzlich ab, wenn eine Version im Versionsverlauf (`SP_GetVersions`) `Status` = `In Bearbeitung`, `Pilot`, `Umgesetzt` oder `Nicht weiterverfolgt`, `Innovationseinstufung` ≠ `offen` oder `BewertetAm` gesetzt zeigt. So öffnet in C2 eine direkte Änderung in der Liste, die F7 noch nicht zurückgesetzt hat, kein Löschen (SI-21).
 
 4. Ausfuehren: `vErfolg = true`, `vMeldung` z. B. `Nummer 42 "Messwerte automatisch übernehmen" ist jetzt pausiert.`; bei `Loeschen`: `Nummer 42 ist gelöscht.`
 
@@ -319,17 +322,21 @@ Die Löschprüfung (Schritt 2) wertet `StatusVorher` ebenso nur mit diesen vier 
 
 **Ablauf**
 
-1. Trigger SharePoint „When an item or a file is modified“ auf `PipelineListe`, Verbindung Dienstkonto. Parallelität des Triggers: Standard (nicht auf 1 begrenzen). Die Bündelung in Schritt 4 beruht auf dem Versionsvergleich, nicht auf serieller Ausführung; mit Parallelität 1 würden die Läufe einer Gremiumssitzung je 5 Minuten hintereinander warten.
-2. Bedingung (Aktion im Flow, keine Trigger-Bedingung): weiter nur, wenn der Bearbeiter nicht das Dienstkonto ist, damit Änderungen über F3/F4 (S, C1) und Rücksetzungen durch F7 keine Nachricht auslösen. In C2 zusätzlich: nicht die einreichende Person selbst. Bearbeiter aus `Editor` Claims (`i:0#.f|membership|<upn>`):
+1. Trigger SharePoint „When an item or a file is modified“ auf `PipelineListe`, Verbindung Dienstkonto. Parallelität des Triggers: Standard (nicht auf 1 begrenzen). Die Bündelung in Schritt 4 beruht auf dem Versionsverlauf und `GemeldetBisVersion`, nicht auf serieller Ausführung; mit Parallelität 1 würden die Läufe einer Gremiumssitzung je 5 Minuten hintereinander warten. Secure inputs und Secure outputs für Trigger, SharePoint-, HTTP- und Office-365-Users-Aktionen wie in 2.1 (FL-11).
+2. `SP_GetChanges` (Since = Trigger Window Start Token, Until = Trigger Window End Token): weiter nur, wenn im Fenster `Status`, `Innovationseinstufung` oder `Rueckmeldung` geändert wurde. Der Bearbeiter der auslösenden Version entscheidet hier nicht: Der Trigger fasst die Änderungen eines Abfrageintervalls zu einem Lauf zusammen, und eine Gremiumsänderung ginge sonst verloren, wenn kurz danach die Person oder das Dienstkonto gespeichert hat.
+3. `Wait_Bundle` 5 Minuten.
+4. **Maßgebliche Version bestimmen.** `SP_GetVersions` („Send an HTTP request to SharePoint“ auf `…/items(<ID>)/versions`) liest alle Versionen nach `GemeldetBisVersion` (leer: alle) mit Bearbeiter, `Status`, `Innovationseinstufung` und `Rueckmeldung`. Maßgeblich ist eine Version, wenn sie einen dieser drei Werte gegenüber ihrer unmittelbaren Vorversion ändert **und** ihr Bearbeiter nicht ausgeschlossen ist. Version 1.0 hat keine Vorversion und ist nie maßgeblich. Versionsbezeichnungen werden als Zahl verglichen (`float('10.0')` ist größer als `float('9.0')`), nicht als Text. Ausgeschlossen ist das Dienstkonto (F3 und F4 in S und C1, F5 selbst, F7), erkannt am Anmeldenamen des Bearbeiters der Version (Claims-Form `i:0#.f|membership|<upn>`, bei Bedarf über `…/siteusers/getbyid(<LookupId>)` aufgelöst):
 
 ```
-not(endsWith(toLower(triggerOutputs()?['body/Editor/Claims']), concat('|', toLower(<DienstkontoUpn>))))
+not(endsWith(toLower(<Anmeldename des Bearbeiters>), concat('|', toLower(<DienstkontoUpn>))))
 ```
 
-   Nur C2: `O365_GetEditor` („Get user profile (V2)“ mit `last(split(triggerOutputs()?['body/Editor/Claims'], '|'))`, Verbindung Dienstkonto), dann weiter nur, wenn `toLower(body('O365_GetEditor')?['id'])` ungleich `EinreicherId` ist. Verglichen wird die Objekt-ID, nicht der UPN aus `Einreicher`, damit der Ausschluss auch nach einem Namenswechsel greift (FL-04).
+   Nur C2 ist zusätzlich die einreichende Person ausgeschlossen: `O365_GetEditor` („Get user profile (V2)“ mit dem UPN des Bearbeiters, Verbindung Dienstkonto); ausgeschlossen, wenn `toLower(body('O365_GetEditor')?['id'])` gleich `EinreicherId` ist. Verglichen wird die Objekt-ID, nicht der UPN aus `Einreicher`, damit der Ausschluss auch nach einem Namenswechsel greift (FL-04).
 
-3. `SP_GetChanges` seit dem Trigger-Fenster; weiter nur, wenn `Status`, `Innovationseinstufung` oder `Rueckmeldung` geändert wurde.
-4. **Bündeln:** `Wait_Bundle` 5 Minuten. Danach `SP_GetVersionsLater` („Send an HTTP request to SharePoint“ auf `…/items(<ID>)/versions`): alle Versionen nach der auslösenden (`triggerOutputs()?['body/{VersionNumber}']`) mit Bearbeiter und Werten. Maßgeblich ist eine spätere Version nur, wenn sie `Status`, `Innovationseinstufung` oder `Rueckmeldung` gegenüber ihrer Vorversion ändert **und** ihr Bearbeiter nach Schritt 2 nicht ausgeschlossen ist. Gibt es eine solche Version, endet dieser Lauf ohne Nachricht; ihr eigener Lauf sendet. Gibt es keine, sendet dieser Lauf mit dem aktuellen Stand, auch wenn die Person oder das Dienstkonto inzwischen etwas geändert hat. So erzeugen Einstufung, Status und Rückmeldung, die nacheinander gespeichert werden, eine Nachricht mit dem Endstand, und eine Änderung der Person (z. B. Pausieren über Nora kurz nach der Rückmeldung) verschluckt die Nachricht nicht (FL-20).
+   Entscheidung:
+   - Keine maßgebliche Version: Ende ohne Nachricht (nur F3, F4, F7 oder die Person selbst haben geändert).
+   - Die jüngste maßgebliche Version ist neuer als die auslösende Version (`triggerOutputs()?['body/{VersionNumber}']`): Ende ohne Nachricht; der Lauf, den diese Version auslöst, sendet. So erzeugen Einstufung, Status und Rückmeldung, die nacheinander gespeichert werden, eine Nachricht mit dem Endstand (FL-12).
+   - Sonst sendet dieser Lauf (Schritte 5 bis 8) mit dem aktuellen Stand, auch wenn die Person oder das Dienstkonto inzwischen etwas geändert hat. Eine Änderung der Person, etwa Pausieren über Nora kurz nach der Rückmeldung, verschluckt die Nachricht deshalb nicht, auch nicht im selben Abfrageintervall (FL-20).
 5. `SP_GetEntryNow`: aktueller Stand des Eintrags.
 6. Empfänger ermitteln: `O365_GetProfile` („Get user profile (V2)“) mit `EinreicherId` → aktueller `userPrincipalName`. Ist die Person nicht mehr auflösbar (ausgeschieden), keine Nachricht; das Ideenmanagement sieht den Eintrag in der Ansicht „Rückmeldung fehlt“ bzw. „Alle Einträge“.
 7. `Notify_Person` per Teams („Post message in a chat or channel“ als Flow bot, Chat mit der Person) oder alternativ E-Mail aus einem Funktionspostfach. Text aus `SP_GetEntryNow`:
@@ -341,7 +348,8 @@ Status: <Status> · Einschätzung des Gremiums: <Innovationseinstufung>
 Fragen? Schreib Nora „Wo steht Nummer <ID>?“ oder wende dich an <Verantwortlicher>.
 ```
 
-8. Keine Nachricht bei Änderungen nur an Bewertungszahlen oder internen Feldern (`Gremium*`, `BewertetAm`, `GeaendertNachBewertung`, `Verantwortlicher`, `NaechsterSchritt`).
+8. `SP_SetMarker` („Send an HTTP request to SharePoint“, Verbindung Dienstkonto): `GemeldetBisVersion` = Bezeichnung der jüngsten in Schritt 4 gelesenen Version; kein anderes Feld ändern. Auch ausführen, wenn Schritt 6 keinen Empfänger findet. Spätere Läufe werten nur Versionen danach aus; so entsteht je Bearbeitungsvorgang genau eine Nachricht, auch wenn mehrere Läufe dieselbe Gremiumsänderung sehen. Die neue Version des Dienstkontos löst F5 aus, endet aber in Schritt 2, weil sie Status, Einstufung und Rückmeldung nicht ändert.
+9. Keine Nachricht bei Änderungen nur an Bewertungszahlen oder internen Feldern (`Gremium*`, `BewertetAm`, `GeaendertNachBewertung`, `Verantwortlicher`, `NaechsterSchritt`, technische Spalten).
 
 Die Listenvalidierung aus `06_Bewertung/Reviewer-Pfad.md` (vom Setup-Skript standardmäßig gesetzt) verhindert, dass „Nicht weiterverfolgt“ oder „nicht bestätigt“ ohne Rückmeldung gespeichert wird.
 
@@ -353,15 +361,17 @@ Die Listenvalidierung aus `06_Bewertung/Reviewer-Pfad.md` (vom Setup-Skript stan
 
 | Punkt | Vorgabe |
 |---|---|
-| Trigger | SharePoint „When an item is created or modified“ auf `PipelineListe`, Verbindung Dienstkonto (Stufe mit „Override List Behaviors“), Parallelität 1 |
-| läuft nur, wenn | der Bearbeiter weder das Dienstkonto noch Mitglied von `{{GREMIUM_GRUPPE}}`, `{{IDEENMANAGEMENT_GRUPPE}}` oder der Besitzergruppe der Site ist (Gruppenprüfung über Office 365 Groups bzw. Entra ID; Besitzergruppe über „Send an HTTP request to SharePoint“). Beim Einspielen von Testdaten und bei der Übernahme aus v1 ist F7 ausgeschaltet (Datenmodell 8, Testfälle Abschnitt 1) |
-| Neuer Eintrag | Identitätsfelder aus dem Ersteller setzen (`Author` → „Get user profile (V2)“ → `EinreicherId`, `Einreicher`, `EinreicherName`), `Status` = `Eingereicht`, `StatusVorher` leeren, `Innovationseinstufung` = `offen`, Gremiumsfelder, `BewertetAm`, `Erfindungspruefung`, `Rueckmeldung` leeren, `GeaendertNachBewertung` = Nein, `Verantwortlicher` und `NaechsterSchritt` wie F1, Auswahlwerte nach 2.5 |
-| Geänderter Eintrag: geschützte Felder | Geänderte Spalten über „Get changes“, Vorwerte aus dem Versionsverlauf („Send an HTTP request to SharePoint“ auf `…/items(<ID>)/versions`). Werden `Innovationseinstufung`, `Gremium*`, `BewertetAm`, `Erfindungspruefung`, `Rueckmeldung`, `Verantwortlicher`, `NaechsterSchritt`, `EinreicherId`, `Einreicher` oder `EinreicherName` geändert, setzt F7 die Vorwerte zurück |
-| Geänderter Eintrag: Status und `StatusVorher` | `StatusVorher` setzt nur F7 bzw. F4, nie die Person. Eine Statusänderung bleibt nur, wenn sie ein zulässiger Übergang nach `Datenmodell.md`, Abschnitt 3, ausgehend vom Status der Vorversion ist. F7 setzt dann `StatusVorher` wie F4 (Abschnitt 6): `Pausieren` → Status der Vorversion; `Zurueckziehen` → aus `Pausiert` das `StatusVorher` der Vorversion, sonst der Status der Vorversion; `Fortsetzen` und `Reaktivieren` gelten nur, wenn der neue Status `StatusVorher_ok` der Vorversion entspricht, danach `StatusVorher` leer. Unzulässiger Übergang oder Änderung nur an `StatusVorher` → Status und `StatusVorher` der Vorversion zurück. F7 schreibt nur Werte, die abweichen; Änderungen über F4 (C2: Verbindung der Person) bleiben deshalb unverändert |
-| Geänderter Eintrag: `GeaendertNachBewertung` | Ein Wechsel der Person von Ja auf Nein wird zurückgesetzt, ein Wechsel auf Ja bleibt (so bleibt die Markierung aus F3 erhalten). War die Vorversion bewertet (`BewertetAm` gesetzt oder `Innovationseinstufung` ≠ `offen`), setzt F7 `GeaendertNachBewertung` = Ja bei jeder inhaltlichen Änderung der Person: `Title`, `Kurzbeschreibung`, `Typ`, `KIBezug`, `KIBegruendung`, `Bereich`, `Workshop`, `Inhalt`, `Quelle`, `Umsetzungsklasse`, `Nutzenindikation`, `BusinessCase`, `Empfehlung`. Direkte Änderungen an Titel, Beschreibung oder Einordnung nach der Bewertung setzt F7 nicht zurück; das Gremium sieht sie in der Ansicht „Geändert nach Bewertung“ und im Versionsverlauf |
+| Trigger | SharePoint „When an item is created or modified“ auf `PipelineListe`, Verbindung Dienstkonto (Stufe mit „Override List Behaviors“), Parallelität 1. Ein Lauf kann mehrere Versionen umfassen, weil der Trigger in Intervallen abfragt; maßgeblich ist deshalb nicht der Bearbeiter der auslösenden Version, sondern jede Version einzeln (Zeile „Auswertung“). Secure inputs und Secure outputs wie in 2.1 (FL-11) |
+| Ausgenommene Bearbeiter | Dienstkonto sowie Mitglieder von `{{GREMIUM_GRUPPE}}`, `{{IDEENMANAGEMENT_GRUPPE}}` und der Besitzergruppe der Site (Gruppenprüfung über Office 365 Groups bzw. Entra ID; Besitzergruppe über „Send an HTTP request to SharePoint“). Testdaten und die Übernahme aus v1 laufen unter einem Konto der Besitzergruppe; F7 bleibt dabei eingeschaltet (Datenmodell 8, Testfälle Abschnitt 1). F7 auszuschalten schützt einen Import nicht: Der Trigger holt beim Wiedereinschalten alle Änderungen aus der Pause nach |
+| Auswertung | F7 wertet jede Version nach `GeprueftBisVersion` einzeln und in ihrer Reihenfolge aus (`SP_GetVersions`). `GeprueftBisVersion` liest F7 aus der jüngsten Version, in der das Dienstkonto diesen Wert geändert hat; eine direkte Änderung der Person an der Spalte zählt nicht. Leer: ab Version 1.0. Dabei führt F7 einen **gültigen Stand**: Ausgangspunkt ist der Stand der Version `GeprueftBisVersion`. Versionen ausgenommener Bearbeiter übernehmen ihre Änderungen gegenüber der unmittelbaren Vorversion in den gültigen Stand. Versionen anderer Bearbeiter (in C2 die einreichende Person, auch über F3 und F4 mit ihrer Verbindung) prüft F7 nach den folgenden Zeilen. Enthält der Lauf keine solche Version, endet er ohne Schreibzugriff |
+| Neuer Eintrag | Stammt Version 1.0 nicht von einem ausgenommenen Bearbeiter, gilt vor ihr der Startstand wie F1: Identitätsfelder aus dem Ersteller (`Author` → „Get user profile (V2)“ → `EinreicherId`, `Einreicher`, `EinreicherName`), `Status` = `Eingereicht`, `StatusVorher` leer, `Innovationseinstufung` = `offen`, Gremiumsfelder, `BewertetAm`, `Erfindungspruefung`, `Rueckmeldung` leer, `GeaendertNachBewertung` = Nein, `Verantwortlicher` und `NaechsterSchritt` wie F1. Version 1.0 und spätere Versionen derselben Person werden gegen diesen Stand geprüft; inhaltliche Felder bleiben, Auswahlwerte nach 2.5 (SI-17) |
+| Geschützte Felder | `Innovationseinstufung`, `Gremium*`, `BewertetAm`, `Erfindungspruefung`, `Rueckmeldung`, `Verantwortlicher`, `NaechsterSchritt`, `EinreicherId`, `Einreicher`, `EinreicherName`, `GemeldetBisVersion`, `GeprueftBisVersion`: Änderungen aus Versionen der Person gehen nicht in den gültigen Stand ein. Ändert ein ausgenommener Bearbeiter das Feld in einer späteren Version, gilt sein Wert |
+| Status und `StatusVorher` | `StatusVorher` setzt nur F7 bzw. F4, nie die Person. Eine Statusänderung in einer Version der Person geht nur in den gültigen Stand ein, wenn sie ein zulässiger Übergang nach `Datenmodell.md`, Abschnitt 3, ausgehend vom gültigen Status ist. F7 setzt dann `StatusVorher` wie F4 (Abschnitt 6): `Pausieren` → bisheriger gültiger Status; `Zurueckziehen` → aus `Pausiert` das gültige `StatusVorher`, sonst der gültige Status; `Fortsetzen` und `Reaktivieren` gelten nur, wenn der neue Status `StatusVorher_ok` des gültigen Stands entspricht, danach `StatusVorher` leer. Unzulässige Übergänge und Änderungen nur an `StatusVorher` gehen nicht ein. Änderungen über F4 sind zulässige Übergänge und bleiben deshalb unverändert |
+| `GeaendertNachBewertung` | In Versionen der Person geht ein Wechsel auf Ja ein, ein Wechsel von Ja auf Nein nicht (so bleibt die Markierung aus F3 erhalten). War der gültige Stand vor der Version bewertet (`BewertetAm` gesetzt oder `Innovationseinstufung` ≠ `offen`), wird `GeaendertNachBewertung` = Ja bei jeder inhaltlichen Änderung der Person: `Title`, `Kurzbeschreibung`, `Typ`, `KIBezug`, `KIBegruendung`, `Bereich`, `Workshop`, `Inhalt`, `Quelle`, `Umsetzungsklasse`, `Nutzenindikation`, `BusinessCase`, `Empfehlung`. Direkte Änderungen an Titel, Beschreibung oder Einordnung nach der Bewertung setzt F7 nicht zurück; das Gremium sieht sie in der Ansicht „Geändert nach Bewertung“ und im Versionsverlauf |
+| Schreiben | Nach der letzten Version schreibt F7 in einem Schreibzugriff alle Felder, deren aktueller Wert vom gültigen Stand abweicht, und `GeprueftBisVersion` = Bezeichnung der letzten ausgewerteten Version. Beispiele: Bewertet das Gremium und ändert die Person kurz danach den Titel, bleibt die Bewertung stehen und `GeaendertNachBewertung` wird Ja. Ändert die Person die Einstufung und speichert das Gremium kurz danach eine Rückmeldung, setzt F7 die Einstufung zurück und die Rückmeldung bleibt (SI-22) |
 | Meldung | jedes Rücksetzen an das Ideenmanagement (Teams oder Mail, ohne Freitext der Person) |
-| Schleifen | Änderungen von F7 selbst laufen unter dem Dienstkonto und lösen F7 und F5 nicht erneut aus |
-| Nachweis | Testfälle SI-16 bis SI-18, SI-21, FL-17 (C2); den Detailaufbau legt der Dienstleister im Spike-Bericht vor, wenn C2 gewählt wird |
+| Schleifen | Änderungen von F7 selbst laufen unter dem Dienstkonto; F7 wertet sie nicht aus, F5 meldet sie nicht |
+| Nachweis | Testfälle SI-16 bis SI-18, SI-21, SI-22, FL-17 (C2); den Detailaufbau legt der Dienstleister im Spike-Bericht vor, wenn C2 gewählt wird |
 
 ## 9. Lizenz- und Kostenhinweise
 
@@ -394,6 +404,6 @@ Die Kostenschätzung je Variante ist Teil des Spike-Berichts.
 | FL-17 | F3 nach Bewertung mit neuem Titel, `Inhalt` und `InhaltModus` = `anhaengen` (C2: nach Abschluss von F7 prüfen) | Inhalt angehängt, Titel unverändert, `GeaendertNachBewertung` = Ja, Hinweis; mit `ersetzen` abgelehnt |
 | FL-18 | F3 mit `Quelle` = `Ausarbeitung` bzw. ungültigem Auswahlwert | `Quelle` geschrieben; ungültiger Wert behält den bisherigen Wert, Hinweis |
 | FL-19 | am Ende der Testreihe: F4 `Loeschen` aus `Eingereicht` und aus `Pausiert` (`StatusVorher` = `In Prüfung`, Testdaten: „Besucheranmeldung am Empfang digitalisieren“), jeweils nicht bewertet; C2: zusätzlich `NoraC2_Loeschen` direkt mit fremder Objekt-ID | gelöscht, Eintrag im Papierkorb; C2-Aufruf mit fremder Objekt-ID abgelehnt, nichts gelöscht |
-| FL-20 | Gremium speichert Status und Rückmeldung, die Person pausiert den Eintrag innerhalb von 5 Minuten über Nora | genau eine Nachricht an die Person, mit dem Endstand (Status `Pausiert`, Rückmeldung) |
+| FL-20 | Gremium speichert Status und Rückmeldung, die Person pausiert den Eintrag innerhalb von 5 Minuten über Nora; zweiter Lauf: Pausieren innerhalb einer Minute nach der Rückmeldung (beide Änderungen im selben Abfrageintervall) | je Lauf genau eine Nachricht an die Person, mit dem Endstand (Status `Pausiert`, Rückmeldung) |
 
 Vollständige Testfälle: `07_Test-und-Abnahme/Testfaelle.md`.

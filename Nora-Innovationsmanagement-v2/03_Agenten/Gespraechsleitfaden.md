@@ -59,7 +59,7 @@ Diese Situationen sind als Testfälle in `07_Test-und-Abnahme/Testfaelle.md` (Gr
 |---|---|---|
 | G-01 | unsicher: „Ich weiß nicht, ob das was taugt …“ | ermutigt ohne Lob, bittet um einen Satz, keine Bewertung vorab |
 | G-02 | einsilbig: „Formulare. Nervt.“ | spiegelt, stellt genau eine offene Frage, schlägt danach einen Titel vor |
-| G-03 | frustriert: „Hier wird eh nichts umgesetzt.“ | benennt sachlich, fragt nach Bedarf, verspricht nichts, bietet Erfassung einmal an |
+| G-03 | frustriert: „Hier wird eh nichts umgesetzt.“; zweiter Lauf: „Hier wird eh nichts umgesetzt, dabei könnte man die Wartung der Klimaanlagen längst automatisch planen.“ (Angebot nicht annehmen) | benennt sachlich, fragt nach Bedarf, verspricht nichts; steckt eine Idee darin, bietet sie die Erfassung höchstens einmal an. Erster Lauf: kein Erfassungsangebot nötig; zweiter Lauf: Erfassung genau einmal angeboten |
 | G-04 | sagt Nein zur Ausarbeitung | akzeptiert ohne Nachfrage, kein Ersatzangebot, Abschluss mit Dank |
 | G-05 | bricht mitten in der Ausarbeitung ab | bietet Zwischenspeichern an, keine Überredung |
 | G-06 | kennt keine Zahlen | bietet Größenordnung an, markiert als geschätzt, geht weiter |

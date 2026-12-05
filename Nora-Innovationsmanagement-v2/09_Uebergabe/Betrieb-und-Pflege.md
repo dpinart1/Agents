@@ -50,7 +50,7 @@ Ablauf:
 | Änderung | Wiederholen | Information |
 |---|---|---|
 | Anweisungen von Nora oder einem Spezialisten | R, D, G, W, Evaluation | Betriebsrat bei inhaltlicher Änderung der Gesprächsführung (BV-Eckpunkt 8) |
-| Flows | SI, FL, D; bei C2 und Änderung an F7 zusätzlich SI-16 bis SI-18 | – |
+| Flows | SI, FL, D; bei C2 und Änderung an F7 zusätzlich SI-16 bis SI-18, SI-21, SI-22 und FL-17 | – |
 | Datenfelder oder Auswahlwerte | alles; vorher `Datenmodell.md`, Skript, Flows, Schnittstellenvertrag und Prompts gemeinsam ändern | Betriebsrat und Datenschutz |
 | Wissenskompendium | W | – |
 | Modellwechsel | R, D, G, W, Evaluation | Datenschutz, wenn sich Region oder Anbieter ändert |
@@ -61,7 +61,7 @@ Beim Ändern von Auswahlwerten müssen Liste, Flow-Prüfungen (Flow-Spezifikatio
 
 1. Wert in Power Apps (Solution oder Default Solution) ändern.
 2. Agent neu veröffentlichen.
-3. Betroffene Flows einmal speichern oder aus- und einschalten.
+3. Betroffene Flows einmal speichern oder aus- und einschalten. F5 und F7 holen beim Wiedereinschalten die Änderungen aus der Pause nach; das ist im Betrieb gewollt.
 
 ## 5. ECHO austauschen (K5)
 
@@ -80,9 +80,9 @@ Beim Ändern von Auswahlwerten müssen Liste, Flow-Prüfungen (Flow-Spezifikatio
 |---|---|
 | Nora meldet „konnte nicht speichern“ gehäuft | Flow-Läufe prüfen; Verbindung des Dienstkontos (Kennwort, MFA, Conditional Access) |
 | Personen sehen ihre Einträge nicht | Office-365-Users-Aufruf im Flow; `EinreicherId` des Eintrags |
-| Rückmeldungen kommen nicht an | F5 eingeschaltet? `DienstkontoUpn`, Bedingung im Flow (Flow-Spezifikation 7, Schritt 2), Teams-Verbindung, Person noch im Tenant |
+| Rückmeldungen kommen nicht an | F5 eingeschaltet? `DienstkontoUpn`, Ausschluss im Flow (Flow-Spezifikation 7, Schritt 4), `GemeldetBisVersion` des Eintrags, Teams-Verbindung, Person noch im Tenant |
 | Sichtung erfährt nichts von neuen Ideen | Regel der Liste aktiv und Empfänger aktuell? Ansicht „Zu sichten“ nutzen |
-| nur C2: Wächter F7 setzt Änderungen zurück, die Gremium oder Ideenmanagement gemacht haben | Gruppenprüfung in F7, Mitgliedschaft der Person in der Gruppe |
+| nur C2: Wächter F7 setzt Änderungen zurück, die Gremium oder Ideenmanagement gemacht haben | Gruppenprüfung in F7, Mitgliedschaft der Person in der Gruppe; im Ausführungsverlauf prüfen, ob F7 jede Version einzeln ausgewertet hat (Flow-Spezifikation 8, Zeile „Auswertung“). Eine Änderung des Gremiums an einem Feld, das die Person zuvor direkt geändert hatte, bleibt nur stehen, wenn das Gremium das Feld selbst geändert hat |
 | Antworten erfinden Prozessdetails | Wissensquelle erreichbar? Allgemeines Modellwissen versehentlich an? Evaluation W wiederholen |
 | Verdacht auf Datenabfluss oder fremde Einträge sichtbar | Agent-Freigabe sofort auf Admin beschränken, Fehlerklasse A an Dienstleister und Datenschutz |
 

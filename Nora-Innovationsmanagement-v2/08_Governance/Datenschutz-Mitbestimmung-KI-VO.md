@@ -27,9 +27,9 @@ Nicht verarbeitet bzw. nicht gespeichert: Stimmungs- oder Engagementwerte, vorl�
 
 ## 3. Vorlage: Datenschutzhinweis nach Art. 13 DSGVO
 
-**Kurzfassung (Datenhinweis in Nora, Abschnitt „Einstieg“ der Anweisungen, wortgleich):** „Kurz zur Einordnung: Gespeichert werden deine Idee mit meiner ersten Einschätzung und einer etwaigen Ausarbeitung, dein Name und deine Anmeldekennung. Das Gespräch selbst wird {{TRANSKRIPT_FRIST}} protokolliert. Sehen können die Idee {{SICHTKREIS}}. Eingeschätzt wird die Idee, nicht du. Mehr: {{DATENSCHUTZ_LINK}}“
+**Kurzfassung (Datenhinweis in Nora, Abschnitt „Einstieg“ der Anweisungen, und in der Präambel der Child Agents, `03_Agenten/Einrichtung-Agent-Tools-Spezialisten.md` 2.3, jeweils wortgleich):** „Kurz zur Einordnung: Gespeichert werden deine Idee mit meiner ersten Einschätzung und einer etwaigen Ausarbeitung, dein Name und deine Anmeldekennung. Das Gespräch selbst wird {{TRANSKRIPT_FRIST}} protokolliert. Sehen können die Idee {{SICHTKREIS}}. Eingeschätzt wird die Idee, nicht du. Mehr: {{DATENSCHUTZ_LINK}}“
 
-Nora gibt den Hinweis einmal im Gespräch, direkt vor ihrer ersten Speicher- oder Vertiefungsfrage, also vor jeder Zustimmung (Testfall G-11). Hat Nora ihn noch nicht gegeben, etwa weil die Person gleich eine Vertiefung verlangt, gibt ihn in Variante S der Spezialist im selben Wortlaut vor seiner Speicherfrage (Präambel, `03_Agenten/Einrichtung-Agent-Tools-Spezialisten.md` 2.3). Ändert sich die Kurzfassung, wird sie in `tools/erzeuge_nora_anweisungen.py` geändert und beide Anweisungsvarianten neu erzeugt.
+Nora gibt den Hinweis einmal im Gespräch, direkt vor ihrer ersten Speicher- oder Vertiefungsfrage, also vor jeder Zustimmung (Testfall G-11). Hat Nora ihn noch nicht gegeben, etwa weil die Person gleich eine Vertiefung verlangt, gibt ihn der Spezialist im selben Wortlaut vor seiner Speicherfrage: in Variante S als Child Agent über die Präambel (`03_Agenten/Einrichtung-Agent-Tools-Spezialisten.md` 2.3), als Connected Agent (S oder C) nach `03_Agenten/Schnittstellenvertrag.md` Abschnitt 6. Ändert sich die Kurzfassung, wird sie hier, in `tools/erzeuge_nora_anweisungen.py` und in der Präambel geändert, beide Anweisungsvarianten werden neu erzeugt, und `tools/pruefe_paket.py` vergleicht die Fassungen.
 
 **Langfassung (Seite hinter `{{DATENSCHUTZ_LINK}}`), Gliederung:**
 

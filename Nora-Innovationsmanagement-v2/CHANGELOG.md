@@ -99,10 +99,10 @@ Eine Schlussprüfung des fertigen Pakets (vier Prüfcluster, jeder Befund von ei
 | C2: Die Person konnte `StatusVorher` direkt setzen oder direkt pausieren (`StatusVorher` leer) und so Löschregel und Fortsetzen umgehen | F7 schützt `StatusVorher` und setzt es selbst wie F4; F4 und `NoraC2_Loeschen` werten nur `Eingereicht`, `In Prüfung`, `In Bearbeitung`, `Pilot` aus (Flow-Spezifikation 6 und 8, SI-21) |
 | C2: F7 setzte die Markierung `GeaendertNachBewertung` aus F3 zurück; direkte Änderungen an Inhalt oder Business Case nach der Bewertung blieben unmarkiert | Wechsel auf Ja bleibt, Ja → Nein durch die Person wird zurückgesetzt; jede inhaltliche Änderung nach der Bewertung setzt Ja (FL-17 gilt auch für C2) |
 | Listenvalidierung verwies auf den internen Namen `[Rueckmeldung]`; Formeln lösen Anzeigenamen auf, das Skript wäre vor den Berechtigungen abgebrochen | Formel mit `[Rückmeldung]`; ein Fehler dort bricht das Skript nicht mehr ab (Setup-Skript, Reviewer-Pfad) |
-| C2: Testeinträge gehörten dem einspielenden Konto; F7 hätte Import und v1-Übernahme als neue Einträge überschrieben | Schalter `-C2` in `Testdaten-einspielen.ps1` (Ersteller = Testperson), F7 während Import und Übernahme aus, Besitzergruppe von F7 ausgenommen |
+| C2: Testeinträge gehörten dem einspielenden Konto; F7 hätte Import und v1-Übernahme als neue Einträge überschrieben | Schalter `-C2` in `Testdaten-einspielen.ps1` setzt nur den Ersteller (Testperson); Import und Übernahme laufen unter einem Konto der Besitzergruppe, deren Versionen F7 nicht auswertet. F7 bleibt eingeschaltet: Sein Polling-Trigger holt nach dem Wiedereinschalten alle Änderungen nach, Ausschalten schützt einen Import also nicht |
 | Bereich und Workshop wurden erst bei 500 Zeichen gekürzt, die Spalten fassen 255 | Längen in Flow-Spezifikation 2.5 und Datenmodell 2.1 angeglichen |
 | Testdaten prüften die Löschbedingungen nicht getrennt; kein positiver Löschfall | zwei Testeinträge ergänzt (bewertet in Prüfung; in Bearbeitung ohne Bewertung), FL-19 für erfolgreiches Löschen und `NoraC2_Loeschen` |
-| F5: Eine spätere Änderung der Person oder des Dienstkontos konnte die Nachricht zu einer Gremiumsänderung verschlucken; Parallelität 1 hätte Nachrichten stundenlang verzögert; der C2-Ausschluss verglich den UPN | Bündelung berücksichtigt nur spätere Änderungen nicht ausgeschlossener Bearbeiter (FL-20); Parallelität Standard; Vergleich über die Objekt-ID |
+| F5: Eine spätere Änderung der Person oder des Dienstkontos konnte die Nachricht zu einer Gremiumsänderung verschlucken; Parallelität 1 hätte Nachrichten stundenlang verzögert; der C2-Ausschluss verglich den UPN | Auswertung je Version, nur Änderungen nicht ausgeschlossener Bearbeiter zählen (FL-20); Parallelität Standard; Vergleich über die Objekt-ID |
 | v1-Übernahme: abgelehnte Altideen ohne Rückmeldung wären an der Listenvalidierung gescheitert | Rückmeldung übernehmen oder Standardtext des Ideenmanagements (Datenmodell 8) |
 | Versionsverlauf: Aussage galt nur für S und C1 | je Variante beschrieben (Datenmodell 4) |
 | ALM nach der Übergabe in Betrieb und Leistungsbeschreibung unterschiedlich | eine Regel: Arbeit in der DEV des Auftraggebers, ausnahmsweise eigene Umgebung nur auf Basis des aktuellen DEV-Stands |
@@ -120,7 +120,24 @@ Eine Schlussprüfung des fertigen Pakets (vier Prüfcluster, jeder Befund von ei
 | ECHO-Platzhalter: Treiberbaum mit Punktwerten im Ergebnis; QWEN speicherte einen Zwischenstand als UseCase | Einfluss in Worten, D-04 prüft `Inhalt`; Zwischenstand ohne `Typ`, D-08 prüft den Typ |
 | Bei Frust bot Nora die Erfassung nicht an (G-03); Beispielwert der Anlaufstellen nannte die Führungskraft (G-09); Umstellung auf „Sie“ nicht beschrieben | Nora, Leitfaden P6 und Konfigurationswerte ergänzt |
 
-Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-21, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
+Eine dritte Prüfrunde auf diese Korrekturen (gleiches Verfahren) ergab:
+
+| Befund | Korrektur |
+|---|---|
+| F5 und F7 entschieden nach dem Bearbeiter der auslösenden Version. Der SharePoint-Trigger fasst aber die Änderungen eines Abfrageintervalls zu einem Lauf zusammen: F5 konnte die Nachricht zu einer Gremiumsänderung verlieren, F7 eine Gremiumsbewertung zurücksetzen oder eine direkte Änderung stehen lassen | F5 und F7 werten jede Version einzeln aus. Die technischen Spalten `GemeldetBisVersion` (F5) und `GeprueftBisVersion` (F7, nur C2) halten fest, bis zu welcher Version verarbeitet ist, weil der Connector die Fenstergrenzen nicht als Versionen ausgibt (Datenmodell 2.6, Flow-Spezifikation 7 und 8, SI-17, SI-22, FL-20) |
+| C2: Löschen oder Fortsetzen unmittelbar nach einer direkten Änderung, bevor F7 lief, prüfte nur die aktuellen Werte | `NoraC2_Loeschen` prüft zusätzlich den Versionsverlauf; das kurze Restrisiko beim Fortsetzen ist benannt, F7 setzt es danach zurück (Architektur 3.1, Datenmodell 3, SI-21) |
+| Namenstabelle der Aktionen (Flow-Spezifikation 2.3a) führte eine nicht mehr genutzte Aktion, neue fehlten | Tabelle angeglichen |
+| Versionsverlauf C2: Löschungen erzeugen keine Version, F7 schreibt nicht nur Rücksetzungen | Datenmodell 4 korrigiert |
+| KI-Einordnung wurde unterschiedlich gezählt (acht oder zehn Testset-Fälle; D-01 unter der 100-%-Schwelle der Datensätze) | zehn Fälle, „erlaubt“ und „vertretbar“ einheitlich; D-01 prüft nur, ob `KIBezug` gefüllt ist (Testfälle 10, Leistungsbeschreibung 7.1) |
+| G-03 erwartete ein Erfassungsangebot auch bei Frust ohne Idee | Erwartung an Nora und P6 angeglichen, zweiter Lauf mit enthaltener Idee |
+| Als Connected Agent eingebundenes ECHO hätte den Datenhinweis nicht gegeben | Schnittstellenvertrag 6 verlangt den Präambel-Inhalt samt Hinweis; Governance 3 angeglichen |
+| Schnittstellenvertrag nannte für QWEN pauschal `UseCase`, auch beim Zwischenstand | Zwischenstand ohne `Typ` |
+| Änderungsregel für den Datenhinweis nannte die Präambel nicht | Governance 3 ergänzt; `tools/pruefe_paket.py` vergleicht den Wortlaut an allen fünf Stellen |
+| Anleitung für die Anrede „Sie“ ließ Flow-Meldungen und weitere Du-Texte aus | Konfigurationswerte ergänzt |
+| A-05 verlangte SI und FL in TEST, die Testdaten waren nur für den Tenant des Dienstleisters freigegeben | Einspielen in die Testliste der TEST-Umgebung zugelassen, danach löschen |
+| Regressionstabelle (Betrieb 3) ohne SI-21 und FL-17; Testfälle nannten die XLSX statt der eingespielten CSV | ergänzt bzw. korrigiert |
+
+Neu hinzugekommene Testfälle: R-13, D-07, D-08, G-16, SI-16 bis SI-22, FL-12 bis FL-20 sowie acht Fälle zur KI-Einordnung im Evaluations-Testset.
 
 Nicht geprüft: Die PowerShell-Skripte wurden nicht ausgeführt und nicht mit einem PowerShell-Parser geprüft. Der Dienstleister führt sie zu Beginn des Spikes in seiner DEV-Umgebung aus.
 

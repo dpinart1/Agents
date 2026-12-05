@@ -6,7 +6,7 @@
   Legt an bzw. ergaenzt (idempotent, vorhandene Spalten werden nicht veraendert):
     - Liste "Innovations-Pipeline" mit allen Spalten in exakten internen Namen
     - Versionsverlauf (50 Hauptversionen), Anlagen aus, Indizes auf EinreicherId und Status
-    - Standardansicht "Alle Einträge" (ohne StatusVorher), Ansichten "Zu sichten", "Zu bewerten",
+    - Standardansicht "Alle Einträge" (ohne StatusVorher und technische Spalten), Ansichten "Zu sichten", "Zu bewerten",
       "Rückmeldung fehlt" und "Geändert nach Bewertung"; vorhandene Ansichten werden auf Filter
       und Spalten dieses Skripts gesetzt
     - Listenvalidierung: Rückmeldung Pflicht bei "Nicht weiterverfolgt" oder "nicht bestätigt"
@@ -98,6 +98,10 @@ function Get-ChoiceXml {
 function Get-TextXml([string]$Internal, [string]$Display, [int]$Max = 255) {
   return "<Field Type=`"Text`" Name=`"$Internal`" StaticName=`"$Internal`" DisplayName=`"$(ConvertTo-XmlText $Display)`" Required=`"FALSE`" MaxLength=`"$Max`" />"
 }
+# Technische Spalte der Flows: nicht in Formularen (Datenmodell.md, Abschnitt 2.6)
+function Get-TechTextXml([string]$Internal, [string]$Display) {
+  return "<Field Type=`"Text`" Name=`"$Internal`" StaticName=`"$Internal`" DisplayName=`"$(ConvertTo-XmlText $Display)`" Required=`"FALSE`" MaxLength=`"20`" ShowInNewForm=`"FALSE`" ShowInEditForm=`"FALSE`" />"
+}
 function Get-NoteXml([string]$Internal, [string]$Display) {
   return "<Field Type=`"Note`" Name=`"$Internal`" StaticName=`"$Internal`" DisplayName=`"$(ConvertTo-XmlText $Display)`" Required=`"FALSE`" NumLines=`"6`" RichText=`"FALSE`" AppendOnly=`"FALSE`" />"
 }
@@ -184,6 +188,9 @@ Add-FieldXmlIfMissing "GeaendertNachBewertung" (Get-BoolXml "GeaendertNachBewert
 Add-FieldXmlIfMissing "EinreicherId"     (Get-TextXml "EinreicherId" "Einreicher-ID" 36)
 Add-FieldXmlIfMissing "Einreicher"       (Get-TextXml "Einreicher" "Einreicher")
 Add-FieldXmlIfMissing "EinreicherName"   (Get-TextXml "EinreicherName" "Einreicher Name")
+# 2.6 Technische Spalten (F5, in C2 auch F7): bis zu welcher Version verarbeitet
+Add-FieldXmlIfMissing "GemeldetBisVersion" (Get-TechTextXml "GemeldetBisVersion" "Gemeldet bis Version")
+Add-FieldXmlIfMissing "GeprueftBisVersion" (Get-TechTextXml "GeprueftBisVersion" "Geprüft bis Version")
 
 if (Get-PnPField -List $ListName -Identity "StatusVorPause" -ErrorAction SilentlyContinue) {
   Write-Warning "Spalte 'StatusVorPause' aus einem frueheren Stand gefunden. Flows nutzen 'StatusVorher'; alte Spalte nach Pruefung loeschen."
@@ -229,7 +236,7 @@ $alleFelder = @("LinkTitle","Typ","Status","Innovationseinstufung","KIBezug","KI
                 "BewertetAm","Erfindungspruefung","GeaendertNachBewertung","EinreicherId","Einreicher","EinreicherName",
                 "Created","Modified")
 Set-PnPView -List $ListName -Identity $defaultView.Id -Fields $alleFelder -Values @{ Title = "Alle Einträge" } | Out-Null
-Write-Host "  . Standardansicht 'Alle Einträge' gesetzt (ohne StatusVorher)."
+Write-Host "  . Standardansicht 'Alle Einträge' gesetzt (ohne StatusVorher und technische Spalten)."
 
 # Bewusst ohne Einreicher-Spalten: gesichtet und bewertet wird die Idee, nicht die Person.
 $qSichten = "<Where><Eq><FieldRef Name='Status'/><Value Type='Choice'>Eingereicht</Value></Eq></Where><OrderBy><FieldRef Name='Created' Ascending='TRUE'/></OrderBy>"
