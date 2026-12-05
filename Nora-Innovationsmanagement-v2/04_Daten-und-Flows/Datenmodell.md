@@ -1,6 +1,6 @@
 # Datenmodell: SharePoint-Liste „Innovations-Pipeline“
 
-Stand: 04.12.2026 · Version 2.0 · verbindliche Quelle für Liste, Flows, Prompts und Tests
+Stand: 05.12.2026 · Version 2.0 · verbindliche Quelle für Liste, Flows, Prompts und Tests
 
 Diese Datei ist die einzige Quelle der Wahrheit für Spaltennamen und Auswahlwerte. Das PnP-Skript (`Innovations-Pipeline-Setup.ps1`), die Flow-Spezifikation, die Agenten-Anweisungen und die Testfälle verwenden exakt diese Schreibweisen. Ändert sich ein Wert, wird er hier zuerst geändert und danach in allen anderen Dateien.
 

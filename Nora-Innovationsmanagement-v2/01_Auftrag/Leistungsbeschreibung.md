@@ -1,6 +1,6 @@
 # Leistungsbeschreibung: Aufbau des Agenten „Nora“ in Microsoft Copilot Studio
 
-Stand: 04.12.2026 · Version 2.0 · Grundlage für Angebot und Beauftragung
+Stand: 05.12.2026 · Version 2.0 · Grundlage für Angebot und Beauftragung
 
 ## 1. Ziel
 

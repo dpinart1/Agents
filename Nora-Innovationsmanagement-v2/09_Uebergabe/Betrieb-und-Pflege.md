@@ -1,6 +1,6 @@
 # Betrieb und Pflege
 
-Stand: 04.12.2026
+Stand: 05.12.2026
 
 ## 1. Rollen im Betrieb
 

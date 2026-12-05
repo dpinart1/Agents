@@ -1,6 +1,6 @@
 # Schnittstellenvertrag: Nora, Spezialisten und Flows
 
-Stand: 04.12.2026 · Version 2.0
+Stand: 05.12.2026 · Version 2.0
 
 Dieser Vertrag legt fest, was zwischen Nora, den Spezialisten (SPARK, QWEN, Discovery, ECHO) und den Flows übergeben wird. Er gilt für beide Harness-Varianten. Feldnamen und Werte stammen aus `04_Daten-und-Flows/Datenmodell.md`.
 

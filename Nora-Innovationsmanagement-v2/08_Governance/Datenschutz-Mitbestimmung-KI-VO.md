@@ -1,6 +1,6 @@
 # Datenschutz, Mitbestimmung und KI-Verordnung: Vorlagen und Admin-Checkliste
 
-Stand: 04.12.2026
+Stand: 05.12.2026
 
 **Keine Rechtsberatung.** Dieses Dokument bündelt die technischen Fakten zu Nora und Vorlagen, die Datenschutz, Betriebsrat und Rechtsabteilung des Auftraggebers prüfen und anpassen. Die Rechtsangaben beruhen auf einer Recherche vom 04.12.2026. Volltexte von Gesetzen und Urteilen konnten dabei nicht abgerufen werden; Stellen mit **[vor Zitat prüfen]** vor einer Verwendung im Wortlaut nachlesen.
 

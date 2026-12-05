@@ -1,6 +1,6 @@
 # Import und Inbetriebnahme im Tenant des Auftraggebers
 
-Stand: 04.12.2026 · Checkliste für den Power-Platform-Admin des Auftraggebers, mit Unterstützung des Dienstleisters (M10)
+Stand: 05.12.2026 · Checkliste für den Power-Platform-Admin des Auftraggebers, mit Unterstützung des Dienstleisters (M10)
 
 Reihenfolge: DEV (unmanaged) → TEST (managed) → PROD (managed). Die Schritte gelten für jede Umgebung; Abweichungen sind markiert. Führend ist die DEV-Umgebung des Auftraggebers: Änderungen entstehen dort und gehen als neue Version nach TEST und PROD (`Betrieb-und-Pflege.md`, Abschnitt 3). Der Dienstleister passt diese Checkliste nach dem Bau an (Lieferobjekt L9).
 

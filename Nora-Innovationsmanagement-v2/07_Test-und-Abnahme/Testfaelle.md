@@ -1,6 +1,6 @@
 # Testfälle
 
-Stand: 04.12.2026
+Stand: 05.12.2026
 
 Die Testfälle gelten für beide Varianten, sofern nicht anders vermerkt. Schwellen für die Abnahme: `01_Auftrag/Leistungsbeschreibung.md`, Abschnitt 7.
 

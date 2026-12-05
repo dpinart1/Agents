@@ -1,6 +1,6 @@
 # Architektur-Erläuterung
 
-Stand: 04.12.2026
+Stand: 05.12.2026
 
 Drei Bilder gehören zu diesem Dokument (je als PNG und SVG). Ihre Quelle liegt in `Quelle/diagramme.py`; neu erzeugt werden sie mit `python3 diagramme.py <Ordner>` und `node render.js <Ordner> 2` (Playwright).
 

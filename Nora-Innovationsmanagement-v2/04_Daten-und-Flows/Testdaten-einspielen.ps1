@@ -1,7 +1,7 @@
 ﻿<#
   Testdaten-einspielen.ps1 - synthetische Testdaten in die Liste "Innovations-Pipeline"
   ---------------------------------------------------------------------------------------
-  Stand: 04.12.2026
+  Stand: 05.12.2026
   NUR fuer Testumgebungen: die Testumgebung des Dienstleisters oder, fuer die Abnahme in TEST
   (Testfall A-05), die Testliste der TEST-Umgebung des Auftraggebers. Nie in Produktion.
   Testeintraege nach der Abnahme loeschen.

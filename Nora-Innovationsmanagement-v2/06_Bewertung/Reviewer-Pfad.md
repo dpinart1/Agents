@@ -1,6 +1,6 @@
 # Bewertung durch das Gremium (Reviewer-Pfad)
 
-Stand: 04.12.2026 · Version 2.0
+Stand: 05.12.2026 · Version 2.0
 
 Regelt, wie eine neue Idee gesichtet wird, wie aus der offenen Einstufung eine verbindliche wird und wie die einreichende Person davon erfährt. Feldnamen nach `04_Daten-und-Flows/Datenmodell.md`.
 

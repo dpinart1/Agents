@@ -1,7 +1,7 @@
 ﻿<#
   Innovations-Pipeline v2 - SharePoint-Liste und Wissensbibliothek fuer Nora
   ---------------------------------------------------------------------------
-  Stand: 04.12.2026 - Quelle der Spaltendefinitionen: Datenmodell.md (Version 2.0)
+  Stand: 05.12.2026 - Quelle der Spaltendefinitionen: Datenmodell.md (Version 2.0)
 
   Legt an bzw. ergaenzt (idempotent, vorhandene Spalten werden nicht veraendert):
     - Liste "Innovations-Pipeline" mit allen Spalten in exakten internen Namen

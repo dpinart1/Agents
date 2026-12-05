@@ -1,6 +1,6 @@
 # Flow-Spezifikation F1 bis F7
 
-Stand: 04.12.2026 · Version 2.0 · Spaltennamen und Werte siehe `Datenmodell.md`
+Stand: 05.12.2026 · Version 2.0 · Spaltennamen und Werte siehe `Datenmodell.md`
 
 Die Flows sind die Sicherheitsgrenze von Nora. Was hier nicht geprüft wird, ist nicht geschützt; Anweisungen im Prompt sind keine Zugriffskontrolle. Jede Regel in diesem Dokument ist serverseitig umzusetzen und mit den Testfällen in `07_Test-und-Abnahme` nachzuweisen.
 

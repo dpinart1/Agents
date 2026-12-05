@@ -1,6 +1,6 @@
 # Konfigurationswerte und Platzhalter
 
-Stand: 04.12.2026
+Stand: 05.12.2026
 
 Die Anweisungen von Nora und die Skills enthalten Platzhalter in der Form `{{NAME}}`. Der Auftraggeber legt die Werte fest; der Dienstleister setzt sie vor dem Einbau ein (Variante S: in die Anweisungen von Nora und der Child Agents; Variante C: in die Anweisungen und vor dem Hochladen in jede SKILL.md). Kein Platzhalter darf im ausgelieferten Agenten stehen bleiben; Testfall K-01 prüft das.
 
